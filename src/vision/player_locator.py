@@ -108,6 +108,7 @@ class PlayerLocator:
     nametag_masked_thr: float = NT_MASK_THR
     _nt_low_streak: int = 0
     nt_disabled_reason: str = ""
+    _temp_bans: Tuple[Tuple[float, float, float, float], ...] = ()
 
     def __init__(self, template_dir: str, min_score: float = 0.55,
                  prev_radius: int = 420, min_votes: int = 2,
@@ -152,6 +153,7 @@ class PlayerLocator:
         self._nt: Optional[Dict[str, object]] = None      # 掩码/模板平铺（见 _build_nametag_mask）
         self._nt_low_streak = 0                           # 连续"灰度很像但文字不符"
         self.nt_disabled_reason = ""                      # 自动降级的说明（日志用）
+        self._temp_bans: List[Tuple[float, float, float, float]] = []
         self._load()
 
     # ---------- 模板 ----------
@@ -423,12 +425,39 @@ class PlayerLocator:
             return True
         return False
 
+    def ban_point(self, x: float, y: float, radius: float = 28.0,
+                  ttl_sec: float = 12.0, now: Optional[float] = None) -> None:
+        """C-458：临时拉黑疑似静态假峰坐标，防止重置 prev 后立刻再次粘回同一 UI。"""
+        ts = time.perf_counter() if now is None else float(now)
+        exp = ts + max(0.5, float(ttl_sec))
+        rad = max(4.0, float(radius))
+        cur = list(getattr(self, "_temp_bans", ()) or ())
+        cur = [b for b in cur if b[3] > ts]
+        cur.append((float(x), float(y), rad, exp))
+        self._temp_bans = cur[-16:]
+
     def _reject(self, x, y, shape=None) -> bool:
-        """HUD 禁区 + 配置里的 `player=True` 屏蔽区，命中即丢弃该候选。"""
+        """HUD 禁区 + 配置里的 `player=True` 屏蔽区 + 临时静态假峰黑名单。"""
         if self._hud_reject(x, y, shape):
             return True
         for rx, ry, rw, rh in getattr(self, "exclusion_regions", ()):
             if rx <= x <= rx + rw and ry <= y <= ry + rh:
+                return True
+        bans = getattr(self, "_temp_bans", ())
+        if bans:
+            now = time.perf_counter()
+            alive = []
+            hit = False
+            fx, fy = float(x), float(y)
+            for bx, by, brad, exp in bans:
+                if exp <= now:
+                    continue
+                alive.append((bx, by, brad, exp))
+                if abs(fx - bx) <= brad and abs(fy - by) <= brad:
+                    hit = True
+            if len(alive) != len(bans) and isinstance(bans, list):
+                self._temp_bans = alive
+            if hit:
                 return True
         return False
 
@@ -1194,3 +1223,105 @@ class AnchorTracker:
 
         self.events["hold"] += 1
         return self.anchor, self.score, f"hold_jump({dist:.0f}px,score={sc:.2f})"
+
+
+class AnchorFreezeWatchdog:
+    """C-458：世界坐标在动但铭牌锚点像素级静止 → 判定静态 UI 误锁。
+
+    与 `LocateFreezeWatchdog`（锚点在动、世界不动）互补，防铭牌粘在右上角
+    BUFF/任务追踪等静态 UI 上导致按需 YOLO 永不触发、人物以为自己卡在角落。
+
+    为避免宽图中间「相机跟随角色平稳移动」时误报：
+      - 锚点位于非中心带（|ax - W/2| > center_band_x）或画面上沿（ay < H*0.25）时，
+        只要持续 >= hold_sec 且世界跨度 >= offcenter_world_px 即触发；
+      - 锚点位于中心带时，仅在累计世界位移 >= center_cum_px 且出现折返或超大单向位移
+        （>= center_span_px）而锚点仍纹丝不动（<= still_px）时才触发。
+    """
+
+    def __init__(self, hold_sec: float = 1.2, still_px: float = 3.0,
+                 offcenter_world_px: float = 60.0, center_band_x: float = 160.0,
+                 top_band_ratio: float = 0.25, center_cum_px: float = 180.0,
+                 center_span_px: float = 220.0):
+        self.hold_sec = float(hold_sec)
+        self.still_px = float(still_px)
+        self.offcenter_world_px = float(offcenter_world_px)
+        self.center_band_x = float(center_band_x)
+        self.top_band_ratio = float(top_band_ratio)
+        self.center_cum_px = float(center_cum_px)
+        self.center_span_px = float(center_span_px)
+        self.last_reason: str = ""
+        self.triggers: int = 0
+        self.reset()
+
+    def reset(self) -> None:
+        self._ref_anchor: Optional[Tuple[float, float]] = None
+        self._ref_ts: float = 0.0
+        self._last_world: Optional[Tuple[float, float]] = None
+        self._min_wx: float = 0.0
+        self._max_wx: float = 0.0
+        self._min_wy: float = 0.0
+        self._max_wy: float = 0.0
+        self._cum_dw: float = 0.0
+
+    def update(self, now: float, anchor, world, anchor_source: str = "",
+               frame_shape: Optional[Tuple[int, int]] = None) -> bool:
+        src = str(anchor_source or "").strip().lower()
+        if anchor is None or world is None or not src.startswith("nametag"):
+            self.reset()
+            return False
+        ax, ay = float(anchor[0]), float(anchor[1])
+        wx, wy = float(world[0]), float(world[1])
+        ts = float(now)
+        if self._ref_anchor is None:
+            self._ref_anchor = (ax, ay)
+            self._ref_ts = ts
+            self._last_world = (wx, wy)
+            self._min_wx = self._max_wx = wx
+            self._min_wy = self._max_wy = wy
+            self._cum_dw = 0.0
+            return False
+        da = max(abs(ax - self._ref_anchor[0]), abs(ay - self._ref_anchor[1]))
+        if da > self.still_px:
+            self._ref_anchor = (ax, ay)
+            self._ref_ts = ts
+            self._last_world = (wx, wy)
+            self._min_wx = self._max_wx = wx
+            self._min_wy = self._max_wy = wy
+            self._cum_dw = 0.0
+            return False
+        if self._last_world is not None:
+            self._cum_dw += math.hypot(wx - self._last_world[0], wy - self._last_world[1])
+        self._last_world = (wx, wy)
+        self._min_wx = min(self._min_wx, wx)
+        self._max_wx = max(self._max_wx, wx)
+        self._min_wy = min(self._min_wy, wy)
+        self._max_wy = max(self._max_wy, wy)
+        elapsed = ts - self._ref_ts
+        if elapsed < self.hold_sec:
+            return False
+        wx_span = self._max_wx - self._min_wx
+        wy_span = self._max_wy - self._min_wy
+        span = max(wx_span, wy_span)
+        off_center = True
+        if frame_shape is not None and len(frame_shape) >= 2:
+            fh, fw = float(frame_shape[0]), float(frame_shape[1])
+            if fw > 0 and fh > 0:
+                off_center = (abs(ax - fw * 0.5) > self.center_band_x
+                              or ay < fh * self.top_band_ratio)
+        tripped = False
+        if off_center and span >= self.offcenter_world_px:
+            tripped = True
+            self.last_reason = (
+                f"非中心静态锚点 span={span:.0f}px cum={self._cum_dw:.0f}px "
+                f"dt={elapsed:.1f}s")
+        elif (self._cum_dw >= self.center_cum_px
+              and (wx_span < self._cum_dw * 0.85 or span >= self.center_span_px)):
+            tripped = True
+            self.last_reason = (
+                f"中心区静态锚点 span={span:.0f}px cum={self._cum_dw:.0f}px "
+                f"dt={elapsed:.1f}s")
+        if tripped:
+            self.triggers += 1
+            self.reset()
+            return True
+        return False

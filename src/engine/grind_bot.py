@@ -31,7 +31,8 @@ from src.vision.tracker import MinimapTracker
 from src.vision.minimap_locator import MinimapLocator, jump_needs_confirm, LocateFreezeWatchdog, LocateResult
 from src.vision.player_dot import find_player_dot, StaticBgFilter
 from src.vision.yolo_detector import YoloDetector, Detection
-from src.vision.player_locator import (PlayerLocator, AnchorTracker, AnchorResult,
+from src.vision.player_locator import (PlayerLocator, AnchorTracker,
+                                       AnchorFreezeWatchdog, AnchorResult,
                                        regions_as_rects)
 from src.vision.exclusion import needs_rescale, scale_regions
 from src.engine.attack_range import AttackParams, build_box, targets_in_box
@@ -479,6 +480,7 @@ class VisionWorker(threading.Thread):
         # 大跳变（>260px）要求高分或连续 2 帧一致才切换，防锁到其他玩家。
         self._anchor_guard = AnchorTracker(miss_reset=6, jump_px=260.0,
                                            jump_min_score=0.78)
+        self._anchor_freeze_wd = AnchorFreezeWatchdog()
         self._anchor_log_n = 0
         self._anchor_hold_n = 0
         # D-226：血/蓝条 ROI 走配置（config.status_bars），代码只保留测试端旧几何作默认值。
@@ -1764,6 +1766,35 @@ class VisionWorker(threading.Thread):
                         _p = getattr(ar, "peaks", 0)
                         self.log(f"[anchor] {_aev} anchor={anchor} score={ascore:.2f}"
                                  f" peaks={_p}")
+                # C-458：世界坐标在动但铭牌锚点像素级静止 → 判定静态 UI 误锁，
+                # 临时拉黑该坐标 + 清空锚点 + 立即唤醒按需 player YOLO 纠偏。
+                _loc_ref = self._loc_cache[1] if getattr(self, "_loc_cache", None) else None
+                if (anchor is not None and _loc_ref is not None
+                        and getattr(_loc_ref, "matched", False)):
+                    if self._anchor_freeze_wd.update(
+                            time.perf_counter(), anchor,
+                            (float(_loc_ref.world_x), float(_loc_ref.world_y)),
+                            anchor_source=_src_now, frame_shape=(h, w)):
+                        _bad = (int(round(anchor[0])), int(round(anchor[1])))
+                        _ban = getattr(self._anchor_locator, "ban_point", None)
+                        if callable(_ban):
+                            _ban(_bad[0], _bad[1], radius=28.0, ttl_sec=12.0)
+                        self._anchor_guard.reset()
+                        anchor = None
+                        ascore = 0.0
+                        _src_now = "none"
+                        _notify = getattr(self.detector, "notify_anchor", None)
+                        if _notify is not None:
+                            _need_m = max(2, int(getattr(self.detector,
+                                                         "nametag_miss_threshold", 2) or 2))
+                            for _ in range(_need_m):
+                                try:
+                                    _notify("")
+                                except Exception:
+                                    break
+                        self.log(f"[anchor] 检测到静态误锁 anchor={_bad}"
+                                 f"（{self._anchor_freeze_wd.last_reason}）"
+                                 f"→ 临时拉黑 12s + 唤醒 YOLO 重定位")
                 self._vision_stage("anchor", (time.perf_counter() - _t3) * 1000)
             # ---- 移动-坐标一致性看门狗（C-163 / D-124）----
             # 锚点在横向移动（累计 ≥40px）但世界 X 连续 1.5s 一点没变 → 说明快路径
