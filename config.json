@@ -8,7 +8,7 @@
   "player_hat_to_feet": 38.0,
   "player_nametag_masked": true,
   "player_nametag_masked_thr": 0.6,
-  "player_detector_mode": "yolo",
+  "player_detector_mode": "fusion",
   "player_class_names": [
     "player",
     "hero"
@@ -402,7 +402,7 @@
         55.0
       ]
     },
-    "home_pid": "6"
+    "home_pid": ""
   },
   "minimap_x_offset": 0.0,
   "minimap_feet_offset_world": 38.0,
@@ -683,7 +683,7 @@
     "confirm": 3,
     "note": "C-282：独立视觉朝向估计（帽子左右模板分数，~1s 节流）；控制层连续 confirm 次与指令记忆不符才翻转，防击退/被撞背身空打。"
   },
-  "last_map_id": "211040000",
+  "last_map_id": "211000000",
   "notify": {
     "wecom": {
       "enabled": true,

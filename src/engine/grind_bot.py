@@ -859,14 +859,40 @@ class VisionWorker(threading.Thread):
         # prev 为 None（锚点丢失）时保留旧行为：第一跳就允许全图重建一次，
         # 此时后面不再重复跑兜底全局。
         if best is not None:
-            # C-407：已有新鲜 YOLO 人物框时，只跑一次快窗口校验（allow_global=False），
-            # 命中铭牌/帽子直接用；未命中立即回退 YOLO 框底边中心，不再叠加第二/三次
-            # 慢速 OpenCV `guide_roi` 与全图搜索（实机 logs/grind_20261222_210124.log
-            # 显示旧链路 anchor 均值 70~104ms、P95 523ms，把 loop 拖至 ~19 FPS）。
+            # C-457：已有新鲜 YOLO 人物框时，铭牌一律走 fast_only=True（仅 full 模板 +
+            # 文字掩码校验，~1ms），禁止落入 60~100ms 的 _vote() / 帽子 / 全图搜索：
+            #   1) prev 存在 → 先在 prev 窗口快查 nametag_fast；
+            #   2) prev=None 或 prev 距 YOLO 框底边较远（遮挡期间移动超出 prev 窗口）→
+            #      在 YOLO 框底边下方/附近极小 ROI 内用 fast_only=True 顺手找回铭牌；
+            #   3) 仍未命中 → 立刻回退 YOLO 框底边中心兜底，稳住 50 FPS。
+            _bx, _by, _bw, _bh = best.bbox
+            _yx = _bx + _bw / 2.0
+            _yy = _by + _bh
             if prev is not None:
-                ar = loc.find(frame, prev=prev, allow_global=False)
+                ar = loc.find(frame, prev=prev, allow_global=False, fast_only=True)
                 if ar.matched:
                     return ar
+                _need_roi = (abs(float(prev[0]) - _yx) > 120.0
+                             or abs(float(prev[1]) - _yy) > 120.0)
+            else:
+                _need_roi = True
+            if _need_roi:
+                _nt_sz = getattr(loc, "nametag_size", (0, 0))
+                _nt_w = int(_nt_sz[0]) if isinstance(_nt_sz, (tuple, list)) and len(_nt_sz) >= 2 else 0
+                _nt_h = int(_nt_sz[1]) if isinstance(_nt_sz, (tuple, list)) and len(_nt_sz) >= 2 else 0
+                _roi_w = max(int(_bw) + 80, _nt_w + 64, 140)
+                _roi_h = max(_nt_h + 56, 72)
+                _roi_x = int(round(_yx - _roi_w / 2.0))
+                _roi_y = int(round(_yy - 20.0))
+                ar_roi = loc.find(
+                    frame,
+                    prev=None,
+                    guide_roi=(_roi_x, _roi_y, _roi_w, _roi_h),
+                    allow_global=False,
+                    fast_only=True,
+                )
+                if ar_roi.matched:
+                    return ar_roi
             return self._yolo_anchor(best)
         return loc.find(frame, prev=prev)              # 无 YOLO：维持旧行为
 

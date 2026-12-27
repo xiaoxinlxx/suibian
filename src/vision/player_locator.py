@@ -460,7 +460,7 @@ class PlayerLocator:
     # ---------- 主入口 ----------
     def find(self, frame: np.ndarray, prev=None, prefer_x: Optional[float] = None,
              guide_roi=None, guide_source: Optional[str] = None,
-             allow_global: bool = True) -> AnchorResult:
+             allow_global: bool = True, fast_only: bool = False) -> AnchorResult:
         """定位角色锚点。
 
         prev 非 None 时只在上帧位置周边 150px 内找（快、稳）；
@@ -468,9 +468,10 @@ class PlayerLocator:
         0.5x 粗搜取峰 → 原图小 ROI 精修 → 帽子消歧 → 同分档内优选近中心。
         guide_roi=(x, y, w, h) 时优先只在该框内搜（fusion 模式的 YOLO 引导）。
         `allow_global=False`（C-196）：prev 窗口失配时**不**自动落全图重建，
-        直接返回未命中 —— fusion 模式在手里有新鲜 YOLO 人物框时用它：
-        先窗口、再引导 ROI，全图搜索由调用方在引导也失败后才兜底跑一次
-        （真机实测：遮挡场景下每 tick 白付一次 ~90ms 全图搜索）。
+        直接返回未命中 —— fusion 模式在手里有新鲜 YOLO 人物框时用它。
+        `fast_only=True`（C-457）：仅执行整块铭牌快查 + 文字掩码验证（`nametag_fast`），
+        未命中立即返回 `AnchorResult(None, 0.0, False)`，绝不落入多块 `_vote()`、
+        帽子搜索或全局搜索，消除 60~100ms 尖刺。
         """
         if frame is None or not self.available:
             return AnchorResult(None, 0.0, False)
@@ -479,11 +480,13 @@ class PlayerLocator:
 
         # ---- 外部引导 ROI：只在框内找，跳过全图扫描 ----
         if guide_roi is not None:
-            gr = self._search_roi(gray, guide_roi)
+            gr = self._search_roi(gray, guide_roi, fast_only=fast_only)
             if gr is not None and gr.matched:
                 if guide_source:
                     gr.source = guide_source
                 return gr
+            if fast_only and prev is None:
+                return AnchorResult(None, 0.0, False)
             # 引导失败不直接返回：继续走 prev / 全局，宁可多花几毫秒也别断档
 
         # ---- 有 prev：小窗口 + 整块铭牌早退（1 次匹配，通常 <3ms）----
@@ -513,7 +516,7 @@ class PlayerLocator:
                             feet_y = gy1 + loc[1] + dy
                             if self._reject(feet_x, feet_y, gray.shape):
                                 # C-185：窗口内命中了禁区假峰 → 丢弃 prev 重建
-                                if allow_global:
+                                if allow_global and not fast_only:
                                     return self._global_search(gray, prefer_x)
                                 return AnchorResult(None, 0.0, False)
                             # C-190：再用"文字掩码"确认一次 —— 背景变了灰分会掉，
@@ -525,6 +528,10 @@ class PlayerLocator:
                             if eff >= self.EARLY_EXIT_SCORE:
                                 return AnchorResult((int(feet_x), int(feet_y)), float(eff),
                                                     True, "nametag_fast", 0.0, 1)
+                # C-457：fast_only=True 时不落入 _vote() / 帽子 / _edge_search / 全局搜索，
+                # 保证单次耗时 < 2ms，直接交由上层 YOLO 兜底。
+                if fast_only:
+                    return AnchorResult(None, 0.0, False)
                 # C-190：prev 贴在屏幕右边缘时模板根本放不下（窗口被截断），
                 # 碎片投票也一定失败 —— 直接走"裁剪模板"的贴边兜底，省掉
                 # 一轮 9 个 part 的全窗口匹配（真机实测 117ms → ~5ms）。
@@ -549,7 +556,7 @@ class PlayerLocator:
                         return _edge
 
         # ---- 无 prev：全局多峰值搜索（粗搜 + 精修 + 帽子消歧）----
-        if allow_global:
+        if allow_global and not fast_only:
             return self._global_search(gray, prefer_x)
         return AnchorResult(None, 0.0, False)
 
@@ -758,8 +765,13 @@ class PlayerLocator:
                         return best[0]
         return best[0] if best is not None else None
 
-    def _search_roi(self, gray: np.ndarray, roi) -> Optional[AnchorResult]:
-        """只在给定 ROI 内搜铭牌（再退帽子）。ROI 由 YOLO player 框扩边提供。"""
+    def _search_roi(self, gray: np.ndarray, roi,
+                    fast_only: bool = False) -> Optional[AnchorResult]:
+        """只在给定 ROI 内搜铭牌（再退帽子）。ROI 由 YOLO player 框扩边提供。
+
+        `fast_only=True`（C-457）：仅执行整块 `full` 模板匹配 + 文字掩码确认，
+        跳过帽子校验与帽子搜索，保证小 ROI 找回耗时 < 1ms。
+        """
         try:
             x, y, w, h = [int(v) for v in list(roi)[:4]]
         except Exception:
@@ -776,6 +788,18 @@ class PlayerLocator:
             th, tw = tpl.shape[:2]
             if sub.shape[0] >= th and sub.shape[1] >= tw:
                 res = cv2.matchTemplate(sub, tpl, cv2.TM_CCOEFF_NORMED)
+                if fast_only:
+                    _, sc, _, loc = cv2.minMaxLoc(res)
+                    if sc >= 0.45:
+                        feet = (int(x1 + loc[0] + tw / 2.0 + dx), int(y1 + loc[1] + dy))
+                        if not self._reject(feet[0], feet[1], gray.shape):
+                            mv = self._masked_at_anchor(gray, feet[0], feet[1])
+                            self._note_masked_miss(float(sc), mv)
+                            eff = float(mv) if mv >= 0 else float(sc)
+                            if eff >= self.EARLY_EXIT_SCORE:
+                                return AnchorResult(feet, float(eff), True,
+                                                    "nametag_fast", 0.0, 1, 1)
+                    return None
                 nms = max(10, int(tw * 0.5))
                 peaks = self._peaks(res, max(0.55, self.PEAK_THR - 0.10), nms, 4)
                 cands = []
@@ -811,6 +835,8 @@ class PlayerLocator:
                                                     float(hv[0]), 1, len(cands), hv[2])
                             return AnchorResult(feet, float(eff), True,
                                                 "nametag_peak", 0.0, 1, len(cands))
+        if fast_only:
+            return None
         # ROI 内没有铭牌 → 帽子（同样只在 ROI 内搜）
         hr = self._find_hat(sub, None)
         if hr is not None and hr.matched and hr.anchor is not None:

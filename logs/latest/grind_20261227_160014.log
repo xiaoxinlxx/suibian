@@ -1,0 +1,226 @@
+[2026-12-27 16:00:14] ===== 启动 C:\Users\admin\Desktop\TLZ\The_Hand_of_the_Discussion_Group\tools\run_grind.py --map 211000000 --seconds 0 --grind-mode patrol --no-preview --record-keys --input-driver interception --input-mode foreground --attack-front 150 --attack-back 150 --attack-up 100 --attack-down 100 --window-title 冒险岛怀旧服 --window-process Maplestory.exe --player-profile 龙港守法市民 --capture-source uvc --uvc-index 0 --uvc-size 1920x1080 --uvc-fps 60 --uvc-fourcc MJPG --capture-crop auto --uvc-output-size 1366x768 --input-sink serial --serial-port COM3 --serial-baud 921600 --control-stdin =====
+[16:00:14] [预览] 实时双窗预览=关（来源：CLI --no-preview）
+[16:00:14] [init] OpenCV 线程数 = 1（1=不与 YOLO 推理抢核，C-180）
+[16:00:14] [攻击盒] CLI 覆盖：front=150 back=150 up=100 down=100（其余取 config.json）
+[16:00:14] [按键] 攻击=q 跳跃=alt
+[16:00:14] [技能] 模式=aoe_only aoe=w single=q melee_push=e
+[16:00:14] [SHM] LKVM v1 双缓冲供图已启动 name=LocalKVM_Frame_v1 slot=6221824B pid=13188
+[16:00:16] [帧源] 首帧自动定位游戏框 crop=(347, 167, 1227, 767) → 还原 1366x768
+[16:00:16] [双机] 帧源=uvc dev=0 请求=1920x1080@60(MJPG) auto_crop=True crop=(347, 167, 1227, 767) out=(1366, 768) 首帧=1366x768 输出=serial
+[16:00:16] [地图] 211000000
+[16:00:16] [定位] feet_offset（黄点→脚底）= 38.0px（config 口径）
+[16:00:16] [拓扑] 瞬移边生成=关（键 x，距离 0px，开关=config grind.teleport_enabled=False；开关=关（来源：config grind.teleport_enabled））
+[16:00:16] [地图数据] 来源=分图JSON assets\maps\211000000.json
+[16:00:16] [拓扑] 平台=55 梯绳=8
+[16:00:16] [地图数据] 用的是离线缓存（canvas 与 foothold 同源，定位不受影响）；新图请先跑 tools/extract_retro_maps.py --source unity --map-id <id>
+[16:00:16] [小地图] 静态 NPC 排斥点=21 个（半径 4.0px，来自地图 life 节点）
+[16:00:16] [小地图] 形态=待判定 canvas=372x102 x_offset=0.0 2^mag=16 trim=(3.0,11.0)[0.38]
+[16:00:16] [人物] 预设=龙港守法市民（来源=config+dir） 模板目录=assets/players/龙港守法市民 模型=assets/players/龙港守法市民/best.onnx(角色目录) hat_to_feet=38.0 职业=ice_lightning
+[16:00:16] [检测] 未加载模型（该图无权重或 --no-yolo）：只跑巡逻
+[16:00:17] [检测] 无怪物模型，单独接入 player 模型：best.onnx names={'0': 'player'} conf=0.60 imgsz=640
+[16:00:17] [输入] 串口 HID 桥 → COM3 @ 921600（游戏机侧应识别为普通键盘/鼠标；固件 firmware/esp32s3_hid）
+[16:00:17] [按键审计] 已开启 → logs\key_audit_20261227_160017.jsonl
+[16:00:17] [发键] 毫秒级调度已启用（最小脉宽 38ms / 重按间隔 38ms，抖动 (0, 3)ms）
+[16:00:17] [输入] driver=serial+key-audit+sched mode=serial-hid dry_run=False
+[16:00:19] [vision] 死亡检测 OCR 预热完成 2168ms
+[16:00:19] [人物] 模式=fusion（生效=fusion） 类别=['player', 'hero'] conf=0.60
+[16:00:19] [人物] 铭牌文字验证=开（文字像素 30%，阈值 0.60；背景换了不降分，别人的名字会被挡）
+[16:00:19] [药水] 自动加血/加蓝=挂起（potions.enabled=false）：当前测试端血蓝条几何与实际端不同，读数为伪值；状态栏仍采样但不按键，实际端适配后再开
+[16:00:19] [遥测] live_telemetry → logs/live_telemetry.json（5.0Hz，开启）
+[16:00:19] [遥测] 网页标注帧=按需 6.0Hz（租约 2.5s） → logs/live_preview.jpg；无租约时零绘制/零编码
+[16:00:19] [state] WAIT 快照过期 21400.58s(>0.75)
+[16:00:19] [经验] EXP OCR 线程启动（1.0Hz，ROI=config.status_bar_ocr.roi，窗口=300s；主循环不参与 OCR）
+[16:00:19] [接管] 提示音=开（系统 Beep 三连）
+[16:00:19] [接管] 回环 NDJSON 服务已启动 127.0.0.1:24910 （start/heartbeat/move_rel/mouse_button/click/end；看门狗自动恢复）
+[16:00:19] [locate] 小地图形态=scrolled inner=209x113 canvas=372x102 x_offset=0.0
+[16:00:20] [path] 绳索感知线程启动（10Hz，复用视觉帧，map_id=211000000）
+[16:00:20] [bounds] 无任何可信平台边界 → 原地停稳（禁止回退整屏）
+[16:00:20] [state] IDLE 平台边界不可信 → 原地停稳
+[16:00:20] [focus] 自动鼠标点击已关闭（grind.focus_click_mode=off）→ 请人工确保游戏窗口在前台并已点进画面；本进程不再抢鼠标
+[16:00:20] [state] POSITION 走向 449（当前 689）
+[16:00:20] [state] IDLE 反应延迟 0.03s
+[16:00:20] [state] POSITION 走向 449（当前 689）
+[16:00:20] [human] 长距离走动中短跳一次
+[16:00:20] [recover] 巡逻平台锁定 = #1（pid_now=1 vision=1 world=(-858,28) locate_ok=True）
+[16:00:21] [state] DWELL 到达 x=643，停留 5.8s
+[16:00:21] [vision] 世界坐标连续 8 次完全相同 → 清偏移缓存 + 黄点先验，强制全局重匹配（候选=2 全部=[(152.0, 23.714285714285715, 14), (104.04, 92.64, 25)] 当前点=(104.0,92.5) scene_diff=30.2）
+[16:00:22] [vision] 世界坐标连续 8 次完全相同 → 清偏移缓存 + 黄点先验，强制全局重匹配（候选=2 全部=[(152.0, 23.714285714285715, 14), (104.04, 92.64, 25)] 当前点=(104.0,92.5) scene_diff=22.9）
+[16:00:23] [vision] 世界坐标连续 8 次完全相同 → 清偏移缓存 + 黄点先验，强制全局重匹配（候选=2 全部=[(152.0, 23.714285714285715, 14), (104.04, 92.64, 25)] 当前点=(104.0,92.5) scene_diff=18.3）
+[16:00:23] [human] 停留中转身观望（left）
+[16:00:24] [state] IDLE 摸鱼停顿 1.16s
+[16:00:24] [human] 非阻塞摸鱼停顿 1.16s
+[16:00:25] [state] DWELL 停留至 1.1s
+[16:00:26] [facing] 视觉朝向连续 3 次确认与记忆不符（right→left，conf=0.63, margin=0.15）→ 采纳视觉
+[16:00:26] [human] 停留中转身观望（right）
+[16:00:26] [state] IDLE 摸鱼停顿 0.97s
+[16:00:26] [human] 非阻塞摸鱼停顿 0.97s
+[16:00:26] [vision] 均值/P95 capture=1.2/2.2ms  tracker=7.9/19.5ms  bars=2.1/6.0ms  anchor=8.5/11.3ms  loop=11.9/26.8ms  probe=29.8/59.2ms  platform=1.0/3.7ms  yolo=24.2/41.3ms  fast=103 slow=7 慢路径占比=6%  锚点源=nametag_fast:74,none:1 人物框=75 小地图=scrolled
+[16:00:27] [control] tick 均值=8.08ms P95=22.53ms 最大=57.99ms >30ms=7/300  sensor=40.1ms/75次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=32ms[无可分段]
+[16:00:27] [state] POSITION 走向 799（当前 671）
+[16:00:27] [state] IDLE 反应延迟 0.07s
+[16:00:27] [human] 长距离走动中短跳一次
+[16:00:27] [state] POSITION 走向 799（当前 671）
+[16:00:29] [state] DWELL 到达 x=775，停留 4.7s
+[16:00:30] [facing] 视觉朝向连续 3 次确认与记忆不符（left→right，conf=0.62, margin=0.14）→ 采纳视觉
+[16:00:30] [locate] 检测到世界坐标冻结，重置小地图缓存（锚点位移=56px(横向) 画面滚动帧=7 冻结=1.6s y固=1 锚点=有 指令=无，第 1 次）
+[16:00:30] [locate] 滚动匹配试探 matched=1 score=0.94 margin=0.36 hint=0 wx=-805 Δ=7px
+[16:00:30] [locate] 小地图纵向可滚动（canvas 102px × 1.00 > 视口 113px）→ 接管时采用匹配出来的 world_y
+[16:00:30] [locate] 快/慢路径连续 3 次一致（Δ=0px≤20）→ 提前退出滚动匹配窗口（第 1 次）
+[16:00:32] [human] 停留中转身观望（left）
+[16:00:32] [state] IDLE 摸鱼停顿 0.70s
+[16:00:32] [human] 非阻塞摸鱼停顿 0.70s
+[16:00:33] [state] DWELL 停留至 0.7s
+[16:00:33] [vision] 均值/P95 yolo=23.5/38.6ms  bars=1.8/4.9ms  loop=9.0/25.9ms  capture=1.0/1.9ms  tracker=6.1/13.8ms  anchor=4.2/7.5ms  probe=17.9/27.7ms  platform=0.5/1.3ms  fast=204 slow=12 慢路径占比=6% 提前退窗=1  锚点源=nametag_fast:72,yolo:3 人物框=77 小地图=scrolled
+[16:00:33] [human] 停留中转身观望（left）
+[16:00:33] [state] POSITION 走向 1183（当前 697）
+[16:00:33] [state] IDLE 反应延迟 0.12s
+[16:00:33] [locate] 检测到世界坐标冻结，重置小地图缓存（锚点位移=29px(横向) 画面滚动帧=4 冻结=3.0s y固=1 锚点=有 指令=有，第 2 次）
+[16:00:33] [locate] 滚动匹配试探 matched=1 score=0.94 margin=0.36 hint=0 wx=-805 Δ=7px
+[16:00:33] [state] POSITION 走向 1200（当前 697）
+[16:00:33] [locate] 快/慢路径连续 3 次一致（Δ=0px≤20）→ 提前退出滚动匹配窗口（第 2 次）
+[16:00:34] [human] 长距离走动中短跳一次
+[16:00:35] [control] tick 均值=8.03ms P95=22.15ms 最大=61.16ms >30ms=5/300  sensor=18.4ms/152次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=33ms[无可分段]
+[16:00:37] [human] 长距离走动中短跳一次
+[16:00:39] [vision] 均值/P95 bars=1.9/5.2ms  loop=9.1/21.6ms  capture=1.1/1.9ms  anchor=4.2/7.1ms  tracker=7.0/18.4ms  platform=0.4/1.6ms  yolo=24.1/38.9ms  probe=19.7/40.8ms  fast=308 slow=13 慢路径占比=4% 提前退窗=2  锚点源=nametag_fast:74,yolo:1 人物框=74 小地图=scrolled
+[16:00:39] [state] IDLE 摸鱼停顿 0.91s
+[16:00:39] [human] 非阻塞摸鱼停顿 0.91s
+[16:00:40] [state] POSITION 走向 1200（当前 752）
+[16:00:41] [locate] 黄点冻结判定：有移动指令但 1.0s 零位移 dot=(103.8,92.8) 候选=2 → 加入排斥黑名单 TTL 8s（累计 1 次，当前黑名单 1 个）
+[16:00:41] [human] 长距离走动中短跳一次
+[16:00:41] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.32 hint=0 wx=123 Δ=5px
+[16:00:41] [locate] 接管平台 pid None→None world=(117,63)→(-805,33) resid=None cands=[无候选（x 超出所有平台）]
+[16:00:41] [locate] 快/慢路径连续 3 次一致（Δ=14px≤20）→ 提前退出滚动匹配窗口（第 3 次）
+[16:00:42] [state] DWELL 到达 x=795，停留 5.7s
+[16:00:43] [locate] 抑制跨层跳变 → (-202,-1043)（旧 (183,55)）等下一帧确认
+[16:00:43] [path] 世界坐标不可用 → 平台回退视觉值 #None
+[16:00:43] [control] tick 均值=9.70ms P95=31.01ms 最大=45.01ms >30ms=16/300  sensor=44.6ms/230次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=45ms[无可分段]
+[16:00:44] [locate] 检测到世界坐标冻结，重置小地图缓存（锚点位移=41px(横向) 画面滚动帧=7 冻结=1.6s y固=1 锚点=有 指令=无，第 3 次）
+[16:00:44] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.32 hint=0 wx=-201 Δ=1px
+[16:00:44] [locate] 接管平台 pid None→None world=(-202,-1043)→(139,-24) resid=None cands=[无候选（x 超出所有平台）]
+[16:00:44] [locate] 接管平台 pid None→None world=(-202,-1043)→(-201,-1194) resid=None cands=[无候选（x 超出所有平台）]
+[16:00:44] [locate] 接管平台 pid None→None world=(-210,-1043)→(-201,-1194) resid=None cands=[无候选（x 超出所有平台）]
+[16:00:44] [locate] 快/慢路径连续 3 次一致（Δ=9px≤20）→ 提前退出滚动匹配窗口（第 4 次）
+[16:00:44] [sensor] 世界在动但锚点不动 → 下一帧强制全局重定位
+[16:00:45] [human] 停留中转身观望（left）
+[16:00:46] [vision] 均值/P95 yolo=25.9/40.1ms  bars=2.5/6.9ms  loop=12.4/39.0ms  capture=1.2/2.6ms  anchor=5.3/11.6ms  tracker=10.1/31.9ms  platform=1.0/4.3ms  probe=29.0/54.8ms  fast=409 slow=23 慢路径占比=5% 提前退窗=4  锚点源=nametag_fast:75 人物框=84 小地图=scrolled
+[16:00:47] [human] 停留中转身观望（left）
+[16:00:47] [state] POSITION 走向 1200（当前 693）
+[16:00:48] [state] IDLE 反应延迟 0.11s
+[16:00:48] [state] POSITION 走向 1185（当前 693）
+[16:00:48] [state] IDLE 摸鱼停顿 0.87s
+[16:00:48] [human] 非阻塞摸鱼停顿 0.87s
+[16:00:49] [state] POSITION 走向 1185（当前 713）
+[16:00:50] [locate] 抑制跨层跳变 → (391,61)（旧 (-204,-1039)）等下一帧确认
+[16:00:50] [human] 长距离走动中短跳一次
+[16:00:52] [control] tick 均值=18.98ms P95=54.73ms 最大=89.37ms >30ms=48/300  sensor=37.5ms/317次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=40ms[无可分段]
+[16:00:52] [human] 长距离走动中短跳一次
+[16:00:53] [vision] 均值/P95 bars=2.6/7.2ms  loop=11.8/29.9ms  capture=1.3/2.6ms  tracker=8.2/19.9ms  anchor=5.2/9.6ms  probe=31.1/51.1ms  platform=1.9/4.4ms  yolo=27.0/44.1ms  fast=516 slow=25 慢路径占比=5% 提前退窗=4  锚点源=nametag_fast:75 人物框=79 小地图=scrolled
+[16:00:55] [state] IDLE 摸鱼停顿 1.08s
+[16:00:55] [human] 非阻塞摸鱼停顿 1.08s
+[16:00:56] [state] POSITION 走向 1185（当前 742）
+[16:00:57] [human] 长距离走动中短跳一次
+[16:00:58] [patrol] 宽屏空场提前折返 → left（vis=[484,1760] safe=[-3825,1755] target=818）
+[16:00:58] [state] DWELL 到达 x=793，停留 6.2s
+[16:00:58] [locate] 抑制跨层跳变 → (-212,-1039)（旧 (1282,63)）等下一帧确认
+[16:00:59] [vision] 均值/P95 yolo=22.9/33.2ms  bars=1.8/5.0ms  loop=9.2/20.8ms  capture=1.0/1.6ms  tracker=6.3/14.0ms  anchor=4.0/6.4ms  probe=24.9/39.1ms  platform=0.5/1.4ms  fast=618 slow=28 慢路径占比=4% 提前退窗=4  锚点源=nametag_fast:75 人物框=73 小地图=scrolled
+[16:01:00] [control] tick 均值=9.78ms P95=28.09ms 最大=90.34ms >30ms=13/300  sensor=70.7ms/395次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=90ms[无可分段]
+[16:01:01] [state] IDLE 摸鱼停顿 0.66s
+[16:01:01] [human] 非阻塞摸鱼停顿 0.66s
+[16:01:02] [state] DWELL 停留至 2.1s
+[16:01:02] [human] 停留中转身观望（left）
+[16:01:04] [state] POSITION 走向 179（当前 730）
+[16:01:04] [state] IDLE 反应延迟 0.07s
+[16:01:04] [state] POSITION 走向 179（当前 730）
+[16:01:05] [locate] 检测到世界坐标冻结，重置小地图缓存（锚点位移=49px(横向) 画面滚动帧=0 冻结=2.5s y固=1 锚点=有 指令=有，第 4 次）
+[16:01:05] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=0 wx=1260 Δ=20px
+[16:01:05] [locate] 接管平台 pid None→None world=(1241,62)→(-201,-1194) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:05] [locate] 滚动视口匹配接管 world=(1245,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=30px
+[16:01:05] [locate] 抑制跨层跳变 → (1225,62)（旧 (-209,-1194)）等下一帧确认
+[16:01:05] [human] 长距离走动中短跳一次
+[16:01:05] [state] IDLE 摸鱼停顿 0.99s
+[16:01:05] [human] 非阻塞摸鱼停顿 0.99s
+[16:01:05] [locate] 滚动视口匹配接管 world=(1179,-35) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=29px
+[16:01:05] [locate] 接管平台 pid 1→None world=(1130,-22)→(1158,-56) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:05] [wfence] 越过硬边界需退回 70px 缓冲才解除（x=1166，平台 #8，安全区 [1555,1685]）
+[16:01:05] [wfence] world x=1166 越过 #8 围栏 [1485,1755] → 朝中点 1620 走
+[16:01:05] [state] FENCE 世界围栏 #8 1166→1620
+[16:01:05] [locate] 接管平台 pid 1→None world=(1128,-36)→(1157,-72) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:06] [locate] 接管平台 pid 1→None world=(1111,-40)→(1140,-77) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:06] [locate] 接管平台 pid 1→None world=(1114,-20)→(1143,-54) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:06] [locate] 接管平台 pid 1→None world=(1094,-23)→(1123,-57) resid=None cands=[无候选（x 超出所有平台）]
+[16:01:06] [locate] 滚动视口匹配接管 world=(1123,-57) pid=None score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:06] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1112 Δ=28px
+[16:01:06] [wfence] 强制解除围栏：已掉离锁定平台（Y 差 92px > 90px（bias -3px）） → 松键交回上层（RECOVER 可接管）
+[16:01:06] [state] DWELL 到达 x=585，停留 3.7s
+[16:01:06] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:06] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:07] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:07] [vision] 均值/P95 yolo=26.9/46.2ms  bars=2.7/7.0ms  loop=15.8/48.7ms  capture=1.5/4.3ms  tracker=16.1/37.2ms  anchor=5.6/13.3ms  platform=1.4/5.5ms  probe=32.8/58.1ms  fast=735 slow=32 慢路径占比=4% 提前退窗=4  锚点源=nametag_fast:75 人物框=93 小地图=scrolled
+[16:01:07] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1129 Δ=28px
+[16:01:07] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:07] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:08] [human] 停留中转身观望（left）
+[16:01:08] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:08] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1119 Δ=28px
+[16:01:08] [control] tick 均值=15.13ms P95=43.71ms 最大=72.95ms >30ms=34/300  sensor=50.7ms/479次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=42ms[无可分段]
+[16:01:08] [locate] 滚动视口匹配接管 world=(1119,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:08] [locate] 滚动视口匹配接管 world=(1119,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:09] [locate] 滚动视口匹配接管 world=(1119,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:09] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1119 Δ=28px
+[16:01:09] [locate] 滚动视口匹配接管 world=(1119,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:10] [locate] 滚动视口匹配接管 world=(1119,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:10] [state] POSITION 走向 599（当前 651）
+[16:01:10] [state] IDLE 反应延迟 0.06s
+[16:01:10] [state] POSITION 走向 599（当前 651）
+[16:01:10] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1119 Δ=28px
+[16:01:10] [locate] 滚动视口匹配接管 world=(1095,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:10] [state] DWELL 到达 x=618，停留 6.1s
+[16:01:10] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.35 hint=Y stable=Y Δ=27px
+[16:01:10] [state] IDLE 摸鱼停顿 1.98s
+[16:01:10] [human] 非阻塞摸鱼停顿 1.98s
+[16:01:11] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.35 hint=Y stable=Y Δ=27px
+[16:01:11] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1053 Δ=27px
+[16:01:11] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:11] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:12] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:12] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1053 Δ=17px
+[16:01:12] [locate] 检测到世界坐标冻结，重置小地图缓存（锚点位移=42px(横向) 画面滚动帧=7 冻结=1.8s y固=1 锚点=有 指令=无，第 5 次）
+[16:01:12] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:12] [state] DWELL 停留至 3.8s
+[16:01:13] [human] 停留中转身观望（left）
+[16:01:13] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:13] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1053 Δ=27px
+[16:01:13] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:13] [state] IDLE 摸鱼停顿 1.68s
+[16:01:13] [human] 非阻塞摸鱼停顿 1.68s
+[16:01:13] [locate] 滚动视口匹配接管 world=(1053,34) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:14] [locate] 滚动视口匹配接管 world=(1055,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:14] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1055 Δ=27px
+[16:01:14] [locate] 滚动视口匹配接管 world=(1055,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:14] [locate] 滚动视口匹配接管 world=(1055,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:15] [locate] 滚动视口匹配接管 world=(1055,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:15] [state] DWELL 停留至 1.2s
+[16:01:15] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1055 Δ=27px
+[16:01:15] [locate] 滚动视口匹配接管 world=(1055,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:15] [human] 停留中转身观望（left）
+[16:01:15] [locate] 滚动视口匹配接管 world=(1045,35) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=27px
+[16:01:16] [locate] 滚动视口匹配接管 world=(1045,35) pid=1 score=0.93 margin=0.35 hint=Y stable=Y Δ=27px
+[16:01:16] [control] tick 均值=8.71ms P95=24.02ms 最大=39.90ms >30ms=5/300  sensor=37.7ms/556次  换向被挡=0  lock=0 switch=0 abort=0 cd=0 cast=0 reach=0  最慢tick=39ms[无可分段]
+[16:01:16] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.35 hint=1 wx=1045 Δ=27px
+[16:01:16] [state] POSITION 走向 747（当前 650）
+[16:01:16] [state] IDLE 反应延迟 0.07s
+[16:01:16] [locate] 滚动视口匹配接管 world=(1045,35) pid=1 score=0.93 margin=0.35 hint=Y stable=Y Δ=27px
+[16:01:16] [state] POSITION 走向 747（当前 651）
+[16:01:17] [locate] 滚动视口匹配接管 world=(1067,35) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:17] [locate] 滚动视口匹配接管 world=(1095,31) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:17] [state] DWELL 到达 x=726，停留 5.4s
+[16:01:17] [vision] 均值/P95 bars=1.8/4.6ms  loop=25.1/77.2ms  capture=1.1/2.1ms  tracker=33.3/60.2ms  yolo=25.2/46.7ms  anchor=4.2/7.2ms  platform=0.6/1.8ms  probe=22.8/33.8ms  fast=876 slow=45 慢路径占比=5% 提前退窗=4  锚点源=nametag_fast:75 人物框=123 小地图=scrolled
+[16:01:17] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1129 Δ=28px
+[16:01:17] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:18] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:18] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:18] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1129 Δ=28px
+[16:01:18] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:19] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:19] [locate] 滚动视口匹配接管 world=(1129,33) pid=1 score=0.93 margin=0.36 hint=Y stable=Y Δ=28px
+[16:01:19] [locate] 滚动匹配试探 matched=1 score=0.93 margin=0.36 hint=1 wx=1129 Δ=28px
