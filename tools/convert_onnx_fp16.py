@@ -1,4 +1,4 @@
-"""将本地 YOLO FP32 ONNX 模型转换为同目录 *_fp16.onnx，并可选做 CUDA 耗时基准对比。
+r"""将本地 YOLO FP32 ONNX 模型转换为同目录 *_fp16.onnx，并可选做 CUDA 耗时基准对比。
 
 用法示例：
   .\.venv\Scripts\python.exe tools\convert_onnx_fp16.py --map 211040000 --bench

@@ -85,6 +85,132 @@ class Snapshot:
     locate_source: str = ""                 # C-388：定位信源 minimap / flow_fallback
 
 
+# ---------------- P2 (C-455) 异步 YOLO 推理线程 ----------------
+class AsyncYoloWorker(threading.Thread):
+    """独立后台 YOLO 推理线程（覆盖式最新帧槽 + 时间节流，永不阻塞 60Hz 定位热路径）。
+
+    设计要点：
+      1. 单槽覆盖（绝不用 FIFO 队列）：主循环每帧调用 `submit(frame)` 仅覆盖最新引用，
+         推理线程醒来永远消费最新画面，避免节流后积压旧帧导致时间戳超龄。
+      2. 时间节流（默认 15 Hz）：稳定占用 GPU/CPU 预算，给主循环与控制线程留足余量。
+      3. 接管休眠联动：`set_paused(True)` 后零推理，与 VisionWorker 同步恢复。
+    """
+
+    def __init__(self, detector: Any, *, max_hz: float = 15.0, log=print):
+        super().__init__(daemon=True, name="yolo_async")
+        self.detector = detector
+        self.max_hz = max(1.0, float(max_hz or 15.0))
+        self._min_interval = 1.0 / self.max_hz
+        self.log = log
+        self._stopped = threading.Event()
+        self._paused_evt = threading.Event()
+        self._resume_evt = threading.Event()
+        self._resume_evt.set()
+        # 单槽最新帧（覆盖写、原子取）
+        self._slot_lock = threading.Lock()
+        self._slot_frame = None
+        self._slot_ts: float = 0.0
+        self._slot_evt = threading.Event()
+        # 带时间戳结果缓存
+        self._res_lock = threading.Lock()
+        self._res_seq: int = 0
+        self._res_monsters: List[Detection] = []
+        self._res_players: List[Detection] = []
+        self._res_ts: float = 0.0
+        self._res_infer_ms: float = 0.0
+        self.inferred_frames: int = 0
+        self.dropped_frames: int = 0
+
+    def submit(self, frame, ts: Optional[float] = None) -> None:
+        """非阻塞覆盖写入最新帧（<0.01ms）。"""
+        if frame is None or self._stopped.is_set() or self._paused_evt.is_set():
+            return
+        now = time.perf_counter() if ts is None else float(ts)
+        with self._slot_lock:
+            if self._slot_frame is not None:
+                self.dropped_frames += 1
+            self._slot_frame = frame
+            self._slot_ts = now
+        self._slot_evt.set()
+
+    def poll(self, last_seq: int) -> Optional[Tuple[int, List[Detection], List[Detection], float, float]]:
+        """非阻塞读取新完成的关键帧结果；无更新时返回 None。"""
+        with self._res_lock:
+            if self._res_seq <= last_seq:
+                return None
+            return (
+                self._res_seq,
+                list(self._res_monsters),
+                list(self._res_players),
+                self._res_ts,
+                self._res_infer_ms,
+            )
+
+    def set_paused(self, paused: bool) -> None:
+        if paused:
+            self._paused_evt.set()
+            self._resume_evt.clear()
+            with self._slot_lock:
+                self._slot_frame = None
+            self._slot_evt.clear()
+        else:
+            self._paused_evt.clear()
+            self._resume_evt.set()
+
+    def stop(self) -> None:
+        self._stopped.set()
+        self._resume_evt.set()
+        self._slot_evt.set()
+
+    def run(self) -> None:
+        try:
+            cv2.setNumThreads(1)
+        except Exception:
+            pass
+        last_start = 0.0
+        err_logged = False
+        while not self._stopped.is_set():
+            if self._paused_evt.is_set():
+                self._resume_evt.wait(0.05)
+                continue
+            if not self._slot_evt.wait(0.05):
+                continue
+            if self._stopped.is_set() or self._paused_evt.is_set():
+                continue
+            # 时间节流：在等待窗口结束后再原子取出“最新”一帧，绝不消费过时帧
+            if last_start > 0.0:
+                rem = self._min_interval - (time.perf_counter() - last_start)
+                if rem > 0.001:
+                    self._stopped.wait(rem)
+                    if self._stopped.is_set() or self._paused_evt.is_set():
+                        continue
+            with self._slot_lock:
+                frame = self._slot_frame
+                self._slot_frame = None
+                self._slot_evt.clear()
+            if frame is None:
+                continue
+            last_start = time.perf_counter()
+            try:
+                _mons, _pls = self.detector.detect_split(frame)
+                _done = time.perf_counter()
+                _ms = (_done - last_start) * 1000.0
+                with self._res_lock:
+                    self._res_seq += 1
+                    self._res_monsters = list(_mons or [])
+                    self._res_players = list(_pls or [])
+                    self._res_ts = _done
+                    self._res_infer_ms = _ms
+                self.inferred_frames += 1
+            except Exception as exc:  # noqa: BLE001
+                if not err_logged:
+                    err_logged = True
+                    try:
+                        self.log(f"[yolo_async] 异步推理异常（已捕获）：{exc}")
+                    except Exception:
+                        pass
+
+
 # ---------------- 视觉线程 ----------------
 class VisionWorker(threading.Thread):
     def __init__(self, window: WindowManager, locator: MinimapLocator, detector: YoloDetector,
@@ -101,7 +227,10 @@ class VisionWorker(threading.Thread):
                  template_dir: str = "",
                  status_bars=None,
                  fill_cfg: Optional[dict] = None,
-                 facing_cfg: Optional[dict] = None):
+                 facing_cfg: Optional[dict] = None,
+                 async_yolo: bool = True,
+                 yolo_max_hz: float = 15.0,
+                 yolo_stale_sec: float = 0.45):
         super().__init__(daemon=True, name="vision")
         # C-180：OpenCV 默认会开满所有核（matchTemplate 内部并行），与 ONNX Runtime
         # 的 YOLO CPU 推理抢核，实测视觉线程 P95 从 40ms 掉到 60ms+。
@@ -115,6 +244,11 @@ class VisionWorker(threading.Thread):
         self.detector = detector
         self.tracker = tracker
         self.yolo_every_n = max(1, int(yolo_every_n))
+        self.async_yolo = bool(async_yolo)
+        self.yolo_max_hz = max(1.0, float(yolo_max_hz or 15.0))
+        self.yolo_stale_sec = max(0.10, float(yolo_stale_sec or 0.45))
+        self._yolo_worker: Optional[AsyncYoloWorker] = None
+        self._yolo_seq: int = 0
         self.interval = 1.0 / max(5.0, capture_fps)
         self.log = log
         self.frame_source = frame_source      # 可选：() -> BGR frame（录像回放/测试用）
@@ -634,6 +768,12 @@ class VisionWorker(threading.Thread):
         else:
             self._paused_evt.clear()
             self._resume_evt.set()
+        _yw = getattr(self, "_yolo_worker", None)
+        if _yw is not None:
+            try:
+                _yw.set_paused(bool(paused))
+            except Exception:
+                pass
         # C-309：采集端若正在向共享内存（LocalKVM_Frame_v1）供图，接管休眠只停 YOLO/识别，
         # 保留底层采集继续推帧给测谎消费端（避免消费端报 SHM_STALL）。
         if not (paused and getattr(self.cap, "keeps_capture_alive_on_pause", False)):
@@ -707,6 +847,12 @@ class VisionWorker(threading.Thread):
             self._resume_evt.set()
         except Exception:
             pass
+        _yw = getattr(self, "_yolo_worker", None)
+        if _yw is not None:
+            try:
+                _yw.stop()
+            except Exception:
+                pass
 
     # ---- C-218：NPC 弹窗守护（真机实测：弹窗一出，所有按键都被吃掉）----
     DIALOG_ROI = (460, 270, 960, 480)      # 对话框区域（C-218 实测标定：白占比 0.30→0.53）
@@ -936,6 +1082,13 @@ class VisionWorker(threading.Thread):
     def run(self):
         if self.frame_source is None:
             self.cap = ScreenCapture(self.window, use_async_thread=False, prefer_wgc=True, max_fps=60)
+        if self.detector is not None and self.async_yolo:
+            _yw = AsyncYoloWorker(self.detector, max_hz=self.yolo_max_hz, log=self.log)
+            if self._paused_evt.is_set():
+                _yw.set_paused(True)
+            self._yolo_worker = _yw
+            self._yolo_seq = 0
+            _yw.start()
         last_dets: List[Detection] = []
         n = 0
         prev_dot: Optional[tuple] = None
@@ -1355,7 +1508,28 @@ class VisionWorker(threading.Thread):
                 box, loc, dot_norm = self._loc_cache
                 res = None
             h, w = frame.shape[:2]
-            if self.detector is not None and n % self.yolo_every_n == 0:
+            _got_new_yolo = False
+            if self._yolo_worker is not None:
+                # P2 (C-455)：覆盖式提交最新帧 + 非阻塞收割异步关键帧，主循环零推理阻塞
+                self._yolo_worker.submit(frame, _now)
+                _yres = self._yolo_worker.poll(self._yolo_seq)
+                if _yres is not None:
+                    self._yolo_seq, _mons, _pls, _yts, _yms = _yres
+                    self._last_yolo_ts = _yts
+                    _trk = getattr(self, "_mob_tracker", None)
+                    last_dets = _trk.update(_mons, _yts) if _trk is not None else _mons
+                    if _pls or self._last_players:
+                        self._last_players = _pls
+                        self._last_players_ts = _yts
+                        if _pls:
+                            self._players_seen = getattr(self, "_players_seen", 0) + len(_pls)
+                    self._vision_stage("yolo", _yms)
+                    _got_new_yolo = True
+                elif (last_dets and self._last_yolo_ts > 0.0
+                      and (_now - self._last_yolo_ts) > self.yolo_stale_sec):
+                    # 缓存超龄自动作废，避免战斗层追打过期幽灵框
+                    last_dets = []
+            elif self.detector is not None and n % self.yolo_every_n == 0:
                 _t2 = time.perf_counter()
                 # C-186：一次推理同时拿怪物 + 人物候选（人物不入 monsters 列表）
                 _mons, _pls = self.detector.detect_split(frame)
@@ -1369,12 +1543,13 @@ class VisionWorker(threading.Thread):
                     if _pls:
                         self._players_seen = getattr(self, "_players_seen", 0) + len(_pls)
                 self._vision_stage("yolo", (time.perf_counter() - _t2) * 1000)
-            # C-282：YOLO 间隔帧的小 ROI 模板补帧
+                _got_new_yolo = True
+            # C-282：YOLO 间隔帧的小 ROI 模板补帧（与 P2 异步关键帧无缝衔接）
             self._fill_count = 0
             self._fill_cam_dx = None
             _cur_gray_nav = None
             if (self._fill_enabled and self.detector is not None and last_dets
-                    and n % self.yolo_every_n != 0):
+                    and not _got_new_yolo):
                 try:
                     _tf = time.perf_counter()
                     cur_gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -1727,6 +1902,10 @@ class VisionWorker(threading.Thread):
             sleep = self.interval - (time.perf_counter() - t0)
             if sleep > 0:
                 time.sleep(sleep)
+        _yw_end = getattr(self, "_yolo_worker", None)
+        if _yw_end is not None:
+            _yw_end.stop()
+            _yw_end.join(timeout=1.0)
         if self.cap:
             self.cap.release()
 
