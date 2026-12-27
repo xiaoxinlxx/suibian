@@ -20,6 +20,9 @@ const APP = {
   liveTimer: null,
   stateTimer: null,
   lastFrameUrl: null,
+  previewEnabled: (function () {
+    try { return localStorage.getItem('tlz_preview_enabled') !== '0'; } catch (e) { return true; }
+  })(),
   miniOpen: false,
   devInit: false,        // C-259：推理设备只初始化一次
   devTouched: false,     // C-259：用户手动改过就不再被轮询覆盖
@@ -556,7 +559,7 @@ function stopLiveTimers() {
 function restartTimers() {
   stopLiveTimers();
   if (APP.override) return;                        // 接管中不轮询
-  if (APP.view === 'overview') {
+  if (APP.view === 'overview' && APP.previewEnabled) {
     APP.frameTimer = setInterval(pullFrame, 180);
   }
   if (APP.view === 'map') {
@@ -630,6 +633,7 @@ async function pullState() {
   renderRestStatus(st);
   renderBuffStatus(st);
   renderPetStatus(st);
+  renderHsStatus(st);
 
   setBar('hp', st.hp); setBar('mp', st.mp); setBar('exp', st.exp);
   if (st.skills) {
@@ -703,8 +707,34 @@ function fmtTime(sec) {
 }
 
 /* ---------------- 画面 ---------------- */
+function applyPreviewToggle(enabled) {
+  APP.previewEnabled = !!enabled;
+  try { localStorage.setItem('tlz_preview_enabled', APP.previewEnabled ? '1' : '0'); } catch (e) {}
+  const btn = $('#btnTogglePreview');
+  if (btn) btn.textContent = APP.previewEnabled ? '关闭预览' : '开启预览';
+  const img = $('#frameImg');
+  const ph = $('#framePh');
+  const box = $('#frameBox');
+  if (!APP.previewEnabled) {
+    if (APP.frameTimer) { clearInterval(APP.frameTimer); APP.frameTimer = null; }
+    if (img) img.classList.add('hide');
+    if (ph) {
+      ph.textContent = '预览已关闭（2.5 秒后机器人零编码开销）';
+      ph.classList.remove('hide');
+    }
+    if (box) box.style.minHeight = '72px';
+  } else {
+    if (ph) ph.textContent = '等待首帧…';
+    if (box) box.style.minHeight = '';
+    if (!APP.override && APP.view === 'overview') {
+      if (!APP.frameTimer) APP.frameTimer = setInterval(pullFrame, 180);
+      pullFrame();
+    }
+  }
+}
+
 async function pullFrame() {
-  if (APP.override) return;
+  if (APP.override || !APP.previewEnabled) return;
   const life = APP.life;
   let res;
   try {
@@ -2040,6 +2070,74 @@ $('#btnStop').addEventListener('click', async () => {
 // C-392：已移除失效的 #btnHunt（后端无 hunt_enabled 分支）
 
 $('#btnRefreshLogs').addEventListener('click', pullLogs);
+if ($('#btnTogglePreview')) {
+  applyPreviewToggle(APP.previewEnabled);
+  $('#btnTogglePreview').addEventListener('click', () => applyPreviewToggle(!APP.previewEnabled));
+}
+
+/* ---------------- C-460：吃花（HS）模式控制与回显 ---------------- */
+function renderHsStatus(st) {
+  const cfg = (st && st.hs_mode_cfg) || {};
+  const live = (st && st.hs_mode) || null;
+  const enabled = live ? !!live.enabled : !!cfg.enabled;
+  const chk = $('#chkHsMode');
+  if (chk && document.activeElement !== chk) chk.checked = enabled;
+
+  const pState = $('#pillHsState');
+  if (pState) {
+    const hsSt = live ? String(live.state || 'IDLE') : (enabled ? '待机' : '关');
+    const cd = live && Number(live.cooldown_left_sec || 0) > 0
+      ? `（冷却 ${Number(live.cooldown_left_sec).toFixed(0)}s）` : '';
+    pState.textContent = '状态：' + (enabled ? hsSt + cd : '关');
+    pState.className = 'pill' + (!enabled ? '' : (hsSt === 'GOTO_HS' || hsSt === 'WAIT_HS' ? ' warn' : ' ok'));
+  }
+
+  const pBuff = $('#pillHsBuff');
+  if (pBuff) {
+    const b = (live && live.buff) || null;
+    if (!b || !enabled) {
+      pBuff.textContent = 'Buff：-';
+      pBuff.className = 'pill';
+    } else {
+      const bs = String(b.state || 'absent');
+      const sc = Number(b.score || 0).toFixed(2);
+      const vr = Number(b.v_ratio || 0).toFixed(2);
+      pBuff.textContent = `Buff：${bs} (s=${sc} v=${vr})`;
+      pBuff.className = 'pill ' + (bs === 'bright' ? 'ok' : (bs === 'dim' ? 'warn' : ''));
+    }
+  }
+
+  const pSpot = $('#pillHsSpot');
+  if (pSpot) {
+    const sp = (live && live.spot) || cfg.spot || {};
+    if (sp.platform_id != null && sp.platform_id !== '') {
+      pSpot.textContent = `花位：#${sp.platform_id} x=${Number(sp.world_x || 0).toFixed(0)}`;
+    } else {
+      pSpot.textContent = '花位：未设置';
+    }
+  }
+}
+
+if ($('#chkHsMode')) {
+  $('#chkHsMode').addEventListener('change', async () => {
+    const on = !!$('#chkHsMode').checked;
+    await cmd('update_params', {hs_mode: {enabled: on}});
+    await pullState();
+  });
+}
+if ($('#btnRecordHsSpot')) {
+  $('#btnRecordHsSpot').addEventListener('click', async () => {
+    const st = APP.lastState || {};
+    const pid = st.platform_id != null ? st.platform_id : st.platform;
+    const wx = Number(st.world_x);
+    if (pid == null || !Number.isFinite(wx)) {
+      alert('当前未能读到角色平台或 world_x，请先运行并确认小地图定位正常');
+      return;
+    }
+    await cmd('update_params', {hs_mode: {spot: {platform_id: Number(pid), world_x: Math.round(wx)}}});
+    await pullState();
+  });
+}
 
 /* ---------------- 暂停 / 恢复（C-258） ---------------- */
 async function togglePause() {

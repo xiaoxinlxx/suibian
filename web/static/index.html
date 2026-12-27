@@ -83,13 +83,25 @@
         <button class="act ghost" id="btnPause">暂停 / 恢复（F10）</button>
         <button class="act ghost" id="btnRefreshLogs">刷新日志</button>
       </div>
+      <div class="row" style="margin-top:12px;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:8px">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600">
+          <input type="checkbox" id="chkHsMode"/> 吃花（HS）模式
+        </label>
+        <span class="pill" id="pillHsState">状态：关</span>
+        <span class="pill" id="pillHsBuff">Buff：-</span>
+        <span class="pill" id="pillHsSpot">花位：未设置</span>
+        <button class="act ghost" id="btnRecordHsSpot" style="margin-left:auto;padding:4px 10px;font-size:12px" title="把角色当前所在平台与 world_x 记为预设花位">记录当前位置为花位</button>
+      </div>
       <p class="card-note">
         快捷键：<b>F9</b> 启动　·　<b>F10</b> 暂停/恢复　·　<b>F12</b> 急停（焦点在输入框内 / 小游戏接管中时不拦截）
       </p>
     </div>
 
     <div class="card">
-      <h2>实时标注画面 <small>按需取帧（2.5 秒租约）</small></h2>
+      <div class="row" style="align-items:center;margin-bottom:8px">
+        <h2 style="margin:0">实时标注画面 <small>按需取帧（2.5 秒租约）</small></h2>
+        <button class="act ghost" id="btnTogglePreview" style="margin-left:auto;padding:4px 10px;font-size:12px" title="关闭后停止向 /api/frame 轮询，2.5 秒后机器人零编码开销">关闭预览</button>
+      </div>
       <div class="frame" id="frameBox">
         <div class="ph" id="framePh">等待首帧…</div>
         <img id="frameImg" alt="实时画面" class="hide"/>

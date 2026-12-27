@@ -195,7 +195,7 @@
       "cast_lock_ms": 220,
       "switch_margin_px": 90
     },
-    "mode": "patrol",
+    "mode": "map",
     "rope_sensor_hz": 10.0,
     "auto_switch": {
       "max_stay_sec": 30.0,
@@ -496,7 +496,7 @@
   "path_walk_off_sec": 0.18,
   "path_verify_wrong_sec": 0.28,
   "path_landing_x_tol": 22.0,
-  "mode": "patrol",
+  "mode": "map",
   "ui_theme": "cyberpunk",
   "retro_client_root": "D:/MXD",
   "unity_client_root": "D:/MXD/冒险岛online",
@@ -679,11 +679,11 @@
     "full_ocr_fallback_sec": 30
   },
   "frame_fill": {
-    "enabled": true,
+    "enabled": false,
     "pad": 14,
     "accept": 0.55,
     "max_dets": 12,
-    "note": "C-282（SKILL Phase 4）：YOLO 关键帧间隔帧用小 ROI 模板匹配补怪物框（相机位移=命中框位移中位数）。失败退回旧框，宁旧勿错。"
+    "note": "C-282（SKILL Phase 4）：YOLO 关键帧间隔帧用小 ROI 模板匹配补怪物框（相机位移=命中框位移中位数）。P2 异步 GPU YOLO 已达 ~30Hz，默认关闭以节省主循环 5~9ms/帧。"
   },
   "visual_facing": {
     "enabled": true,
@@ -692,7 +692,7 @@
     "confirm": 3,
     "note": "C-282：独立视觉朝向估计（帽子左右模板分数，~1s 节流）；控制层连续 confirm 次与指令记忆不符才翻转，防击退/被撞背身空打。"
   },
-  "last_map_id": "211040000",
+  "last_map_id": "211030000",
   "notify": {
     "wecom": {
       "enabled": true,
@@ -739,5 +739,26 @@
       "log_path": "logs/chat_history.log"
     },
     "note": "C-442：已启用 party_guard（accept + MotionCursorLocator 相对鼠标闭环/回车降级）与 chat_guard（DeepSeek 纯 ASCII 短回复 + 高风险企微兜底）。"
+  },
+  "hs_mode": {
+    "enabled": false,
+    "spot": {
+      "platform_id": null,
+      "world_x": 0.0,
+      "tolerance_x": 20.0
+    },
+    "buff_roi": [],
+    "buff_template_path": "assets/buffs/hs_icon.png",
+    "buff_match_mode": "hybrid",
+    "buff_match_threshold": 0.8,
+    "buff_edge_threshold": 0.65,
+    "buff_brightness_min_ratio": 0.78,
+    "buff_renew_on_dim": true,
+    "buff_check_interval_sec": 1.0,
+    "buff_miss_confirm": 2,
+    "buff_fresh_confirm": 1,
+    "fallback_interval_sec": 105.0,
+    "max_wait_sec": 12.0,
+    "retry_cooldown_sec": 20.0
   }
 }

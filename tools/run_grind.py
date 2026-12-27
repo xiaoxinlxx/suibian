@@ -398,6 +398,12 @@ def _telemetry_payload(*, snap, control, fps, elapsed, map_id, lease_state,
             payload["pet_feed"] = pet_feeder.status()
         except Exception:
             pass
+    hs_mgr = getattr(control, "_hs_mgr", None)
+    if hs_mgr is not None:
+        try:
+            payload["hs_mode"] = hs_mgr.status()
+        except Exception:
+            pass
     if ocr_state:
         ocr = dict(ocr_state)
         payload["exp_percent"] = ocr.get("exp_percent")
@@ -1522,6 +1528,8 @@ def main():
             f"{_al.nametag_masked_thr:.2f}；背景换了不降分，别人的名字会被挡）")
     else:
         log("[人物] 铭牌文字验证=关（回退整块灰度匹配）")
+    if isinstance(cfg.get("hs_mode"), dict):
+        grind["hs_mode"] = dict(cfg["hs_mode"])
     control = ControlWorker(vision, driver, graph, grind, dry_run=args.dry_run, log=log)
     _party_guard, _chat_guard = _start_social_guards(
         cfg, vision, control, wecom_notifier, ROOT, log
@@ -1732,6 +1740,14 @@ def main():
                         try:
                             control.request_anchor_reset()
                             log("[锚点] 收到 stdin 指令 → 以当前位置重设巡逻中点")
+                        except Exception:
+                            pass
+                    elif _cmd == "hs_mode":
+                        try:
+                            _hc = (_msg or {}).get("hs_mode")
+                            if isinstance(_hc, dict):
+                                control.update_hs_mode(_hc)
+                                log(f"[hs] 收到热更新：enabled={bool(_hc.get('enabled'))} spot={_hc.get('spot')}")
                         except Exception:
                             pass
             except Exception:

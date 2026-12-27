@@ -548,8 +548,10 @@ class RuntimeEngine:
         # C-394：自动补 Buff 与自动投喂宠物配置回显
         from src.engine.buff_manager import normalize_buffs_config     # noqa: PLC0415
         from src.engine.pet_feeder import normalize_pet_feed_config    # noqa: PLC0415
+        from src.engine.hs_manager import normalize_hs_mode_config     # noqa: PLC0415
         st["buffs_cfg"] = normalize_buffs_config(_g.get("buffs"))
         st["pet_feed_cfg"] = normalize_pet_feed_config(_g.get("pet_feed"))
+        st["hs_mode_cfg"] = normalize_hs_mode_config(self.cfg.get("hs_mode"))
         # C-280：EXP OCR 配置回显（网页只读展示，改 ROI 请走 config）
         _ocr = self.cfg.get("status_bar_ocr") or {}
         st["status_bar_ocr"] = {"enabled": bool(_ocr.get("enabled", True)),
@@ -715,6 +717,8 @@ class RuntimeEngine:
             st["buffs"] = tm["buffs"]
         if isinstance(tm.get("pet_feed"), dict):
             st["pet_feed"] = tm["pet_feed"]
+        if isinstance(tm.get("hs_mode"), dict):
+            st["hs_mode"] = tm["hs_mode"]
         # C-313：把回环 24910 OverrideServer 接管态透传到 Web 控制面（SKILL.md Phase 6/7）
         if tm.get("override_active"):
             st["override_active"] = True
@@ -1913,6 +1917,28 @@ class RuntimeEngine:
                     from src.engine.pet_feeder import normalize_pet_feed_config  # noqa: PLC0415
                     grind["pet_feed"] = normalize_pet_feed_config(v)
                     changed.append("pet_feed")
+            elif k == "hs_mode":              # C-460：吃花（HS）模式热更新
+                if isinstance(v, dict):
+                    from src.engine.hs_manager import normalize_hs_mode_config  # noqa: PLC0415
+                    cur_hs = dict(cfg.get("hs_mode") or {})
+                    for hk, hv in v.items():
+                        if hk == "spot" and isinstance(hv, dict):
+                            sp = dict(cur_hs.get("spot") or {})
+                            sp.update(hv)
+                            cur_hs["spot"] = sp
+                        else:
+                            cur_hs[hk] = hv
+                    norm_hs = normalize_hs_mode_config(cur_hs)
+                    cfg["hs_mode"] = norm_hs
+                    changed.append("hs_mode")
+                    proc = self.proc
+                    if proc is not None and getattr(proc, "stdin", None) is not None:
+                        with self._stdin_lock:
+                            try:
+                                proc.stdin.write(json.dumps({"cmd": "hs_mode", "hs_mode": norm_hs}) + "\n")
+                                proc.stdin.flush()
+                            except Exception:
+                                pass
             elif k == "smart_grind":          # C-392：全图寻怪调度参数（smart_grind + auto_switch）
                 if isinstance(v, dict):
                     sg = dict(grind.get("smart_grind") or {})

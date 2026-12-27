@@ -1315,10 +1315,10 @@ class AnchorFreezeWatchdog:
                 f"非中心静态锚点 span={span:.0f}px cum={self._cum_dw:.0f}px "
                 f"dt={elapsed:.1f}s")
         elif (self._cum_dw >= self.center_cum_px
-              and (wx_span < self._cum_dw * 0.85 or span >= self.center_span_px)):
+              and wx_span < self._cum_dw * 0.85):
             tripped = True
             self.last_reason = (
-                f"中心区静态锚点 span={span:.0f}px cum={self._cum_dw:.0f}px "
+                f"中心区折返静态锚点 span={span:.0f}px cum={self._cum_dw:.0f}px "
                 f"dt={elapsed:.1f}s")
         if tripped:
             self.triggers += 1

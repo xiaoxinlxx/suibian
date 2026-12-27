@@ -2546,8 +2546,11 @@ class ControlWorker(threading.Thread):
         # C-394：非阻塞自动补 Buff 与自动投喂宠物
         from src.engine.buff_manager import BuffManager          # noqa: PLC0415
         from src.engine.pet_feeder import PetFeeder              # noqa: PLC0415
+        from src.engine.hs_manager import HsManager              # noqa: PLC0415
         self._buff_mgr = BuffManager(cfg.get("buffs"))
         self._pet_feeder = PetFeeder(cfg.get("pet_feed"))
+        self._hs_mgr = HsManager(cfg.get("hs_mode"), log=self.log)
+        self._hs_path_active = False
         # C-446 / C-447：在线滑行模型 + 对称 AOE 推拉面向 + 波次微停顿 + 平时多元化轻挪鼠
         from src.engine.combat_fluidity import CoastModel, MobVelocityTracker, TeleportGuard  # noqa: PLC0415
         from src.engine.micro_break import MicroBreakCfg, MicroBreakScheduler  # noqa: PLC0415
@@ -6546,6 +6549,90 @@ class ControlWorker(threading.Thread):
             self._tap_nb(key, self._dwell_ms(55, 105))
             self.log(f"[pet] 定时喂宠 -> 按 {key} (第 {feeder.feeds} 次)")
 
+    def update_hs_mode(self, raw_cfg: dict) -> None:
+        """C-460：热更新吃花（HS）模式配置（开关 / 花位坐标等）。"""
+        hs = getattr(self, "_hs_mgr", None)
+        if hs is None:
+            return
+        hs.update_config(raw_cfg, now=time.perf_counter())
+        if not hs.enabled and getattr(self, "_hs_path_active", False):
+            self._hs_path_active = False
+            self.path_fsm = None
+
+    def _tick_hs(self, snap: Snapshot, now: float) -> bool:
+        """C-460：吃花（HS）状态机驱动（优先级高于普通巡怪/打怪，低于急停与接管）。"""
+        hs = getattr(self, "_hs_mgr", None)
+        if hs is None or not hs.enabled:
+            return False
+        frame = None
+        try:
+            _lf = getattr(self.vision, "latest_frame", None)
+            if callable(_lf):
+                frame = _lf()
+        except Exception:
+            frame = None
+        dec = hs.tick(
+            now=now,
+            frame=frame,
+            platform_id=getattr(snap, "map_platform_id", None),
+            world_x=float(getattr(snap, "world_x", 0.0) or 0.0),
+            locate_ok=bool(getattr(snap, "locate_ok", False)),
+        )
+        if not dec.active:
+            if dec.action == "resume":
+                if getattr(self, "_hs_path_active", False):
+                    self._hs_path_active = False
+                    self.path_fsm = None
+                try:
+                    self._release_moves()
+                except Exception:
+                    pass
+                self._last_target_at = now
+            return False
+
+        # 进入吃花流程：清追怪锁、停攻击、临时放行 anchor 硬围栏
+        try:
+            self._release_attack()
+        except Exception:
+            pass
+        _ch = getattr(self, "_chase", None)
+        if _ch is not None:
+            try:
+                _ch.clear()
+            except Exception:
+                pass
+        self._wfence_active = False
+        self._wfence_dir = None
+
+        if dec.action == "stand_wait":
+            try:
+                self._release_moves()
+            except Exception:
+                pass
+            self._set_state("WAIT_HS", f"花位 #{dec.target_pid} x={dec.target_x:.0f} 等满亮新花")
+            return True
+
+        if dec.action == "navigate_platform" and dec.target_pid is not None:
+            self._hs_path_active = True
+            self._set_state("GOTO_HS", f"寻路前往花位平台 #{dec.target_pid}")
+            try:
+                self.start_path(int(dec.target_pid))
+            except Exception as exc:
+                self._hs_path_active = False
+                self.log(f"[hs][warn] 启动花位寻路失败：{exc}")
+            return True
+
+        if dec.action == "walk_x":
+            wx = float(getattr(snap, "world_x", 0.0) or 0.0)
+            direction = "right" if float(dec.target_x) >= wx else "left"
+            try:
+                self._hold_dir(direction)
+            except Exception:
+                pass
+            self._set_state("GOTO_HS", f"走向花位 x={dec.target_x:.0f}（当前 {wx:.0f}）")
+            return True
+        return True
+
     def _maybe_cast_buff(self, snap: Snapshot, now: float) -> bool:
         """C-394：安全地面态自动补 Buff；施法锁期间返回 True 暂停打怪/移动。"""
         mgr = getattr(self, "_buff_mgr", None)
@@ -7064,7 +7151,9 @@ class ControlWorker(threading.Thread):
                 self._sw_started_at = 0.0
                 # C-321：map 模式切层到达后同步更新 home_pid（防被 _recover_step 拉回初始平台）；
                 # 切层失败则记录失败退避，避免死磕同一根绳梯。
-                if _sw_tgt is not None:
+                if getattr(self, "_hs_path_active", False):
+                    self._hs_path_active = False
+                elif _sw_tgt is not None:
                     if _pf_ok:
                         self._sw_fail_counts.pop(int(_sw_tgt), None)
                         self._sw_fail_backoff_until.pop(int(_sw_tgt), None)
@@ -7149,6 +7238,10 @@ class ControlWorker(threading.Thread):
             return
         # C-447：平时多元化轻挪鼠（内部受“防三只手”门控保护）
         self._tick_idle_mouse(snap, now, in_long_break=False)
+
+        # C-460：吃花（HS）模式 —— 优先级高于普通巡怪/打怪，低于急停与人工接管
+        if self._tick_hs(snap, now):
+            return
 
         # C-394：安全地面态自动补 Buff（施法后摇锁期间让出控制权，不阻塞主循环）
         if self._maybe_cast_buff(snap, now):
@@ -8487,6 +8580,13 @@ class ControlWorker(threading.Thread):
         self._vf_streak = 0
         if getattr(self, "_stall_guard", None) is not None:
             self._stall_guard.reset()
+        _hs = getattr(self, "_hs_mgr", None)
+        if _hs is not None:
+            try:
+                _hs.on_override_resume(time.perf_counter())
+            except Exception:
+                pass
+        self._hs_path_active = False
         self._tp_reset(why)
         try:
             _drain = getattr(self.vision, "consume_tap_impulse", None)
