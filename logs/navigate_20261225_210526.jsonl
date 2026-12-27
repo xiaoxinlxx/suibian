@@ -1,6 +1,0 @@
-{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798203931.856}
-{"event": "nav_ok", "map": 200082100, "target_pid": 1, "edges_done": 5, "replans": 2, "failures": {"(5, 4, 'DOWN_JUMP', None)": 1}, "ts": 1798203945.385}
-{"event": "map_changed", "src": 200082100, "dst": 211000200, "actual": 211000200, "via": "canvas_match", "score": 0.942, "retries": 1, "ts": 1798203950.064}
-{"event": "load_map", "map_id": 211000200, "name": "冰雪山丘", "nodes": 6, "ladders": 7, "ts": 1798203950.068}
-{"event": "nav_ok", "map": 211000200, "target_pid": 2, "edges_done": 2, "replans": 2, "failures": {"(4, 1, 'DOWN_JUMP', None)": 1}, "ts": 1798203977.957}
-{"event": "hop_fail", "src": 211000200, "dst": 211000000, "reason": "align_no_world_timeout", "ts": 1798204012.091}

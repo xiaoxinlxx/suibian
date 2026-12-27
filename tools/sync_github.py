@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import base64
 import getpass
+import glob
 import hashlib
 import json
 import os
@@ -34,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRETS_DIR = os.path.join(ROOT, ".secrets")
 TOKEN_FILE = os.path.join(SECRETS_DIR, "github_token")
 GH_PAT_ENV = "GH_PAT"
-DEFAULT_REPO = "xiaoxinlxx/maple"
+DEFAULT_REPO = "xiaoxinlxx/suibian"
 
 
 class TokenAuthError(RuntimeError):
@@ -122,11 +123,12 @@ def is_skipped(path: str) -> bool:
     return os.path.splitext(p)[1].lower() in SKIP_EXTS
 
 
-# ---- C-283：仓库白名单（用户决定：GitHub 只放源码与日志，2026-12-06）----
-# 白名单外的一切（参考包/原型/驱动/地图缓存/项目文档/快照/cmd 启动器…）：
+# ---- C-283 / 精简同步白名单（GitHub 只放核心代码与最新日志）----
+# 白名单外的一切（参考包/原型/驱动/地图缓存/记忆与交接文档/快照/旧历史日志…）：
 #   ① 本地照常保留；② 远端存在的一律从树里摘除；③ 之后的新文件也进不了仓库。
-# C-299：新增 `firmware/`（ESP32-S3 HID 桥固件源码，属"源码"范畴）
-KEEP_DIRS = ("src/", "web/", "tools/", "tests/", "logs/", "firmware/")
+# C-299：含 `firmware/`（ESP32-S3 HID 桥固件源码）
+# 含 `wz_python_tool/`（`src/vision/` 依赖的 wzpy 解析库）
+KEEP_DIRS = ("src/", "web/", "tools/", "tests/", "firmware/", "wz_python_tool/", "logs/latest/")
 KEEP_TOP = {".gitignore", ".gitattributes", "config.json"}
 KEEP_LOG_EXTS = (".log", ".md", ".json", ".jsonl")
 
@@ -137,13 +139,45 @@ def in_keep_set(path: str) -> bool:
     if p.startswith("./"):
         p = p[2:]
     top = p.split("/", 1)[0] if "/" in p else p
-    if top in ("src", "web", "tools", "tests", "firmware"):
+    if top in ("src", "web", "tools", "tests", "firmware", "wz_python_tool"):
         return True
     if p in KEEP_TOP:
         return True
-    if p.startswith("logs/"):
+    # 日志只同步 logs/latest/ 下的最新运行日志与 logs/INDEX.md，不传历史旧日志
+    if p == "logs/INDEX.md" or p.startswith("logs/latest/"):
         return os.path.splitext(p)[1].lower() in KEEP_LOG_EXTS
     return False
+
+
+def prepare_latest_logs() -> list[str]:
+    """将 logs/ 下的最新运行日志整理到 logs/latest/，供精简同步（不删任何本地旧日志）。"""
+    logs_dir = os.path.join(ROOT, "logs")
+    latest_dir = os.path.join(logs_dir, "latest")
+    if not os.path.isdir(logs_dir):
+        return []
+    os.makedirs(latest_dir, exist_ok=True)
+    for name in os.listdir(latest_dir):
+        p = os.path.join(latest_dir, name)
+        if os.path.isfile(p):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    copied = []
+    for pat in ("grind_*.log", "navigate_*.log"):
+        cands = [p for p in glob.glob(os.path.join(logs_dir, pat))
+                 if os.path.isfile(p) and os.path.getsize(p) > 0]
+        if cands:
+            src = max(cands, key=os.path.getmtime)
+            dst = os.path.join(latest_dir, os.path.basename(src))
+            shutil.copy2(src, dst)
+            copied.append(os.path.relpath(dst, ROOT))
+    tel = os.path.join(logs_dir, "live_telemetry.json")
+    if os.path.isfile(tel) and os.path.getsize(tel) > 0:
+        dst = os.path.join(latest_dir, "live_telemetry.json")
+        shutil.copy2(tel, dst)
+        copied.append(os.path.relpath(dst, ROOT))
+    return copied
 
 
 def write_log_index(top: int = 30) -> None:
@@ -504,6 +538,9 @@ def main():
         if args.init_token:
             return 0
 
+    latest = prepare_latest_logs()
+    if latest:
+        print(f"[ok] 已整理最新日志到 logs/latest/（{len(latest)} 个）：" + ", ".join(os.path.basename(x) for x in latest))
     write_log_index()
     index = stage_and_index()
     files = sorted(index.keys())

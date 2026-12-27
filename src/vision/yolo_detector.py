@@ -322,24 +322,47 @@ class YoloDetector:
             else:
                 dev = "cpu"
         if dev.startswith("cuda") and "CUDAExecutionProvider" in avail:
-            # C-451：Windows 下自动预加载 pip 安装的 nvidia-*-cu12 / cuDNN DLL，
+            # C-451：Windows 下自动预加载 pip 安装的 nvidia-*-cu13 / cuDNN DLL，
             # 避免因系统未配 CUDA PATH 导致静默回退 CPUExecutionProvider。
             _ensure_cuda_dlls(ort)
-            providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+            # C-454 (P1)：CUDA 模式下若同目录存在预转换的 *_fp16.onnx，自动优先加载
+            # （RTX 2060 Tensor Core FP16 推理加速，CPU/DML 模式仍使用原 FP32 模型）。
+            _fp16_candidate = self._fp16_sibling(onnx_path)
+            if _fp16_candidate and os.path.isfile(_fp16_candidate) and os.path.getsize(_fp16_candidate) > 0:
+                onnx_path = _fp16_candidate
+                self.onnx_path = onnx_path
+            providers = [
+                ("CUDAExecutionProvider", {
+                    "cudnn_conv_algo_search": "HEURISTIC",
+                    "do_copy_in_default_stream": "1",
+                }),
+                "CPUExecutionProvider",
+            ]
         elif dev in ("dml", "directml") and "DmlExecutionProvider" in avail:
             providers = ["DmlExecutionProvider", "CPUExecutionProvider"]
-        self.session = ort.InferenceSession(onnx_path, so, providers=providers)
+        try:
+            self.session = ort.InferenceSession(onnx_path, so, providers=providers)
+        except Exception:
+            # 兜底：若特定 ORT 版本不认 provider options，退回无参列表
+            _plain_providers = [p[0] if isinstance(p, tuple) else p for p in providers]
+            self.session = ort.InferenceSession(onnx_path, so, providers=_plain_providers)
         self.provider = self.session.get_providers()[0]
-        self.input_name = self.session.get_inputs()[0].name
+        _inp0 = self.session.get_inputs()[0]
+        self.input_name = _inp0.name
+        self._input_is_fp16 = ("float16" in str(getattr(_inp0, "type", "")).lower())
         # C-197：固定轴模型与 imgsz 不符时，ORT 会在 run 时抛 shape 错 →
         # 启动期直接钳回会话要求值并留痕（动态轴 dim_param 不受影响）。
         try:
-            _in_hw = [v for v in self.session.get_inputs()[0].shape[-2:] if isinstance(v, int)]
+            _in_hw = [v for v in _inp0.shape[-2:] if isinstance(v, int)]
             if len(_in_hw) == 2 and _in_hw[0] == _in_hw[1] and self.imgsz != _in_hw[0]:
                 self.imgsz_clamped = (self.imgsz, _in_hw[0])
                 self.imgsz = _in_hw[0]
         except Exception:
             pass
+
+        # C-454 (P1)：预分配 letterbox 画布，避免每帧重复分配 (640,640,3) 与中间 resized 数组
+        self._canvas: Optional[np.ndarray] = None
+        self._canvas_key: Optional[Tuple[int, int, int]] = None
 
         self.exclusion_regions = [
             r for r in (exclusion_regions or [])
@@ -365,6 +388,14 @@ class YoloDetector:
         self._regions_key: Optional[tuple] = None
         self._last_ms = 0.0
         self._last_split = (0, 0)
+
+    @staticmethod
+    def _fp16_sibling(onnx_path: str) -> Optional[str]:
+        """返回同目录下对应的 `*_fp16.onnx` 路径；若本身已是 fp16 则返回 None。"""
+        base, ext = os.path.splitext(str(onnx_path or ""))
+        if ext.lower() != ".onnx" or base.lower().endswith("_fp16"):
+            return None
+        return f"{base}_fp16{ext}"
 
     # ---------- 类别 ----------
     @staticmethod
@@ -398,10 +429,16 @@ class YoloDetector:
         s = self.imgsz
         r = min(s / h, s / w)
         nh, nw = int(round(h * r)), int(round(w * r))
-        resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
-        canvas = np.full((s, s, 3), 114, np.uint8)
         top, left = (s - nh) // 2, (s - nw) // 2
-        canvas[top:top + nh, left:left + nw] = resized
+        key = (h, w, s)
+        canvas = getattr(self, "_canvas", None)
+        if canvas is None or getattr(self, "_canvas_key", None) != key:
+            canvas = np.full((s, s, 3), 114, np.uint8)
+            self._canvas = canvas
+            self._canvas_key = key
+        # 直接写入预分配画布的 ROI，免去每帧 np.full + 中间 resized 分配与拷贝
+        roi = canvas[top:top + nh, left:left + nw]
+        cv2.resize(img, (nw, nh), dst=roi, interpolation=cv2.INTER_LINEAR)
         return canvas, r, left, top
 
     # ---------- 推理 ----------
@@ -422,8 +459,12 @@ class YoloDetector:
         self._sync_regions(frame.shape[0], frame.shape[1])
         canvas, r, lx, ty = self._letterbox(frame)
         blob = cv2.dnn.blobFromImage(canvas, 1 / 255.0, swapRB=True, crop=False)
+        if getattr(self, "_input_is_fp16", False):
+            blob = blob.astype(np.float16, copy=False)
         out = self.session.run(None, {self.input_name: blob})[0]
         pred = np.squeeze(out)
+        if pred.dtype != np.float32:
+            pred = pred.astype(np.float32, copy=False)
         if pred.ndim != 2:
             return [], []
         if pred.shape[0] < pred.shape[1]:

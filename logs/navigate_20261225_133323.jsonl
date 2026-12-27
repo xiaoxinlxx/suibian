@@ -1,2 +1,0 @@
-{"event": "load_map", "map_id": 211000000, "name": "冰峰雪域", "nodes": 52, "ladders": 8, "ts": 1798176809.72}
-{"event": "hop_fail", "src": 211000000, "dst": 211000200, "reason": "align_no_world_timeout", "ts": 1798176837.01}
