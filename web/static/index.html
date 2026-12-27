@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>打怪控制台 · 本地控制面</title>
+<link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">打怪控制台 <small>本地控制面</small></div>
+    <div class="metrics">
+      <span class="pill" id="pillConn">连接：检测中</span>
+      <span class="pill blue" id="pillMap">地图：-</span>
+      <span class="pill" id="pillFps">帧率：-</span>
+      <span class="pill" id="pillUp">已运行：00:00</span>
+      <span class="pill" id="pillTele">遥测：等待主程序</span>
+      <span class="pill" id="pillRest">休息：未开启</span>
+    </div>
+    <nav class="crumbs">
+      <button class="tab on" data-view="overview">运行总览</button>
+      <button class="tab" data-view="map">地图与寻路</button>
+      <button class="tab" data-view="combat">战斗与生存</button>
+      <button class="tab" data-view="vision">视觉与角色</button>
+      <button class="tab" data-view="system">系统与硬件</button>
+    </nav>
+  </header>
+
+  <!-- ================= 1. 运行总览 ================= -->
+  <section id="view-overview" class="grid two">
+    <div class="card">
+      <h2>核心运行指标 <small>状态来自运行引擎</small></h2>
+      <div class="kv">
+        <div class="cell"><div class="k">运行状态</div><div class="v" id="ovRun">未运行</div></div>
+        <div class="cell"><div class="k">所在平台</div><div class="v" id="ovPlat">-</div></div>
+        <div class="cell"><div class="k">世界坐标</div><div class="v" id="ovPos">-</div></div>
+        <div class="cell"><div class="k">状态机</div><div class="v" id="ovFsm">-</div></div>
+        <div class="cell"><div class="k">本次总经验</div><div class="v" id="ovExpTotal">-</div></div>
+        <div class="cell"><div class="k">平均经验/时</div><div class="v" id="ovExpAvg">-</div></div>
+        <div class="cell"><div class="k">实时经验/时<small> · 近5分钟</small></div><div class="v" id="ovExpRT">-</div></div>
+      </div>
+
+      <h3>生命 / 魔力 / 经验</h3>
+      <div class="barrow"><b>HP</b><div class="bar hp"><i id="barHp" style="width:0%"></i></div><span id="txtHp">0%</span></div>
+      <div class="barrow"><b>MP</b><div class="bar mp"><i id="barMp" style="width:0%"></i></div><span id="txtMp">0%</span></div>
+      <div class="barrow"><b>EXP</b><div class="bar exp"><i id="barExp" style="width:0%"></i></div><span id="txtExp">0%</span></div>
+      <div class="row" style="margin-top:8px">
+        <small class="hint" id="expHint">EXP OCR：等待主程序遥测（1Hz 低频线程，不进 40Hz 主循环）</small>
+      </div>
+
+      <h3>启动与控制</h3>
+      <div class="row">
+        <label class="f">地图
+          <span class="combo">
+            <input id="inMap" placeholder="编号或地图名（如 21104 / 雪域）"
+                   autocomplete="off" spellcheck="false"/>
+            <div class="combo-list hide" id="inMapList" role="listbox"></div>
+          </span>
+          <small class="combo-hint" id="inMapName">可直接输入未缓存编号</small>
+        </label>
+        <label class="f">挂机模式
+          <select id="inGrindMode">
+            <option value="patrol">单台巡逻</option>
+            <option value="map">全图扫荡</option>
+            <option value="navigate">跨图寻路（走到目标地图）</option>
+          </select>
+        </label>
+        <label class="f">职业
+          <select id="inJob">
+            <option value="ice_lightning">冰雷</option>
+            <option value="archer">弓手</option>
+          </select>
+        </label>
+        <label class="f">回位平台<input id="inHome" placeholder="留空=自动" size="8"/></label>
+        <label class="f">运行时长（秒）<input id="inSeconds" placeholder="空=一直运行" size="10"/></label>
+        <label class="switch"><input type="checkbox" id="inDry"/><span>试运行（不发按键）</span></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="act" id="btnStart">开始运行</button>
+        <button class="act ghost" id="btnStop">停止运行</button>
+        <button class="act ghost" id="btnPause">暂停 / 恢复（F10）</button>
+        <button class="act ghost" id="btnRefreshLogs">刷新日志</button>
+      </div>
+      <p class="card-note">
+        快捷键：<b>F9</b> 启动　·　<b>F10</b> 暂停/恢复　·　<b>F12</b> 急停（焦点在输入框内 / 小游戏接管中时不拦截）
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>实时标注画面 <small>按需取帧（2.5 秒租约）</small></h2>
+      <div class="frame" id="frameBox">
+        <div class="ph" id="framePh">等待首帧…</div>
+        <img id="frameImg" alt="实时画面" class="hide"/>
+      </div>
+      <h3>实时日志</h3>
+      <div class="logbox" id="logBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 地图与寻路 ================= -->
+  <section id="view-map" class="grid two-even hide">
+    <div class="card span-all">
+      <h2>平台拓扑 <small>静态图层 + 高频角色锚点</small></h2>
+      <div class="row" style="margin-bottom:12px">
+        <label class="f">临时预览地图（不改运行图）
+          <span class="combo">
+            <input id="topoMap" size="10" placeholder="编号或地图名"
+                   autocomplete="off" spellcheck="false"/>
+            <div class="combo-list hide" id="topoMapList" role="listbox"></div>
+          </span>
+          <small class="combo-hint" id="topoMapName">-</small>
+        </label>
+        <button class="act" id="btnTopoLoad">载入预览</button>
+        <button class="act ghost" id="btnTopoSetRun" title="把当前预览地图设为实际运行图并记忆">设为当前运行图</button>
+        <button class="act ghost" id="btnTopoReset">复位视图</button>
+        <button class="act ghost" id="btnMini">放大版小地图</button>
+        <button class="act ghost" id="btnMapsRefresh" title="重新扫描 assets/maps 与名表">刷新地图清单</button>
+        <span class="pill" id="topoInfo">-</span>
+      </div>
+      <div id="topoWrap"><svg id="topoSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="legend">
+        <span><i style="background:#007AFF"></i>平台</span>
+        <span><i style="background:#34C759"></i>绳索</span>
+        <span><i style="background:#AF52DE"></i>传送门</span>
+        <span><i style="background:#FF3B30"></i>角色位置</span>
+        <span><i style="background:#FF9F0A"></i>规划路径</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>巡逻平台与虚拟围栏 <small>单台范围 / 锚点 / 防坠落</small></h2>
+      <div class="row">
+        <label class="f">巡逻平台（逗号分隔）<input id="inPatrol" placeholder="例如 1,6,7" size="14"/></label>
+        <button class="act ghost" id="btnPatrol">保存巡逻平台</button>
+      </div>
+      <h3>巡逻范围与锚点（C-325）</h3>
+      <div class="row">
+        <label class="f">巡逻范围模式
+          <select id="selPatrolRange">
+            <option value="platform">整台（默认）</option>
+            <option value="anchor_center">以当前位置为中点</option>
+          </select>
+        </label>
+        <label class="f">左半径(px)<input id="inPatrolLeft" placeholder="220" size="6"/></label>
+        <label class="f">右半径(px)<input id="inPatrolRight" placeholder="220" size="6"/></label>
+        <button class="act ghost" id="btnPatrolSave">保存巡逻范围</button>
+        <button class="act" id="btnAnchorSet">以当前位置设为中点</button>
+      </div>
+      <p class="card-note"><span id="anchorState">锚点：未启用</span></p>
+
+      <h3>虚拟围栏边距（C-285）</h3>
+      <div class="row">
+        <label class="f">通用边距(px)<input id="inFenceMargin" placeholder="80" size="6"/></label>
+        <label class="f">左边距(px)<input id="inFenceLeft" placeholder="留空=通用" size="8"/></label>
+        <label class="f">右边距(px)<input id="inFenceRight" placeholder="留空=通用" size="8"/></label>
+        <label class="f">滞回释放余量(px)<input id="inFenceRelease" placeholder="70" size="6"/></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="f">平台#<input id="inFencePid" placeholder="如 1" size="4"/></label>
+        <label class="f">自定义区间 lo,hi<input id="inFenceBounds"
+            placeholder="例：-300, 1200（留空=恢复默认）" size="22"/></label>
+        <button class="act ghost" id="btnFenceSave">保存围栏</button>
+        <button class="act ghost" id="btnFenceClear">清除当前图自定义</button>
+      </div>
+      <p class="card-note">
+        自定义区间按「当前地图 + 平台」生效，并与真实安全边界钳位；拓扑图以<b>橙色虚线</b>标注有效围栏。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>移动物理与瞬移 <small>移速 / 跳跃力 / 统一瞬移</small></h2>
+      <div class="row">
+        <label class="f">人物移速(%)<input id="inSpeed" placeholder="105" size="6"/></label>
+        <label class="f">跳跃力(%)<input id="inJumpPower" placeholder="112" size="6"/></label>
+        <button class="act ghost" id="btnPhys">保存物理参数</button>
+      </div>
+      <p class="card-note">
+        同步写入 <b>movement_speed_percent</b>、<b>jump_power_percent</b> 与 <b>physics.speed_pct</b>，直接影响爬绳提前量与跳跃抛物线。
+      </p>
+
+      <h3>瞬移统一配置（C-290）</h3>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inTpEnabled"/><span>启用瞬移</span></label>
+        <label class="f">瞬移键<input id="inTpKey2" placeholder="x" size="6"/></label>
+        <label class="f">单次距离(px)<input id="inTpDist" placeholder="180" size="6"/></label>
+        <label class="f">触发距离(px)<input id="inTpTrigger" placeholder="260" size="6"/></label>
+        <label class="f">冷却(秒)<input id="inTpCd" placeholder="0.55" size="6"/></label>
+        <label class="f">落点静置(秒)<input id="inTpSettle" placeholder="0.39" size="6"/></label>
+        <button class="act" id="btnTpSave">保存瞬移</button>
+      </div>
+      <p class="card-note">
+        关闭后拓扑不生成瞬移边、寻路与逼近均不瞬移；保存后自动刷新当前地图拓扑。
+      </p>
+      <div class="hint" id="tpHint">-</div>
+    </div>
+
+    <div class="card span-all">
+      <h2>全图寻怪调度 <small>C-389 ~ C-391 分区防乒乓与经验效率策略</small></h2>
+      <div class="row">
+        <label class="f">空场切台(秒)<input id="inSmartFastLeave" placeholder="3.0" size="6"/></label>
+        <label class="f">普通台上限(秒)<input id="inSmartMaxStay" placeholder="30" size="6"/></label>
+        <label class="f">超长主底台上限(秒)<input id="inSmartLongMaxStay" placeholder="45" size="6"/></label>
+        <label class="f">高台爬绳最少怪数<input id="inSmartClimbMinMobs" placeholder="3" size="5"/></label>
+        <label class="f">宽屏空场快切(秒)<input id="inSmartWsLeave" placeholder="0.8" size="6"/></label>
+        <label class="f">全图参与平台(留空=全图)<input id="inSmartPlatforms" placeholder="留空自动含所有刷怪台" size="18"/></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="switch"><input type="checkbox" id="inSmartWsEnabled"/><span>宽屏全览提前回撤/快切</span></label>
+        <label class="switch"><input type="checkbox" id="inSmartHeatmap"/><span>热力图黄金蹲点与热度反哺</span></label>
+        <button class="act" id="btnSmartSave">保存调度策略</button>
+      </div>
+      <p class="card-note">
+        空间大区疲劳惩罚 + 实测爬绳耗时 EMA + 连续空场秒退压制已默认生效；超长主底台仍有怪时优先零爬绳平地跨区横扫，仅高台聚怪 ≥ 门槛且耗时可控时爬绳。
+      </p>
+    </div>
+
+    <details class="reserve span-all">
+      <summary>
+        跨图路由与小地图标定
+        <span class="badge-soon">预留板块 · 参考 04 / SKILL.md</span>
+      </summary>
+      <div class="reserve-body">
+        <div class="ro-grid">
+          <div class="ro-cell"><div class="k">当前图小地图模式</div><div class="v" id="roMinimapMode">-</div></div>
+          <div class="ro-cell"><div class="k">小地图偏移 (x / y)</div><div class="v" id="roMinimapOffset">-</div></div>
+          <div class="ro-cell"><div class="k">最近标定日期</div><div class="v" id="roMinimapDate">-</div></div>
+          <div class="ro-cell"><div class="k">跨图传送门巡回 / 航点录制</div><div class="v">待接入（WorldRoutePlanner）</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 3. 战斗与生存 ================= -->
+  <section id="view-combat" class="grid two-even hide">
+    <div class="card">
+      <h2>技能与射程编辑器 <small>单群策略与判定盒预览</small></h2>
+      <div class="row">
+        <label class="f">技能释放模式
+          <select id="inSkillMode">
+            <option value="coexist">单群共存</option>
+            <option value="single_only">仅单攻</option>
+            <option value="aoe_only">仅群攻</option>
+          </select>
+        </label>
+        <label class="f">技能位
+          <select id="inSkillId">
+            <option value="single">单体攻击</option>
+            <option value="aoe">群体攻击</option>
+            <option value="melee_push">近战推怪（弓手）</option>
+          </select>
+        </label>
+        <span class="f" style="color:var(--dim)">绑定键：<b id="skillKeyHint">—</b></span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="f">射程(单侧px)<input id="inReach" value="150" size="6"/></label>
+        <label class="f">高度(px)<input id="inHeight" value="100" size="6"/></label>
+        <label class="switch"><input type="checkbox" id="inAoe"/><span>群体/双向判定</span></label>
+        <label class="f">最少目标数<input id="inMinTargets" value="1" size="4"/></label>
+        <label class="f">冷却(秒)<input id="inCooldown" value="0.65" size="5"/></label>
+        <button class="act" id="btnSkill">保存技能</button>
+      </div>
+      <p class="card-note">
+        勾选群体判定 = 左右各该距离（总宽 2×射程）；「最少目标数」仅在单群共存时生效，仅群攻模式 1 只即打。
+      </p>
+      <div class="frame" style="margin-top:12px;min-height:190px">
+        <svg id="reachSvg" viewBox="0 0 420 200" style="width:100%;height:200px"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>键位与攻击拟人 <small>战斗键位 / 长按节奏</small></h2>
+      <div class="row">
+        <label class="f">跳跃键<input id="inJumpKey" placeholder="alt" size="7"/></label>
+        <label class="f">单体攻击键<input id="inSingleKey" placeholder="q" size="7"/></label>
+        <label class="f">群体攻击键<input id="inAoeKey" placeholder="w" size="7"/></label>
+        <label class="f">近战推怪键<input id="inPushKey" placeholder="e" size="7"/></label>
+        <button class="act ghost" id="btnKeys">保存键位</button>
+      </div>
+      <p class="card-note">单攻键同步写入 <b>grind.attack_key</b> 与 <b>skills.single.key</b>；瞬移键请在「地图与寻路 → 移动物理与瞬移」统一修改。</p>
+
+      <h3>攻击方式与长按拟人</h3>
+      <div class="row">
+        <label class="f">攻击方式
+          <select id="inAttackMode">
+            <option value="hold">长按攻击</option>
+            <option value="tap">逐次点按</option>
+          </select>
+        </label>
+        <label class="f">重按间隔(秒)<input id="inRepress" placeholder="1.5, 3.2" size="10"/></label>
+        <label class="f">松手时长(毫秒)<input id="inReleaseMs" placeholder="45, 110" size="10"/></label>
+        <label class="f">连点概率<input id="inBurstProb" placeholder="0.25" size="6"/></label>
+        <label class="f">连点间隔(秒)<input id="inTapIv" placeholder="0.45, 0.85" size="10"/></label>
+        <button class="act" id="btnCombat">保存攻击配置</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>自动喝药 <small>生存保护（C-280 防误触）</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inPotions"/><span>启用自动喝药（需先标定血蓝条 ROI）</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="f">HP 键<input id="inHpKey" placeholder="1" size="4"/></label>
+        <label class="f">MP 键<input id="inMpKey" placeholder="2" size="4"/></label>
+        <label class="f">HP 阈值<input id="inHpThr" placeholder="0.35" size="6"/></label>
+        <label class="f">MP 阈值<input id="inMpThr" placeholder="0.15" size="6"/></label>
+        <label class="f">冷却(秒)<input id="inPotCd" placeholder="0.6" size="5"/></label>
+        <label class="f">评估频率(Hz)<input id="inPotHz" placeholder="10" size="4"/></label>
+        <button class="act" id="btnPotionSave">保存喝药设置</button>
+      </div>
+      <p class="card-note">
+        阈值可写 <b>0.35</b> 或 <b>35</b>（&gt;1 按百分比）。读数 None / &lt;2% / 单次暴跌 &gt;0.75 / 死亡 / 小游戏接管一律不按键；连续 5 次异常挂起，连续 3 次正常恢复。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>定期休息 <small>模拟真人打怪/挂机周期</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inRestEnabled"/><span>启用定期休息</span></label>
+        <label class="f">打怪时长(分 min,max)<input id="inRestGrindRange" placeholder="25, 45" size="10"/></label>
+        <label class="f">经验目标(% 0=关)<input id="inRestExpPct" placeholder="30" size="6"/></label>
+        <label class="f">休息时长(分 min,max)<input id="inRestDurationRange" placeholder="3, 8" size="10"/></label>
+        <label class="f">休息点偏好
+          <select id="inRestSpot">
+            <option value="auto">自动 (auto)</option>
+            <option value="rope">优先绳梯 (rope)</option>
+            <option value="platform">优先安全平台 (platform)</option>
+          </select>
+        </label>
+        <label class="f">寻路超时(秒)<input id="inRestSeekTimeout" placeholder="15" size="5"/></label>
+        <button class="act" id="btnRestSave">保存休息设置</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <small class="hint" id="restHint">休息状态：未开启</small>
+      </div>
+      <p class="card-note">
+        时长与经验目标先到者触发休息；期间暂停打怪与巡逻，保留自动喝药与小游戏接管。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>自动补 Buff <small>定时技能队列 / 施法后摇锁</small></h2>
+      <div class="row" style="margin-bottom:8px">
+        <label class="switch"><input type="checkbox" id="inBuffEnabled"/><span>启用自动补 Buff</span></label>
+        <label class="f">多 Buff 间隔(秒)<input id="inBuffGap" type="number" step="0.05" min="0.05" max="5" placeholder="0.35" style="width:72px"/></label>
+        <button class="act" id="btnBuffSave">保存 Buff 设置</button>
+      </div>
+      <div class="row" style="gap:6px;margin-bottom:6px">
+        <label class="switch"><input type="checkbox" id="inBuffOn0"/><span>#1</span></label>
+        <input id="inBuffName0" placeholder="名称如魔法盾" size="8"/>
+        <input id="inBuffKey0" placeholder="按键如f1" size="5"/>
+        <input id="inBuffIv0" type="number" min="5" max="3600" placeholder="间隔秒" style="width:68px" title="补放间隔(秒)"/>
+        <input id="inBuffLock0" type="number" step="0.05" min="0.15" max="3" placeholder="锁秒" style="width:62px" title="施法锁时长(秒)"/>
+        <label class="switch" title="启动后立即施放一次"><input type="checkbox" id="inBuffStart0"/><span>开局放</span></label>
+      </div>
+      <div class="row" style="gap:6px;margin-bottom:6px">
+        <label class="switch"><input type="checkbox" id="inBuffOn1"/><span>#2</span></label>
+        <input id="inBuffName1" placeholder="名称如精神力" size="8"/>
+        <input id="inBuffKey1" placeholder="按键如f2" size="5"/>
+        <input id="inBuffIv1" type="number" min="5" max="3600" placeholder="间隔秒" style="width:68px" title="补放间隔(秒)"/>
+        <input id="inBuffLock1" type="number" step="0.05" min="0.15" max="3" placeholder="锁秒" style="width:62px" title="施法锁时长(秒)"/>
+        <label class="switch" title="启动后立即施放一次"><input type="checkbox" id="inBuffStart1"/><span>开局放</span></label>
+      </div>
+      <div class="row" style="gap:6px;margin-bottom:6px">
+        <label class="switch"><input type="checkbox" id="inBuffOn2"/><span>#3</span></label>
+        <input id="inBuffName2" placeholder="名称如极速" size="8"/>
+        <input id="inBuffKey2" placeholder="按键如f3" size="5"/>
+        <input id="inBuffIv2" type="number" min="5" max="3600" placeholder="间隔秒" style="width:68px" title="补放间隔(秒)"/>
+        <input id="inBuffLock2" type="number" step="0.05" min="0.15" max="3" placeholder="锁秒" style="width:62px" title="施法锁时长(秒)"/>
+        <label class="switch" title="启动后立即施放一次"><input type="checkbox" id="inBuffStart2"/><span>开局放</span></label>
+      </div>
+      <div class="row" style="gap:6px;margin-bottom:8px">
+        <label class="switch"><input type="checkbox" id="inBuffOn3"/><span>#4</span></label>
+        <input id="inBuffName3" placeholder="名称如祝福" size="8"/>
+        <input id="inBuffKey3" placeholder="按键如f4" size="5"/>
+        <input id="inBuffIv3" type="number" min="5" max="3600" placeholder="间隔秒" style="width:68px" title="补放间隔(秒)"/>
+        <input id="inBuffLock3" type="number" step="0.05" min="0.15" max="3" placeholder="锁秒" style="width:62px" title="施法锁时长(秒)"/>
+        <label class="switch" title="启动后立即施放一次"><input type="checkbox" id="inBuffStart3"/><span>开局放</span></label>
+      </div>
+      <div class="row">
+        <small class="hint" id="buffHint">Buff 状态：未开启</small>
+      </div>
+      <p class="card-note">
+        仅在安全地面态串行补放（爬绳/切层/休息/接管/死亡自动延后），施法前松开方向与攻击键并自带 ±6% 拟人抖动；按键留空即跳过该槽。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>自动投喂宠物 <small>定时喂食 / 拟人抖动</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inPetEnabled"/><span>启用自动喂宠</span></label>
+        <label class="f">喂食按键<input id="inPetKey" placeholder="如 f9 / del" size="6"/></label>
+        <label class="f">间隔(秒)<input id="inPetInterval" type="number" min="30" max="3600" placeholder="600" style="width:78px"/></label>
+        <label class="f">每次连按<input id="inPetBurst" type="number" min="1" max="3" placeholder="1" style="width:60px"/></label>
+        <label class="switch"><input type="checkbox" id="inPetOnStart"/><span>开局先喂一次</span></label>
+        <button class="act" id="btnPetSave">保存喂宠设置</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <small class="hint" id="petHint">喂宠状态：未开启</small>
+      </div>
+      <p class="card-note">
+        非阻塞定时点按宠物粮食键（支持 1~3 次间隔连按补满饱食度），死亡/小游戏接管/爬绳期间自动延后，不打断常规打怪与走位。
+      </p>
+    </div>
+
+    <details class="reserve span-all">
+      <summary>
+        容灾扩展（死亡复活回图 / 断线重连）
+        <span class="badge-soon">预留板块 · 参考 00 / 05</span>
+      </summary>
+      <div class="reserve-body">
+        <div class="ro-grid">
+          <div class="ro-cell"><div class="k">死亡复活回图（death_recovery）</div><div class="v">已内置弹窗检测，策略配置预留</div></div>
+          <div class="ro-cell"><div class="k">断线重连（reconnect_fsm）</div><div class="v">待接入网页只读状态与开关</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 4. 视觉与角色 ================= -->
+  <section id="view-vision" class="grid two-even hide">
+    <div class="card">
+      <h2>怪物视觉识别 <small>模型 / 推理设备 / 跳帧</small></h2>
+      <div class="row">
+        <label class="f">YOLO 模型
+          <select id="inModel">
+            <option value="best">当前地图最佳模型</option>
+            <option value="none">关闭识别（仅巡逻）</option>
+          </select>
+        </label>
+        <label class="f">推理设备
+          <select id="inComputeDevice">
+            <option value="auto">自动 (CUDA→DML→CPU)</option>
+            <option value="dml">DirectML (Win独显/核显)</option>
+            <option value="cuda">CUDA (N卡)</option>
+            <option value="cpu">CPU</option>
+          </select>
+        </label>
+        <label class="f">跳帧步长<input id="inStride" placeholder="3" size="4"/></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="switch"><input type="checkbox" id="inFacing" checked/><span>视觉朝向检测（帽子模板投票）</span></label>
+        <button class="act" id="btnVision">保存视觉设置</button>
+      </div>
+      <p class="card-note">
+        跳帧步长同步写入 <b>monster_infer_interval_frames</b>，朝向检测同步写入 <b>visual_facing.enabled</b>（下次启动主程序生效）。自动(auto)按 CUDA→DirectML→CPU 探测。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>人物识别与角色预设 <small>模式 / 模板 / 角色目录</small></h2>
+      <div class="row">
+        <label class="f">人物识别方式
+          <select id="inPlayerMode">
+            <option value="fusion">融合模式 (fusion)</option>
+            <option value="opencv">纯模板 (opencv)</option>
+            <option value="yolo">纯 YOLO (yolo)</option>
+          </select>
+        </label>
+        <label class="f">帽底到脚底(px)<input id="inHatToFeet" placeholder="38" size="6"/></label>
+        <label class="f">YOLO 置信度<input id="inPlayerConf" placeholder="0.5" size="6"/></label>
+        <label class="switch"><input type="checkbox" id="inNametagMasked"/><span>铭牌文字级验证</span></label>
+        <label class="f">玩家角色预设
+          <select id="inPlayerProfile"><option value="default">default</option></select>
+        </label>
+        <button class="act" id="btnPlayerSave">保存人物设置</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <small class="hint" id="playerProfileHint">角色目录：assets/players/&lt;角色名&gt;/</small>
+      </div>
+    </div>
+
+    <details class="reserve span-all">
+      <summary>
+        识别增强与标定状态（血蓝经验条 ROI / 光流补框 / 无黄点兜底）
+        <span class="badge-soon">预留板块 · 参考 01-03 / SKILL.md</span>
+      </summary>
+      <div class="reserve-body">
+        <div class="ro-grid">
+          <div class="ro-cell"><div class="k">血蓝经验条标定时间</div><div class="v" id="roStatusBarsAt">-</div></div>
+          <div class="ro-cell"><div class="k">标定分辨率 / EXP 框</div><div class="v" id="roStatusBarsMeta">-</div></div>
+          <div class="ro-cell"><div class="k">帧间光流补框 (frame_fill)</div><div class="v" id="roFrameFill">-</div></div>
+          <div class="ro-cell"><div class="k">无黄点背景光流兜底 (C-388)</div><div class="v">已启用（CameraWorldPrior）</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 5. 系统与硬件 ================= -->
+  <section id="view-system" class="grid two-even hide">
+    <div class="card">
+      <h2>游戏窗口与本机输入 <small>窗口绑定 / 驱动 / 前后台</small></h2>
+      <div class="row">
+        <label class="f">窗口标题<input id="inWinTitle" placeholder="冒险岛怀旧服" size="14"/></label>
+        <label class="f">进程名<input id="inWinProc" placeholder="Maplestory.exe" size="16"/></label>
+        <label class="f">句柄 hwnd<input id="inWinHwnd" placeholder="0=自动" size="8"/></label>
+        <button class="act ghost" id="btnWinList">刷新窗口列表</button>
+        <select id="inWinPick" style="min-width:200px"><option value="">（选择窗口）</option></select>
+        <button class="act ghost" id="btnWinSave">保存窗口</button>
+      </div>
+      <h3>本机输入驱动（仅「本机驱动」输出时生效）</h3>
+      <div class="row">
+        <label class="f">输入驱动
+          <select id="inInputDriver">
+            <option value="auto">自动</option>
+            <option value="interception">Interception</option>
+            <option value="win32">Win32</option>
+          </select>
+        </label>
+        <label class="f">输入模式
+          <select id="inInputMode">
+            <option value="foreground">前台</option>
+            <option value="background">后台</option>
+          </select>
+        </label>
+        <button class="act" id="btnInputSave">保存输入驱动</button>
+      </div>
+      <p class="card-note">
+        前台(SendInput)需游戏窗口聚焦；后台(PostMessage)不抢焦点；Interception 走内核级硬件注入。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>双机采集与硬件输出 <small>采集卡 / 串口键鼠 / TCP</small></h2>
+      <div class="row">
+        <label class="f">帧来源
+          <select id="inCaptureSource">
+            <option value="local">本机窗口</option>
+            <option value="uvc">采集卡直连 (uvc)</option>
+            <option value="tcp">游戏机网络 (tcp)</option>
+          </select>
+        </label>
+        <label class="f">采集卡号<input id="inUvcIndex" placeholder="0" size="4"/></label>
+        <label class="f">采集宽<input id="inUvcWidth" placeholder="1920" size="6"/></label>
+        <label class="f">采集高<input id="inUvcHeight" placeholder="1080" size="6"/></label>
+        <label class="f">采集帧率<input id="inUvcFps" placeholder="60" size="4"/></label>
+        <label class="f">像素格式<input id="inUvcFourcc" placeholder="MJPG" size="6"/></label>
+        <label class="switch"><input type="checkbox" id="inUvcAutoCrop"/><span>首帧自动框选</span></label>
+        <label class="f">客户区裁剪<input id="inUvcCrop" placeholder="x,y,w,h 留空不裁" size="16"/></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="f">键鼠输出
+          <select id="inInputSink">
+            <option value="local">本机驱动</option>
+            <option value="serial">串口硬件桥 (serial)</option>
+            <option value="tcp">游戏机网络 (tcp)</option>
+          </select>
+        </label>
+        <label class="f">串口号<input id="inSerialPort" placeholder="COM3" size="8"/></label>
+        <label class="f">波特率<input id="inSerialBaud" placeholder="921600" size="8"/></label>
+        <button class="act" id="btnDualSave">保存双机设置</button>
+      </div>
+      <div class="row hide" id="tcpNetRow" style="margin-top:8px">
+        <label class="f">TCP 主机<input id="inNetHost" placeholder="127.0.0.1" size="14"/></label>
+        <label class="f">TCP 端口<input id="inNetPort" placeholder="8765" size="6"/></label>
+        <label class="f">鉴权 Token<input id="inNetToken" placeholder="留空不鉴权" size="14"/></label>
+      </div>
+      <p class="card-note">
+        纯硬件双机：帧来源选「采集卡直连」+ 键鼠输出选「串口硬件桥」；关闭 auto_crop 时才使用手动裁剪坐标。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>通知与告警 <small>企业微信推送 / 测谎接管提示音</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inWecomEnabled"/><span>启用企微推送</span></label>
+        <label class="switch"><input type="checkbox" id="inOverrideAlert"/><span>测谎/小游戏接管本地提示音</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="f">经验汇报间隔(分 0=关)<input id="inWecomInterval" placeholder="15" size="6"/></label>
+        <label class="switch"><input type="checkbox" id="inWecomOverride"/><span>接管告警</span></label>
+        <label class="switch"><input type="checkbox" id="inWecomDead"/><span>死亡告警</span></label>
+        <label class="switch"><input type="checkbox" id="inWecomImg"/><span>附带预览截图</span></label>
+        <button class="act" id="btnNotifySave">保存通知设置</button>
+      </div>
+      <p class="card-note">
+        企微 Webhook 地址由本地 <code>.secrets/wecom_webhook.txt</code> 读取（不暴露在网页端）；修改后下次启动主程序生效。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>社交交互 <small>防误点组队守护 / 双机 LLM 聊天守护</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inSocialPartyEnabled"/><span>启用组队守护</span></label>
+        <label class="f">组队策略
+          <select id="inSocialPartyMode">
+            <option value="notify_only">仅企微通知（最稳）</option>
+            <option value="accept">自动接受（相对鼠标）</option>
+            <option value="reject">自动拒绝（相对鼠标）</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="switch"><input type="checkbox" id="inSocialChatEnabled"/><span>启用聊天守护</span></label>
+        <label class="switch"><input type="checkbox" id="inSocialHighRiskPause"/><span>高风险聊天暂停挂机</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="f">己方角色名<input id="inSocialOwnName" placeholder="龙港守法市民" size="14"/></label>
+        <label class="f">聊天栏 ROI<input id="inSocialChatRoi" placeholder="0,680,620,740" size="16"/></label>
+        <button class="act" id="btnSocialSave">保存社交设置</button>
+      </div>
+      <p class="card-note">
+        DeepSeek Key 状态：<b id="roDeepseekKeyState">—</b>（由本地 <code>.secrets/deepseek_api_key.txt</code> 或环境变量 <code>DEEPSEEK_API_KEY</code> 读取，不暴露在网页端）；修改后下次启动主程序生效。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>调试与按键审计 <small>拟人度录制 / 只读按键测试</small></h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="inKeyAudit"/><span>记录按键（拟人度审计）</span></label>
+      </div>
+      <p class="card-note">
+        开启后每次运行写 <b>logs/key_audit_YYYYMMDD_HHMMSS.jsonl</b>，跑完用 <code>tools/key_audit_report.py</code> 分析。最近一份：<span id="keyAuditLast">—</span>
+      </p>
+      <h3>按键测试（只记录，不注入）</h3>
+      <div class="row">
+        <label class="f">按键名<input id="inKeyTest" value="ctrl" size="10"/></label>
+        <button class="act ghost" id="btnKeyTest">测试按键</button>
+      </div>
+      <div class="logbox" id="keyLog" style="height:130px;margin-top:10px"></div>
+    </div>
+
+    <details class="reserve span-all">
+      <summary>
+        SHM 共享内存与小游戏接管网关
+        <span class="badge-soon">预留板块 · SKILL.md Phase 1 / 6</span>
+      </summary>
+      <div class="reserve-body">
+        <div class="ro-grid">
+          <div class="ro-cell"><div class="k">小游戏接管协议</div><div class="v">127.0.0.1:24910 (NDJSON)</div></div>
+          <div class="ro-cell"><div class="k">预览短租约 TTL</div><div class="v">2.5s（无人看屏零编码）</div></div>
+          <div class="ro-cell"><div class="k">SHM 共享内存采集</div><div class="v">预留（LocalKVM_Frame_v1）</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer style="margin-top:26px;color:var(--dim);font-size:12px;text-align:center">
+    本地控制面 · 数据来自运行引擎与地图资产
+  </footer>
+</div>
+
+<!-- 小游戏高优接管 -->
+<div id="overrideMask">
+  <div class="ovcard">
+    <h3>小游戏高优接管中</h3>
+    <div class="sub">画面与推理已暂停，结束后自动恢复</div>
+    <div class="ovrow"><span>小游戏类型</span><b id="ovType">-</b></div>
+    <div class="ovrow"><span>当前阶段</span><b id="ovPhase">-</b></div>
+    <div class="ovrow"><span>开始时间</span><b id="ovStart">-</b></div>
+  </div>
+</div>
+
+<dialog class="glass" id="dlgMini">
+  <div class="dh">
+    <b>小地图（放大）</b>
+    <button class="act ghost" style="margin-left:auto" id="btnMiniClose">关闭</button>
+  </div>
+  <div class="db"><img id="miniImg" alt="小地图"/></div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{"event": "load_map", "map_id": 200080200, "name": "通天塔<20层>", "nodes": 25, "ladders": 11, "ts": 1798202359.777}
+{"event": "nav_ok", "map": 200080200, "target_pid": 24, "edges_done": 6, "replans": 1, "failures": {}, "ts": 1798202389.322}
+{"event": "map_changed", "src": 200080200, "dst": 200080100, "actual": 200080100, "via": "canvas_match", "score": 0.915, "retries": 2, "ts": 1798202397.582}
+{"event": "load_map", "map_id": 200080100, "name": "通天塔门口", "nodes": 14, "ladders": 1, "ts": 1798202397.588}
+{"event": "nav_ok", "map": 200080100, "target_pid": 11, "edges_done": 6, "replans": 2, "failures": {"(4, 5, 'JUMP_LEFT', None)": 1}, "ts": 1798202414.064}
+{"event": "map_changed", "src": 200080100, "dst": 200000000, "actual": 200000000, "via": "canvas_match", "score": 1.0, "retries": 1, "ts": 1798202415.682}
+{"event": "load_map", "map_id": 200000000, "name": "天空之城", "nodes": 79, "ladders": 13, "ts": 1798202415.769}

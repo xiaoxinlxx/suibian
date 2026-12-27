@@ -1,0 +1,304 @@
+[23:20:46] [寻路] 目标地图：211000000 (冰峰雪域)  串口=COM3@921600  UVC=0  图内传送门=禁用  瞬移=禁用
+[23:20:48] [帧源] 首帧自动定位游戏框 crop=(347, 166, 1227, 768) → 还原 1366x768
+[23:20:51] [寻路] 视觉识别当前地图：200081400 (通天塔<8层>)
+[23:20:51] [寻路] 规划完成（共 9 跳）：200081400(通天塔<8层>) -> 200081500(通天塔<7层>) -> 200081600(通天塔<6层>) -> 200081700(通天塔<5层>) -> 200081800(通天塔<4层>) -> 200081900(通天塔<3层>) -> 200082000(通天塔<2层>) -> 200082100(通天塔<1层>) -> 211000200(冰雪山丘) -> 211000000(冰峰雪域)
+[23:20:51] [debug] 可视化线程启动 preview=True video=None
+[23:20:51] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[23:20:51] [巡游] 载入地图 200081400(通天塔<8层>) 平台=31 梯绳=7 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[23:20:51] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[23:20:52] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[23:20:52] [巡游] 跳#1/9: 200081400(通天塔<8层>) P1 -> 门under00@X=-258 -> 200081500(通天塔<7层>)
+[23:20:52] [pathfsm] 启动 → 目标平台 #1
+[23:20:52] [pathfsm] 规划 #2→#1：1 步 JUMP_LEFT
+[23:20:54] [pathfsm] 落点偏差 JUMP_LEFT #2→#1 预期 [-69,-35]（landing_x=-45） 实际 wx=27 偏差=+62px 起跳wx=47(计划48 Δ=-1) 空中漂=-20（仅诊断）
+[23:20:54] [pathfsm] 边完成 2→1 (JUMP_LEFT)
+[23:20:54] [pathfsm] 落点是宽台（#1 宽 530px）→ 跳过泄速静置，直接走位
+[23:20:54] [pathfsm] 结束 ok=True 步数=1 重规划=1 偏离=0 脱困=0 快速失败=0 落点偏差=1 tick 最大=0.68ms
+[23:20:56] [门] 对齐完成 wx=-245.0 target_x=-258 portal_x=-258 (第1次按UP)
+[23:21:01] [门] 对齐完成 wx=-245.0 target_x=-258 portal_x=-258 (第2次按UP)
+[23:21:06] [门] 对齐完成 wx=-245.0 target_x=-242 portal_x=-258 (第3次按UP)
+[23:21:11] [门] 对齐完成 wx=-277.0 target_x=-274 portal_x=-258 (第4次按UP)
+[23:21:14] [切图] 200081400 -> 200081500(通天塔<7层>) via=canvas_match score=0.89
+[23:21:14] [巡游] 载入地图 200081500(通天塔<7层>) 平台=18 梯绳=12 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:21:15] [巡游] 跳#2/9: 200081500(通天塔<7层>) P1 -> 门under00@X=158 -> 200081600(通天塔<6层>)
+[23:21:15] [pathfsm] 启动 → 目标平台 #1
+[23:21:15] [pathfsm] 规划 #18→#1：6 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:21:15] [pathfsm] DOWN_JUMP 起手（y0=-1187.4117647058824 落差=293px 松down间隔=0ms）
+[23:21:16] [pathfsm] DOWN_JUMP 已穿台 y -1187→-1154（+33px，落差 293px）→ VERIFY
+[23:21:16] [pathfsm] 边完成 18→14 (DOWN_JUMP)
+[23:21:17] [pathfsm] DOWN_JUMP 起手（y0=-882.0 落差=218px 松down间隔=0ms）
+[23:21:18] [pathfsm] DOWN_JUMP 已穿台 y -882→-834（+48px，落差 218px）→ VERIFY
+[23:21:18] [pathfsm] 边完成 14→13 (DOWN_JUMP)
+[23:21:19] [pathfsm] DOWN_JUMP 起手（y0=-674.0 落差=293px 松down间隔=0ms）
+[23:21:20] [pathfsm] DOWN_JUMP 已穿台 y -674→-642（+32px，落差 293px）→ VERIFY
+[23:21:21] [pathfsm] 边完成 13→8 (DOWN_JUMP)
+[23:21:21] [pathfsm] DOWN_JUMP 起手（y0=-370.0 落差=385px 松down间隔=0ms）
+[23:21:21] [pathfsm] DOWN_JUMP 已穿台 y -370→-338（+32px，落差 385px）→ VERIFY
+[23:21:22] [pathfsm] 边完成 8→4 (DOWN_JUMP)
+[23:21:23] [pathfsm] DOWN_JUMP 起手（y0=14.0 落差=100px 松down间隔=15ms）
+[23:21:24] [pathfsm] DOWN_JUMP 已穿台 y 14→46（+32px，落差 100px）→ VERIFY
+[23:21:24] [pathfsm] 边完成 4→3 (DOWN_JUMP)
+[23:21:24] [pathfsm] DOWN_JUMP 起手（y0=110.0 落差=356px 松down间隔=0ms）
+[23:21:25] [pathfsm] DOWN_JUMP 已开始下穿（y 110→126）→ 立刻松 down
+[23:21:25] [pathfsm] DOWN_JUMP 已穿台 y 110→142（+32px，落差 356px）→ VERIFY
+[23:21:25] [pathfsm] 边失败 (3, 1, 'DOWN_JUMP', None)：落点不符（期望 #1，实际 #3，已确认落地 0.30s）（wx=-114 wy=142 残差=24px Y幅度=0px）（累计 1 次）→ 重规划
+[23:21:25] [pathfsm] 规划 #3→#1：2 步 WALK_RIGHT_DROP | WALK_RIGHT_DROP
+[23:21:26] [pathfsm][C-411] 单键 right 持续 >1.2s 位移 <6px → 反方向轻点 left 50ms 重新同步按键
+[23:21:28] [pathfsm] 走位停滞第 1 次（x=-114 目标=-68）→ 松键短停重对齐（不盲跳）
+[23:21:29] [pathfsm] 走位停滞第 2 次（x=-114 目标=-68）→ 松键短停重对齐，随后小跳
+[23:21:29] [pathfsm] 连续停滞 2 次（x=-114 目标=-68） → 原子跳 right（保护窗 0.38s）
+[23:21:30] [pathfsm] 走出边缘已落到 #2 → VERIFY
+[23:21:30] [pathfsm] 边完成 3→2 (WALK_RIGHT_DROP)
+[23:21:30] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-34 边缘=-17 pid=#2）→ 继续走，不提前松键
+[23:21:30] [pathfsm] 走出边缘（x=-2）→ VERIFY 核对落点
+[23:21:31] [pathfsm] 落点偏差 WALK_RIGHT_DROP #2→#1 预期 [-45,-1]（landing_x=-23） 实际 wx=46 偏差=+47px（仅诊断）
+[23:21:31] [pathfsm] 边完成 2→1 (WALK_RIGHT_DROP)
+[23:21:31] [pathfsm] 结束 ok=True 步数=7 重规划=2 偏离=0 脱困=2 快速失败=1 落点偏差=1 tick 最大=4.19ms
+[23:21:32] [门] 对齐完成 wx=158.0 target_x=158 portal_x=158 (第1次按UP)
+[23:21:34] [切图] 200081500 -> 200081600(通天塔<6层>) via=canvas_match score=0.88
+[23:21:34] [巡游] 载入地图 200081600(通天塔<6层>) 平台=18 梯绳=7 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:21:35] [巡游] 跳#3/9: 200081600(通天塔<6层>) P1 -> 门under00@X=-252 -> 200081700(通天塔<5层>)
+[23:21:35] [pathfsm] 启动 → 目标平台 #1
+[23:21:35] [pathfsm] 规划 #18→#1：5 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | WALK_LEFT_DROP | DOWN_JUMP
+[23:21:36] [pathfsm] DOWN_JUMP 起手（y0=-874.0 落差=302px 松down间隔=0ms）
+[23:21:37] [pathfsm] DOWN_JUMP 已穿台 y -874→-842（+32px，落差 302px）→ VERIFY
+[23:21:38] [pathfsm] 边完成 18→16 (DOWN_JUMP)
+[23:21:38] [pathfsm] DOWN_JUMP 起手（y0=-570.0 落差=228px 松down间隔=0ms）
+[23:21:39] [pathfsm] DOWN_JUMP 已穿台 y -570→-538（+32px，落差 228px）→ VERIFY
+[23:21:40] [pathfsm] 边完成 16→13 (DOWN_JUMP)
+[23:21:40] [pathfsm] DOWN_JUMP 起手（y0=-346.0 落差=250px 松down间隔=0ms）
+[23:21:41] [pathfsm] DOWN_JUMP 已穿台 y -346→-298（+48px，落差 250px）→ VERIFY
+[23:21:42] [pathfsm] 边失败 (13, 11, 'DOWN_JUMP', None)：穿过目标层（期望 #11 y=-57，实际 #10 y=-9）（累计 1 次）→ 重规划
+[23:21:42] [pathfsm] 规划 #10→#1：4 步 DOWN_JUMP | WALK_LEFT_DROP | WALK_RIGHT_DROP | DOWN_JUMP
+[23:21:42] [pathfsm] DOWN_JUMP 起手（y0=-42.0 落差=294px 松down间隔=0ms）
+[23:21:43] [pathfsm] DOWN_JUMP 已穿台 y -42→6（+48px，落差 294px）→ VERIFY
+[23:21:43] [pathfsm] 边完成 10→6 (DOWN_JUMP)
+[23:21:44] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-98 边缘=-123 pid=#6）→ 继续走，不提前松键
+[23:21:44] [pathfsm] 走出边缘已落到 #5 → VERIFY
+[23:21:44] [pathfsm] 边完成 6→5 (WALK_LEFT_DROP)
+[23:21:45] [pathfsm] 走出边缘已落到 #4 → VERIFY
+[23:21:45] [pathfsm] 边完成 5→4 (WALK_RIGHT_DROP)
+[23:21:45] [pathfsm] DOWN_JUMP 起手（y0=342.0 落差=131px 松down间隔=15ms）
+[23:21:46] [pathfsm] DOWN_JUMP 已穿台 y 342→374（+32px，落差 131px）→ VERIFY
+[23:21:47] [pathfsm] 边完成 4→1 (DOWN_JUMP)
+[23:21:47] [pathfsm] 结束 ok=True 步数=6 重规划=2 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=4.97ms
+[23:21:48] [门] 对齐完成 wx=-242.0 target_x=-252 portal_x=-252 (第1次按UP)
+[23:21:53] [门] 对齐完成 wx=-258.0 target_x=-252 portal_x=-252 (第2次按UP)
+[23:21:56] [切图] 200081600 -> 200081700(通天塔<5层>) via=canvas_match score=0.90
+[23:21:56] [巡游] 载入地图 200081700(通天塔<5层>) 平台=27 梯绳=11 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:21:57] [巡游] 跳#4/9: 200081700(通天塔<5层>) P1 -> 门under00@X=-244 -> 200081800(通天塔<4层>)
+[23:21:57] [pathfsm] 启动 → 目标平台 #1
+[23:21:57] [pathfsm] 规划 #27→#1：8 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | WALK_RIGHT_DROP | DOWN_JUMP
+[23:21:57] [pathfsm] DOWN_JUMP 起手（y0=-414.0 落差=172px 松down间隔=0ms）
+[23:21:58] [pathfsm] DOWN_JUMP 已穿台 y -414→-350（+64px，落差 172px）→ VERIFY
+[23:21:59] [pathfsm] 边完成 27→23 (DOWN_JUMP)
+[23:21:59] [pathfsm] DOWN_JUMP 起手（y0=-238.0 落差=262px 松down间隔=0ms）
+[23:22:00] [pathfsm] DOWN_JUMP 已穿台 y -238→-206（+32px，落差 262px）→ VERIFY
+[23:22:00] [pathfsm] 边完成 23→21 (DOWN_JUMP)
+[23:22:00] [pathfsm] DOWN_JUMP 起手（y0=18.0 落差=339px 松down间隔=0ms）
+[23:22:01] [pathfsm] DOWN_JUMP 未下落（y0=18.0 y=18.0）→ 补跳第 1 次（全松 80ms 后重发）
+[23:22:02] [pathfsm] DOWN_JUMP 起手（y0=18.0 落差=339px 松down间隔=0ms）
+[23:22:02] [pathfsm] DOWN_JUMP 已穿台 y 18→50（+32px，落差 339px）→ VERIFY
+[23:22:03] [pathfsm] 落点偏差 DOWN_JUMP #21→#19 预期 [-209,-165]（landing_x=-187） 实际 wx=-99 偏差=+66px（仅诊断）
+[23:22:03] [pathfsm] 边完成 21→19 (DOWN_JUMP)
+[23:22:03] [pathfsm] DOWN_JUMP 起手（y0=354.0 落差=185px 松down间隔=0ms）
+[23:22:04] [pathfsm] DOWN_JUMP 已穿台 y 354→386（+32px，落差 185px）→ VERIFY
+[23:22:05] [pathfsm] 边完成 19→17 (DOWN_JUMP)
+[23:22:05] [pathfsm] DOWN_JUMP 起手（y0=546.0 落差=149px 松down间隔=15ms）
+[23:22:05] [pathfsm] DOWN_JUMP 已穿台 y 546→594（+48px，落差 149px）→ VERIFY
+[23:22:06] [pathfsm] 边完成 17→15 (DOWN_JUMP)
+[23:22:06] [pathfsm] DOWN_JUMP 起手（y0=690.0 落差=291px 松down间隔=0ms）
+[23:22:07] [pathfsm] DOWN_JUMP 已穿台 y 690→722（+32px，落差 291px）→ VERIFY
+[23:22:08] [pathfsm] 边完成 15→9 (DOWN_JUMP)
+[23:22:08] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-115 边缘=-92 pid=#6）→ 继续走，不提前松键
+[23:22:08] [pathfsm] 走出边缘（x=-83）→ VERIFY 核对落点
+[23:22:09] [pathfsm] 边失败 (9, 3, 'WALK_RIGHT_DROP', None)：落点不符（期望 #3，实际 #4，已确认落地 0.30s）（wx=-35 wy=1138 残差=10px Y幅度=16px）（累计 1 次）→ 重规划
+[23:22:09] [pathfsm] 规划 #4→#1：2 步 JUMP_RIGHT | DOWN_JUMP
+[23:22:09] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 8.0px)）
+[23:22:10] [pathfsm] 离right沿仅 16px → 预压夹紧到 50ms（防转身走下台）
+[23:22:11] [pathfsm] 已落到目标平台 #3 且站稳 0.30s（0.33s）（wx=45 wy=1202 残差=6px Y幅度=0px）→ 提前 VERIFY
+[23:22:11] [pathfsm] 边完成 4→3 (JUMP_RIGHT)
+[23:22:11] [pathfsm] 落点是宽台（#3 宽 312px）→ 跳过泄速静置，直接走位
+[23:22:11] [pathfsm] DOWN_JUMP 起手（y0=1202.0 落差=286px 松down间隔=0ms）
+[23:22:12] [pathfsm] DOWN_JUMP 已穿台 y 1202→1234（+32px，落差 286px）→ VERIFY
+[23:22:13] [pathfsm] 边完成 3→1 (DOWN_JUMP)
+[23:22:13] [pathfsm] 结束 ok=True 步数=8 重规划=2 偏离=0 脱困=0 快速失败=1 落点偏差=1 tick 最大=7.53ms
+[23:22:14] [门] 对齐完成 wx=-243.0 target_x=-244 portal_x=-244 (第1次按UP)
+[23:22:17] [切图] 200081700 -> 200081800(通天塔<4层>) via=canvas_match score=0.87
+[23:22:17] [巡游] 载入地图 200081800(通天塔<4层>) 平台=30 梯绳=9 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:22:17] [巡游] 跳#5/9: 200081800(通天塔<4层>) P1 -> 门under00@X=171 -> 200081900(通天塔<3层>)
+[23:22:17] [pathfsm] 启动 → 目标平台 #1
+[23:22:17] [pathfsm] 规划 #30→#1：6 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:18] [pathfsm] DOWN_JUMP 起手（y0=-610.0 落差=254px 松down间隔=0ms）
+[23:22:18] [pathfsm] DOWN_JUMP 已穿台 y -610→-578（+32px，落差 254px）→ VERIFY
+[23:22:19] [pathfsm] 边完成 30→25 (DOWN_JUMP)
+[23:22:20] [pathfsm] DOWN_JUMP 起手（y0=-354.0 落差=227px 松down间隔=0ms）
+[23:22:20] [pathfsm] DOWN_JUMP 已穿台 y -354→-322（+32px，落差 227px）→ VERIFY
+[23:22:21] [pathfsm] 落点偏差 DOWN_JUMP #25→#24 预期 [-207,-163]（landing_x=-185） 实际 wx=-238 偏差=-31px（仅诊断）
+[23:22:21] [pathfsm] 边完成 25→24 (DOWN_JUMP)
+[23:22:22] [pathfsm] DOWN_JUMP 起手（y0=-130.0 落差=476px 松down间隔=0ms）
+[23:22:23] [pathfsm] DOWN_JUMP 已穿台 y -130→-98（+32px，落差 476px）→ VERIFY
+[23:22:24] [pathfsm] 边完成 24→18 (DOWN_JUMP)
+[23:22:24] [pathfsm] DOWN_JUMP 起手（y0=350.0 落差=455px 松down间隔=0ms）
+[23:22:24] [pathfsm] DOWN_JUMP 已开始下穿（y 350→366）→ 立刻松 down
+[23:22:25] [pathfsm] DOWN_JUMP 已穿台 y 350→382（+32px，落差 455px）→ VERIFY
+[23:22:25] [pathfsm] 边失败 (18, 12, 'DOWN_JUMP', None)：落点不符（期望 #12，实际 #18，已确认落地 0.30s）（wx=-110 wy=382 残差=24px Y幅度=0px）（累计 1 次）→ 重规划
+[23:22:25] [pathfsm] 规划 #18→#1：4 步 WALK_RIGHT_DROP | WALK_LEFT_DROP | DOWN_JUMP | DOWN_JUMP
+[23:22:26] [pathfsm][C-411] 单键 right 持续 >1.2s 位移 <6px → 反方向轻点 left 50ms 重新同步按键
+[23:22:27] [pathfsm] 走位停滞第 1 次（x=-110 目标=-61）→ 松键短停重对齐（不盲跳）
+[23:22:29] [pathfsm] 走位停滞第 2 次（x=-110 目标=-61）→ 松键短停重对齐，随后小跳
+[23:22:29] [pathfsm] 连续停滞 2 次（x=-110 目标=-61） → 原子跳 right（保护窗 0.38s）
+[23:22:29] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-78 边缘=-61 pid=#18）→ 继续走，不提前松键
+[23:22:29] [pathfsm] 走出边缘已落到 #17 → VERIFY
+[23:22:30] [pathfsm] 边完成 18→17 (WALK_RIGHT_DROP)
+[23:22:30] [pathfsm] 走出边缘（x=-78）→ VERIFY 核对落点
+[23:22:31] [pathfsm] 落点偏差 WALK_LEFT_DROP #17→#12 预期 [-87,-43]（landing_x=-65） 实际 wx=-158 偏差=-71px（仅诊断）
+[23:22:31] [pathfsm] 边完成 17→12 (WALK_LEFT_DROP)
+[23:22:32] [pathfsm] DOWN_JUMP 起手（y0=798.0 落差=248px 松down间隔=0ms）
+[23:22:33] [pathfsm] DOWN_JUMP 已穿台 y 798→830（+32px，落差 248px）→ VERIFY
+[23:22:33] [pathfsm] 边完成 12→7 (DOWN_JUMP)
+[23:22:33] [pathfsm] DOWN_JUMP 起手（y0=1054.0 落差=133px 松down间隔=15ms）
+[23:22:34] [pathfsm] DOWN_JUMP 已穿台 y 1054→1118（+64px，落差 133px）→ VERIFY
+[23:22:35] [pathfsm] 边完成 7→1 (DOWN_JUMP)
+[23:22:35] [pathfsm] 结束 ok=True 步数=7 重规划=2 偏离=0 脱困=2 快速失败=1 落点偏差=2 tick 最大=7.12ms
+[23:22:37] [门] 对齐完成 wx=162.0 target_x=171 portal_x=171 (第1次按UP)
+[23:22:40] [切图] 200081800 -> 200081900(通天塔<3层>) via=canvas_match score=0.89
+[23:22:40] [巡游] 载入地图 200081900(通天塔<3层>) 平台=22 梯绳=14 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:22:40] [巡游] 跳#6/9: 200081900(通天塔<3层>) P1 -> 门under00@X=-242 -> 200082000(通天塔<2层>)
+[23:22:40] [pathfsm] 启动 → 目标平台 #1
+[23:22:40] [pathfsm] 寻路耗时 8.6ms（22→1，7 步；40Hz 预算 25ms）
+[23:22:40] [pathfsm] 规划 #22→#1：7 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:41] [pathfsm] DOWN_JUMP 起手（y0=-754.0 落差=298px 松down间隔=0ms）
+[23:22:41] [pathfsm] DOWN_JUMP 已穿台 y -754→-706（+48px，落差 298px）→ VERIFY
+[23:22:42] [pathfsm] 边完成 22→20 (DOWN_JUMP)
+[23:22:42] [pathfsm] DOWN_JUMP 起手（y0=-450.0 落差=252px 松down间隔=0ms）
+[23:22:43] [pathfsm] DOWN_JUMP 已穿台 y -450→-418（+32px，落差 252px）→ VERIFY
+[23:22:44] [pathfsm] 边完成 20→18 (DOWN_JUMP)
+[23:22:44] [pathfsm] DOWN_JUMP 起手（y0=-194.0 落差=278px 松down间隔=0ms）
+[23:22:45] [pathfsm] DOWN_JUMP 已穿台 y -194→-146（+48px，落差 278px）→ VERIFY
+[23:22:45] [pathfsm] 边完成 18→16 (DOWN_JUMP)
+[23:22:45] [pathfsm] DOWN_JUMP 起手（y0=78.0 落差=227px 松down间隔=0ms）
+[23:22:46] [pathfsm] DOWN_JUMP 已开始下穿（y 78→94）→ 立刻松 down
+[23:22:46] [pathfsm] DOWN_JUMP 已穿台 y 78→110（+32px，落差 227px）→ VERIFY
+[23:22:46] [pathfsm] 边失败 (16, 14, 'DOWN_JUMP', None)：落点不符（期望 #14，实际 #16，已确认落地 0.30s）（wx=60 wy=110 残差=11px Y幅度=0px）（累计 1 次）→ 重规划
+[23:22:46] [pathfsm] 规划 #16→#1：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:47] [pathfsm] WALK 撞墙/顶边（按住 left 0.71s 位移 0.0px < 5px）→ 反向轻拉 right 200ms 后重规划
+[23:22:47] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[23:22:47] [pathfsm] 规划 #16→#1：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:48] [pathfsm] WALK 连续撞墙/挂绳（按住 left 位移 0.0px）→ 方向+跳脱离 → 原子跳 left（保护窗 0.38s）
+[23:22:49] [pathfsm] 规划 #16→#1：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:49] [pathfsm] WALK 撞墙/顶边（按住 left 0.71s 位移 0.0px < 5px）→ 反向轻拉 right 200ms 后重规划
+[23:22:50] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[23:22:50] [pathfsm] 规划 #16→#1：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:50] [pathfsm] WALK 连续撞墙/挂绳（按住 left 位移 0.0px）→ 方向+跳脱离 → 原子跳 left（保护窗 0.38s）
+[23:22:51] [pathfsm] 规划 #16→#1：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:51] [pathfsm] DOWN_JUMP 起手（y0=94.0 落差=281px 松down间隔=0ms）
+[23:22:51] [pathfsm] DOWN_JUMP 已开始下穿（y 94→270）→ 立刻松 down
+[23:22:51] [pathfsm] DOWN_JUMP 已穿台 y 94→270（+176px，落差 281px）→ VERIFY
+[23:22:52] [pathfsm] 边失败 (16, 13, 'DOWN_JUMP', None)：穿过目标层（期望 #13 y=418，实际 #9 y=553）（累计 1 次）→ 重规划
+[23:22:52] [pathfsm] 规划 #9→#1：3 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:22:52] [pathfsm] DOWN_JUMP 起手（y0=494.0 落差=64px 松down间隔=15ms）
+[23:22:53] [pathfsm] DOWN_JUMP 已穿台 y 494→542（+48px，落差 64px）→ VERIFY
+[23:22:53] [pathfsm] 落点偏差 DOWN_JUMP #9→#8 预期 [-187,-143]（landing_x=-165） 实际 wx=-292 偏差=-105px（仅诊断）
+[23:22:53] [pathfsm] 边完成 9→8 (DOWN_JUMP)
+[23:22:55] [pathfsm] DOWN_JUMP 起手（y0=558.0 落差=171px 松down间隔=0ms）
+[23:22:55] [pathfsm] DOWN_JUMP 已穿台 y 558→590（+32px，落差 171px）→ VERIFY
+[23:22:56] [pathfsm] 边完成 8→7 (DOWN_JUMP)
+[23:22:56] [pathfsm] DOWN_JUMP 起手（y0=734.0 落差=384px 松down间隔=0ms）
+[23:22:57] [pathfsm] DOWN_JUMP 已穿台 y 734→766（+32px，落差 384px）→ VERIFY
+[23:22:58] [pathfsm] 边完成 7→1 (DOWN_JUMP)
+[23:22:58] [pathfsm] 结束 ok=True 步数=6 重规划=7 偏离=0 脱困=0 快速失败=1 落点偏差=1 tick 最大=9.42ms
+[23:22:59] [门] 对齐完成 wx=-228.0 target_x=-242 portal_x=-242 (第1次按UP)
+[23:23:02] [切图] 200081900 -> 200082000(通天塔<2层>) via=canvas_match score=0.92
+[23:23:02] [巡游] 载入地图 200082000(通天塔<2层>) 平台=20 梯绳=16 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[23:23:02] [巡游] 跳#7/9: 200082000(通天塔<2层>) P1 -> 门under00@X=167 -> 200082100(通天塔<1层>)
+[23:23:02] [pathfsm] 启动 → 目标平台 #1
+[23:23:02] [pathfsm] 规划 #20→#1：7 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:23:03] [pathfsm] DOWN_JUMP 起手（y0=-786.0 落差=290px 松down间隔=0ms）
+[23:23:04] [pathfsm] DOWN_JUMP 已穿台 y -786→-754（+32px，落差 290px）→ VERIFY
+[23:23:04] [pathfsm] 边完成 20→16 (DOWN_JUMP)
+[23:23:05] [pathfsm] DOWN_JUMP 起手（y0=-498.0 落差=256px 松down间隔=0ms）
+[23:23:05] [pathfsm] DOWN_JUMP 已穿台 y -498→-450（+48px，落差 256px）→ VERIFY
+[23:23:06] [pathfsm] 边完成 16→14 (DOWN_JUMP)
+[23:23:06] [pathfsm] DOWN_JUMP 起手（y0=-242.0 落差=266px 松down间隔=0ms）
+[23:23:07] [pathfsm] DOWN_JUMP 已穿台 y -242→-210（+32px，落差 266px）→ VERIFY
+[23:23:08] [pathfsm] 边完成 14→11 (DOWN_JUMP)
+[23:23:08] [pathfsm] DOWN_JUMP 起手（y0=14.0 落差=122px 松down间隔=15ms）
+[23:23:08] [pathfsm] DOWN_JUMP 已开始下穿（y 14→30）→ 立刻松 down
+[23:23:08] [pathfsm] DOWN_JUMP 已穿台 y 14→46（+32px，落差 122px）→ VERIFY
+[23:23:09] [pathfsm] 边失败 (11, 10, 'DOWN_JUMP', None)：落点不符（期望 #10，实际 #11，已确认落地 0.30s）（wx=-173 wy=46 残差=25px Y幅度=0px）（累计 1 次）→ 重规划
+[23:23:09] [pathfsm] 规划 #11→#1：4 步 CLIMB_ROPE_DOWN | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:23:09] [pathfsm] 下绳 #12 x=-161 → 按住 ↓（上限 2.4s）
+[23:23:11] [pathfsm] 下绳到时 → VERIFY 核对落点
+[23:23:12] [pathfsm] 边完成 11→10 (CLIMB_ROPE_DOWN)
+[23:23:12] [pathfsm] DOWN_JUMP 起手（y0=142.0 落差=287px 松down间隔=0ms）
+[23:23:13] [pathfsm] DOWN_JUMP 已穿台 y 142→206（+64px，落差 287px）→ VERIFY
+[23:23:13] [pathfsm] 边完成 10→7 (DOWN_JUMP)
+[23:23:14] [pathfsm] DOWN_JUMP 起手（y0=414.0 落差=315px 松down间隔=0ms）
+[23:23:14] [pathfsm] DOWN_JUMP 已开始下穿（y 414→430）→ 立刻松 down
+[23:23:15] [pathfsm] DOWN_JUMP 已穿台 y 414→462（+48px，落差 315px）→ VERIFY
+[23:23:15] [pathfsm] 边完成 7→4 (DOWN_JUMP)
+[23:23:15] [pathfsm] DOWN_JUMP 起手（y0=750.0 落差=269px 松down间隔=0ms）
+[23:23:16] [pathfsm] DOWN_JUMP 已穿台 y 750→782（+32px，落差 269px）→ VERIFY
+[23:23:17] [pathfsm] 边完成 4→1 (DOWN_JUMP)
+[23:23:17] [pathfsm] 结束 ok=True 步数=7 重规划=2 偏离=0 脱困=0 快速失败=1 落点偏差=0 tick 最大=4.42ms
+[23:23:20] [门] 对齐完成 wx=163.0 target_x=167 portal_x=167 (第1次按UP)
+[23:23:21] [切图] 200082000 -> 200082100(通天塔<1层>) via=canvas_match score=1.00
+[23:23:21] [巡游] 载入地图 200082100(通天塔<1层>) 平台=22 梯绳=11 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[23:23:22] [巡游] 跳#8/9: 200082100(通天塔<1层>) P1 -> 门under00@X=156 -> 211000200(冰雪山丘)
+[23:23:22] [pathfsm] 启动 → 目标平台 #1
+[23:23:22] [pathfsm] 规划 #21→#1：7 步 DOWN_JUMP | WALK_RIGHT_DROP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:23:23] [pathfsm] DOWN_JUMP 起手（y0=-214.0 落差=273px 松down间隔=0ms）
+[23:23:23] [pathfsm] DOWN_JUMP 已穿台 y -214→-182（+32px，落差 273px）→ VERIFY
+[23:23:24] [pathfsm] 边完成 21→18 (DOWN_JUMP)
+[23:23:24] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=94 边缘=121 pid=#18）→ 继续走，不提前松键
+[23:23:24] [pathfsm] 走出边缘（x=126）→ VERIFY 核对落点
+[23:23:26] [pathfsm] 边失败 (18, 10, 'WALK_RIGHT_DROP', None)：空中穿过 #10 未落地（Y未站稳（幅度 16px / 0.30s 窗））（累计 1 次）→ 重规划
+[23:23:26] [pathfsm] 规划 #10→#1：5 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[23:23:27] [pathfsm] DOWN_JUMP 起手（y0=1066.0 落差=290px 松down间隔=0ms）
+[23:23:28] [pathfsm] DOWN_JUMP 已穿台 y 1066→1098（+32px，落差 290px）→ VERIFY
+[23:23:28] [sensor] 世界在动但锚点不动 → 下一帧强制全局重定位
+[23:23:28] [pathfsm] 落点偏差 DOWN_JUMP #10→#9 预期 [71,115]（landing_x=93） 实际 wx=-10 偏差=-81px（仅诊断）
+[23:23:28] [pathfsm] 边完成 10→9 (DOWN_JUMP)
+[23:23:29] [pathfsm] DOWN_JUMP 起手（y0=1354.0 落差=223px 松down间隔=0ms）
+[23:23:30] [pathfsm] DOWN_JUMP 未下落（y0=1354.0 y=1354.0）→ 补跳第 1 次（全松 80ms 后重发）
+[23:23:30] [pathfsm] DOWN_JUMP 起手（y0=1354.0 落差=223px 松down间隔=0ms）
+[23:23:31] [pathfsm] DOWN_JUMP 已穿台 y 1354→1386（+32px，落差 223px）→ VERIFY
+[23:23:32] [pathfsm] 落点偏差 DOWN_JUMP #9→#6 预期 [81,125]（landing_x=103） 实际 wx=198 偏差=+73px（仅诊断）
+[23:23:32] [pathfsm] 边完成 9→6 (DOWN_JUMP)
+[23:23:33] [pathfsm] DOWN_JUMP 起手（y0=1578.0 落差=99px 松down间隔=15ms）
+[23:23:34] [pathfsm] DOWN_JUMP 已穿台 y 1578→1626（+48px，落差 99px）→ VERIFY
+[23:23:35] [pathfsm] 落点已提前抵达后续平台 #4（跳过 #5）→ 直接重规划
+[23:23:35] [pathfsm] 规划 #4→#1：1 步 DOWN_JUMP
+[23:23:35] [pathfsm] DOWN_JUMP 起手（y0=1930.0 落差=334px 松down间隔=0ms）
+[23:23:36] [pathfsm] DOWN_JUMP 已穿台 y 1930→1962（+32px，落差 334px）→ VERIFY
+[23:23:37] [pathfsm] 边完成 4→1 (DOWN_JUMP)
+[23:23:37] [pathfsm] 结束 ok=True 步数=5 重规划=3 偏离=0 脱困=0 快速失败=0 落点偏差=2 tick 最大=4.49ms
+[23:23:38] [门] 对齐完成 wx=150.0 target_x=156 portal_x=156 (第1次按UP)
+[23:23:41] [切图] 200082100 -> 211000200(冰雪山丘) via=canvas_match score=0.94
+[23:23:41] [巡游] 载入地图 211000200(冰雪山丘) 平台=6 梯绳=7 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[23:23:42] [巡游] 跳#9/9: 211000200(冰雪山丘) P2 -> 门east00@X=2149 -> 211000000(冰峰雪域)
+[23:23:42] [pathfsm] 启动 → 目标平台 #2
+[23:23:42] [pathfsm] 规划 #4→#2：4 步 DOWN_JUMP | JUMP_CLIMB_ROPE_UP | DOWN_JUMP | JUMP_RIGHT
+[23:23:45] [pathfsm] 连续走位 2.6s → 自然松手 198ms 再继续
+[23:23:47] [pathfsm] 连续走位 2.6s → 自然松手 161ms 再继续
+[23:23:50] [pathfsm] 连续走位 2.6s → 自然松手 128ms 再继续
+[23:23:52] [pathfsm] 连续走位 2.6s → 自然松手 162ms 再继续
+[23:23:54] [pathfsm] 边失败 (4, 1, 'DOWN_JUMP', None)：走位超时（累计 1 次）→ 重规划
+[23:23:54] [pathfsm] 规划 #4→#2：2 步 DOWN_JUMP | JUMP_RIGHT
+[23:23:57] [pathfsm] 连续走位 2.6s → 自然松手 125ms 再继续
+[23:23:59] [pathfsm] 连续走位 2.6s → 自然松手 179ms 再继续
+[23:24:02] [pathfsm] 连续走位 2.6s → 自然松手 189ms 再继续
+[23:24:05] [pathfsm] 连续走位 2.6s → 自然松手 101ms 再继续
+[23:24:06] [pathfsm] DOWN_JUMP 起手（y0=-100.0 落差=88px 松down间隔=15ms）
+[23:24:06] [pathfsm] DOWN_JUMP 已穿台 y -100→-52（+48px，落差 88px）→ VERIFY
+[23:24:07] [pathfsm] 边完成 4→3 (DOWN_JUMP)
+[23:24:10] [pathfsm] 连续走位 2.6s → 自然松手 175ms 再继续
+[23:24:12] [pathfsm] 边完成 3→2 (JUMP_RIGHT)
+[23:24:12] [pathfsm] 结束 ok=True 步数=2 重规划=2 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=1.87ms
+[23:24:20] [门] 对齐完成 wx=2146.0 target_x=2149 portal_x=2149 (第1次按UP)
+[23:24:29] [自愈] 连续 3s 定位失配/低分 → 后台纯视觉复核当前 MapID（现=211000200）
+[23:24:46] [巡游][失败] 门前对齐期间连续丢失定位超时 211000200->211000000
+[23:24:46] [pathfsm] 中止 退出清理
+[23:24:47] [debug] 可视化线程结束 frames=4538 topo_frames=4538 dropped=91
+[23:24:47] [寻路][汇总] {"home_map": 200081400, "planned_maps": [200081400, 200081500, 200081600, 200081700, 200081800, 200081900, 200082000, 200082100, 211000200, 211000000], "visited_maps": [200081400, 200081500, 200081600, 200081700, 200081800, 200081900, 200082000, 200082100, 211000200], "unique_visited": 9, "returned_home": false, "hop_ok": 8, "hop_fail": 1, "yolo_hits": 1105, "loc_stats": {}, "jsonl": "C:\\Users\\admin\\Desktop\\TLZ\\The_Hand_of_the_Discussion_Group\\logs\\navigate_20261225_232046.jsonl", "arrived_destination": false, "destination_map": 211000000}

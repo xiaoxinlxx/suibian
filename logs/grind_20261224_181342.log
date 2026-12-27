@@ -1,0 +1,84 @@
+[2026-12-24 18:13:42] ===== 启动 C:\Users\admin\Desktop\TLZ\The_Hand_of_the_Discussion_Group\tools\run_grind.py --map 101000000 --home-pid 83 --seconds 0 --grind-mode patrol --no-preview --record-keys --input-driver interception --input-mode foreground --attack-front 150 --attack-back 150 --attack-up 100 --attack-down 100 --window-title 冒险岛怀旧服 --window-process Maplestory.exe --player-profile 浙CB88888 --capture-source uvc --uvc-index 0 --uvc-size 1920x1080 --uvc-fps 60 --uvc-fourcc MJPG --capture-crop auto --uvc-output-size 1366x768 --input-sink serial --serial-port COM3 --serial-baud 921600 --control-stdin =====
+[18:13:42] [预览] 实时双窗预览=关（来源：CLI --no-preview）
+[18:13:42] [init] OpenCV 线程数 = 1（1=不与 YOLO 推理抢核，C-180）
+[18:13:42] [攻击盒] CLI 覆盖：front=150 back=150 up=100 down=100（其余取 config.json）
+[18:13:42] [按键] 攻击=q 跳跃=alt
+[18:13:42] [技能] 模式=aoe_only aoe=w single=q melee_push=e
+[18:13:42] [SHM] LKVM v1 双缓冲供图已启动 name=LocalKVM_Frame_v1 slot=6221824B pid=33272
+[18:13:46] [帧源] 首帧自动定位游戏框 crop=(347, 167, 1227, 767) → 还原 1366x768
+[18:13:46] [双机] 帧源=uvc dev=0 请求=1920x1080@60(MJPG) auto_crop=True crop=(347, 167, 1227, 767) out=(1366, 768) 首帧=1366x768 输出=serial
+[18:13:46] [地图] 101000000
+[18:13:46] [定位] feet_offset（黄点→脚底）= 38.0px（config 口径）
+[18:13:46] [拓扑] 瞬移边生成=关（键 x，距离 0px，开关=config grind.teleport_enabled=False；开关=关（来源：config grind.teleport_enabled））
+[18:13:46] [地图数据] 来源=分图JSON assets\maps\101000000.json
+[18:13:46] [拓扑] 平台=91 梯绳=37
+[18:13:46] [地图数据] 用的是离线缓存（canvas 与 foothold 同源，定位不受影响）；新图请先跑 tools/extract_retro_maps.py --source unity --map-id <id>
+[18:13:46] [小地图] 静态 NPC 排斥点=23 个（半径 4.0px，来自地图 life 节点）
+[18:13:46] [小地图] 形态=待判定 canvas=174x310 x_offset=-7.5 2^mag=16 trim=(3.0,9.0)[0.48]
+[18:13:46] [人物] 预设=浙CB88888（来源=config+dir） 模板目录=assets/players/浙CB88888 模型=assets/players/浙CB88888/best.onnx(角色目录) hat_to_feet=38.0 职业=ice_lightning
+[18:13:46] [检测] 未加载模型（该图无权重或 --no-yolo）：只跑巡逻
+[18:13:46] [输入] 串口 HID 桥 → COM3 @ 921600（游戏机侧应识别为普通键盘/鼠标；固件 firmware/esp32s3_hid）
+[18:13:46] [按键审计] 已开启 → logs\key_audit_20261224_181346.jsonl
+[18:13:46] [发键] 毫秒级调度已启用（最小脉宽 38ms / 重按间隔 38ms，抖动 (0, 3)ms）
+[18:13:46] [输入] driver=serial+key-audit+sched mode=serial-hid dry_run=False
+[18:13:49] [vision] 死亡检测 OCR 预热完成 2431ms
+[18:13:49] [anchor] player_detector_mode=yolo 但模型不含 ['player', 'hero'] 类别 → 降级为 opencv 链路（怪物检测不受影响）
+[18:13:49] [人物] 模式=yolo（生效=opencv） 类别=['player', 'hero'] conf=0.60
+[18:13:49] [人物] 铭牌文字验证=开（文字像素 25%，阈值 0.60；背景换了不降分，别人的名字会被挡）
+[18:13:49] [social] PartyGuard 已启动 mode=accept
+[18:13:49] [药水] 自动加血/加蓝=挂起（potions.enabled=false）：当前测试端血蓝条几何与实际端不同，读数为伪值；状态栏仍采样但不按键，实际端适配后再开
+[18:13:49] [巡逻] 平台固定为 #83（y=-3526 x=[215,533] len=318）；走不到就先 PathFSM 过去
+[18:13:49] [遥测] live_telemetry → logs/live_telemetry.json（5.0Hz，开启）
+[18:13:49] [state] WAIT 快照过期 121154.99s(>0.75)
+[18:13:49] [遥测] 网页标注帧=按需 6.0Hz（租约 2.5s） → logs/live_preview.jpg；无租约时零绘制/零编码
+[18:13:49] [经验] EXP OCR 线程启动（1.0Hz，ROI=config.status_bar_ocr.roi，窗口=300s；主循环不参与 OCR）
+[18:13:49] [接管] 提示音=开（系统 Beep 三连）
+[18:13:49] [接管] 回环 NDJSON 服务已启动 127.0.0.1:24910 （start/heartbeat/move_rel/mouse_button/click/end；看门狗自动恢复）
+[18:13:50] [locate] 小地图形态=scrolled inner=178x112 canvas=174x310 x_offset=-7.5
+[18:13:50] [path] 绳索感知线程启动（10Hz，复用视觉帧，map_id=101000000）
+[18:13:50] [bounds] 无任何可信平台边界 → 原地停稳（禁止回退整屏）
+[18:13:50] [wfence] 越过硬边界需退回 70px 缓冲才解除（x=907，平台 #5，安全区 [616,701]）
+[18:13:50] [wfence] world x=907 越过 #5 围栏 [546,771] → 朝中点 658 走
+[18:13:50] [focus] 自动鼠标点击已关闭（grind.focus_click_mode=off）→ 请人工确保游戏窗口在前台并已点进画面；本进程不再抢鼠标
+[18:13:50] [state] FENCE 世界围栏 #5 907→658
+[18:13:52] [state] WAIT 快照过期 1.59s(>0.75)
+[18:13:52] [state] FENCE 世界围栏 #5 892→658
+[18:13:53] [wfence] 已退回安全区（x=684，安全区 [616,701]）→ 解除围栏（巡逻方向=left）
+[18:13:53] [bounds] 无任何可信平台边界 → 原地停稳（禁止回退整屏）
+[18:13:53] [recover] 平台 #5 ≠ #83 → PathFSM 回位（第 1 次） cur_pid=5 home_pid=83 world=(684,26) path=True cands=[#5(y=74,r=10) #8(y=22,r=42) #1(y=362,r=298) #13(y=-260,r=324)]
+[18:13:53] [recover] 开始回位 #5→#83 → 已松攻击/方向键、清追击锁与目标锁（回位期间不打怪）
+[18:13:53] [state] RECOVER PathFSM 回 #83
+[18:13:53] [pathfsm] 瞬移执行：关闭（开关=关 → 全部瞬移边过滤）（键 -，距离 180px，冷却 0.55s，settle 0.39s）
+[18:13:53] [pathfsm] patrol 模式 → 锁定直达回位路线（主爬绳不因失败被绕开）
+[18:13:53] [pathfsm] 启动 → 目标平台 #83
+[18:13:53] [pathfsm] 寻路耗时 69.4ms（5→83，16 步；40Hz 预算 25ms）
+[18:13:53] [pathfsm] 规划 #5→#83：16 步 JUMP_LEFT | JUMP_CLIMB_ROPE_UP | DOWN_JUMP | JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_UP | JUMP_LEFT | JUMP_CLIMB_LADDER_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[18:13:56] [pathfsm][C-410] 窄窗行进间起跳触发 left (pred=634.2 ∈ [694.7,698.8])
+[18:13:57] [pathfsm] 落点偏差 JUMP_LEFT #5→#8 预期 [633,637]（landing_x=637） 实际 wx=562 偏差=-72px 起跳wx=656(计划699 Δ=-43) 空中漂=-94（仅诊断）
+[18:13:57] [pathfsm] 边完成 5→8 (JUMP_LEFT)
+[18:13:57] [pathfsm] WALK 平台辨识抖动 #8↔#5（同层接缝，表面高差 ≤56px）→ 视为同一可行走域，继续走位
+[18:13:59] [pathfsm] WALK 撞墙/顶边（按住 right 0.72s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[18:13:59] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=774，绳 x=635）
+[18:13:59] [climb] 开始 → 目标绳 world x=635 绳顶 y=-253
+[18:13:59] [climb][C-409] 分档斜跳 tier=wide side=right start_x=720 runup=250ms avail=(239,286)
+[18:13:59] [control] tick 均值=9.39ms P95=7.28ms 最大=1016.02ms >30ms=3/300  sensor=0.7ms/0次  换向被挡=0  lock=0 switch=0 abort=1 cd=0 cast=0 reach=0  最慢tick=71ms[pathfsm=70ms pf/total=70ms pf/PLAN=70ms 相位=PLAN(70ms)]
+[18:14:05] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(None,None) rope_above=None Δx=-2.1 wy=-32.9
+[18:14:05] [climb] 掉落基准采样 3 帧 → start_wy=-32.9（中位数）
+[18:14:06] [climb] HOLD t=1s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:07] [climb] HOLD t=2s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:07] [control] tick 均值=1.91ms P95=4.85ms 最大=11.86ms >30ms=0/300  sensor=0.1ms/0次  换向被挡=0  lock=0 switch=0 abort=1 cd=0 cast=0 reach=0
+[18:14:08] [climb] HOLD t=3s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:08] [climb][C-409] 首次纵向停滞 3.0s → 松 ↑ 100ms 后重按防吞键
+[18:14:09] [climb] HOLD t=4s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:09] [climb] HOLD 已 4.2s 未见上升（超时阈值 2.10s）→ 交给停滞判定处理
+[18:14:10] [climb] HOLD t=5s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:11] [climb] HOLD t=6s rise=18px（瞬时 +18） anchor=(None,None) rope_above=None Δx=-51.1 wy=-50.6
+[18:14:11] [climb] 中止 爬升长期停滞（wy 连续 3.0s 未变，rise=18px≈绳长 8%，不干等总超时）
+[18:14:11] [pathfsm] 边失败 (8, 13, 'JUMP_CLIMB_ROPE_UP', 4)：爬升失败（累计 1 次）→ 重规划
+[18:14:11] [pathfsm] 寻路耗时 26.8ms（8→83，15 步；40Hz 预算 25ms）
+[18:14:11] [pathfsm] 规划 #8→#83：15 步 JUMP_CLIMB_ROPE_UP | DOWN_JUMP | JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_UP | JUMP_LEFT | JUMP_CLIMB_LADDER_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[18:14:12] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=774，绳 x=635）
+[18:14:12] [climb] 开始 → 目标绳 world x=635 绳顶 y=-253
+[18:14:12] [climb][C-409] 分档斜跳 tier=wide side=left start_x=550 runup=250ms avail=(316,51)
+[18:14:15] [control] tick 均值=2.63ms P95=7.16ms 最大=28.93ms >30ms=0/300  sensor=0.2ms/0次  换向被挡=0  lock=0 switch=0 abort=1 cd=0 cast=0 reach=0
+[18:14:23] [control] tick 均值=0.99ms P95=2.45ms 最大=10.52ms >30ms=0/300  sensor=0.2ms/0次  换向被挡=0  lock=0 switch=0 abort=1 cd=0 cast=0 reach=0

@@ -1,0 +1,159 @@
+[11:04:06] [行程] 计划经过 13 跳（覆盖 13 张图）: [107000000, 103000000, 103010000, 103020000, 103020100, 103020200, 103030000, 104010000, 104000400, 104000300, 104000200, 104000100, 104000000]
+[11:04:06] [参数] 锁定 teleport=OFF speed=100 jump=100 feet_offset=58.0 x_offset=-10.0 preview=True
+[11:04:08] [帧源] 首帧自动定位游戏框 crop=(348, 104, 1229, 767) → 还原 1366x768
+[11:04:08] [UVC] 首帧=1366x768 auto_crop_rect=(348, 104, 1229, 767) crop=(348, 104, 1229, 767)
+[11:04:11] [视觉启动校验] OCR=107000000 计划起点=107000000
+[11:04:11] [审计] 旁路内存真值已启动（仅日志对照）：http://192.168.0.103:24950/state
+[11:04:11] [debug] 可视化线程启动 preview=True video=None
+[11:04:11] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[11:04:11] [巡游] 载入地图 107000000(沼泽地Ⅰ) 平台=34 梯绳=20 NPC排斥=0 feet_offset=58.0 x_offset=-10.0
+[11:04:11] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[11:04:11] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[11:04:12] [巡游] 跳#1/12: 107000000(沼泽地Ⅰ) P2 -> 门west00@X=-1635 -> 103000000(废弃都市)
+[11:04:12] [门] 对齐完成 wx=-1637.5 target_x=-1635 portal_x=-1635 (第1次按UP)
+[11:04:14] [切图] 107000000 -> 103000000(废弃都市) via=canvas_match score=0.89
+[11:04:14] [巡游] 载入地图 103000000(废弃都市) 平台=159 梯绳=27 NPC排斥=29 feet_offset=58.0 x_offset=-10.0
+[11:04:14] [巡游] 跳#2/12: 103000000(废弃都市) P12 -> 门west00@X=-2279 -> 103010000(废都南方工地)
+[11:04:14] [pathfsm] 启动 → 目标平台 #12
+[11:04:14] [pathfsm] 规划 #5→#12：3 步 WALK_LEFT_DROP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP
+[11:04:14] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-846 边缘=-867 pid=#5）→ 继续走，不提前松键
+[11:04:15] [pathfsm] 走出边缘（x=-895）→ VERIFY 核对落点
+[11:04:15] [pathfsm] 落点已提前抵达后续平台 #3（跳过 #1）→ 直接重规划
+[11:04:15] [pathfsm] 规划 #3→#12：1 步 JUMP_CLIMB_ROPE_UP
+[11:04:18] [pathfsm] 连续走位 2.6s → 自然松手 159ms 再继续
+[11:04:21] [pathfsm] 连续走位 2.6s → 自然松手 93ms 再继续
+[11:04:23] [pathfsm] 连续走位 2.6s → 自然松手 130ms 再继续
+[11:04:24] [climb] 开始 → 目标绳 world x=96 绳顶 y=158
+[11:04:24] [climb][C-409] 分档斜跳 tier=wide side=left start_x=11 runup=250ms avail=(2586,2539)
+[11:04:26] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(736.0,314.0) rope_above=False Δx=1.9 wy=205.7
+[11:04:26] [climb] 掉落基准采样 3 帧 → start_wy=205.7（中位数）
+[11:04:27] [climb] 到顶（有符号高度区间 feet_wy=151 ∈ [132,164]，平台 #12）→ TOP_HOLD
+[11:04:27] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[11:04:28] [climb] TOP_HOLD 1.04s 到位（平台 #12，y 稳定）→ VERIFY
+[11:04:28] [climb] 到平台后踏出：按住 right 0.12s（距台沿 2547px）
+[11:04:28] [climb] 连续 2 帧已在平台 #12（0.05s）→ 提前结束观察
+[11:04:28] [climb] 结束 ok=True
+[11:04:29] [pathfsm] 边完成 3→12 (JUMP_CLIMB_ROPE_UP)
+[11:04:29] [pathfsm] 结束 ok=True 步数=2 重规划=2 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=2.99ms
+[11:04:48] [门] 对齐完成 wx=-2272.7 target_x=-2279 portal_x=-2279 (第1次按UP)
+[11:04:49] [切图] 103000000 -> 103010000(废都南方工地) via=canvas_match score=0.89
+[11:04:49] [巡游] 载入地图 103010000(废都南方工地) 平台=53 梯绳=14 NPC排斥=3 feet_offset=58.0 x_offset=-10.0
+[11:04:50] [巡游] 跳#3/12: 103010000(废都南方工地) P4 -> 门east00@X=1530 -> 103020000(逆恩森林Ⅰ)
+[11:04:50] [pathfsm] 启动 → 目标平台 #4
+[11:04:50] [pathfsm] 规划 #47→#4：4 步 DOWN_JUMP | DOWN_JUMP | DOWN_JUMP | DOWN_JUMP
+[11:04:52] [pathfsm] 连续走位 2.6s → 自然松手 151ms 再继续
+[11:04:55] [pathfsm] 连续走位 2.6s → 自然松手 173ms 再继续
+[11:04:58] [pathfsm] DOWN_JUMP 起手（y0=259.7971014492754 落差=390px 松down间隔=0ms）
+[11:04:58] [pathfsm] DOWN_JUMP 已穿台 y 260→308（+48px，落差 390px）→ VERIFY
+[11:04:59] [pathfsm] 边完成 47→39 (DOWN_JUMP)
+[11:05:02] [pathfsm] 连续走位 2.6s → 自然松手 183ms 再继续
+[11:05:04] [pathfsm] DOWN_JUMP 起手（y0=645.1884057971015 落差=180px 松down间隔=0ms）
+[11:05:05] [pathfsm] DOWN_JUMP 已穿台 y 645→677（+32px，落差 180px）→ VERIFY
+[11:05:05] [pathfsm] 边完成 39→35 (DOWN_JUMP)
+[11:05:06] [pathfsm] DOWN_JUMP 起手（y0=821.8260869565217 落差=270px 松down间隔=0ms）
+[11:05:06] [pathfsm] DOWN_JUMP 已穿台 y 822→854（+32px，落差 270px）→ VERIFY
+[11:05:07] [pathfsm] 边完成 35→28 (DOWN_JUMP)
+[11:05:10] [pathfsm] 连续走位 2.6s → 自然松手 186ms 再继续
+[11:05:13] [pathfsm] 连续走位 2.6s → 自然松手 186ms 再继续
+[11:05:13] [pathfsm] DOWN_JUMP 起手（y0=1094.8115942028985 落差=372px 松down间隔=0ms）
+[11:05:14] [pathfsm] DOWN_JUMP 已穿台 y 1095→1159（+64px，落差 372px）→ VERIFY
+[11:05:16] [pathfsm] 落点偏差 DOWN_JUMP #28→#4 预期 [-607,-563]（landing_x=-585） 实际 wx=-431 偏差=+132px（仅诊断）
+[11:05:16] [pathfsm] 边完成 28→4 (DOWN_JUMP)
+[11:05:16] [pathfsm] 结束 ok=True 步数=4 重规划=1 偏离=0 脱困=0 快速失败=0 落点偏差=1 tick 最大=2.03ms
+[11:05:33] [门] 对齐完成 wx=1527.3 target_x=1530 portal_x=1530 (第1次按UP)
+[11:05:38] [门] 对齐完成 wx=1559.4 target_x=1554 portal_x=1530 (第2次按UP)
+[11:05:41] [切图] 103010000 -> 103020000(逆恩森林Ⅰ) via=canvas_match score=0.81
+[11:05:41] [巡游] 载入地图 103020000(逆恩森林Ⅰ) 平台=16 梯绳=13 NPC排斥=0 feet_offset=58.0 x_offset=-10.0
+[11:05:41] [巡游] 跳#4/12: 103020000(逆恩森林Ⅰ) P5 -> 门east00@X=4618 -> 103020100(逆恩森林Ⅱ)
+[11:05:41] [pathfsm] 启动 → 目标平台 #5
+[11:05:41] [pathfsm] 规划 #4→#5：7 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | DOWN_JUMP | DOWN_JUMP | WALK_RIGHT_DROP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT
+[11:05:42] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=2907，绳 x=2524）
+[11:05:42] [climb] 开始 → 目标绳 world x=2524 绳顶 y=-23
+[11:05:42] [climb][C-409] 分档斜跳 tier=wide side=right start_x=2609 runup=250ms avail=(293,195)
+[11:05:44] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(324.5,363.0) rope_above=False Δx=5.8 wy=496.7
+[11:05:45] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=2609 runup=370ms
+[11:05:47] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(311.0,378.5) rope_above=False Δx=5.8 wy=480.6
+[11:05:48] [climb][C-409] 未抓牢换侧重试 #2/3 tier=wide side=right start_x=2579 runup=220ms
+[11:05:50] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(304.5,352.5) rope_above=False Δx=-10.2 wy=432.1
+[11:05:50] [climb] 掉落基准采样 3 帧 → start_wy=432.1（中位数）
+[11:05:51] [climb] HOLD t=1s rise=97px（瞬时 +97） anchor=(304.5,352.5) rope_above=False Δx=-10.2 wy=335.3
+[11:05:52] [climb] HOLD t=2s rise=218px（瞬时 +218） anchor=(None,None) rope_above=None Δx=-10.2 wy=214.2
+[11:05:53] [climb] HOLD t=3s rise=315px（瞬时 +315） anchor=(None,None) rope_above=None Δx=-10.2 wy=117.4
+[11:05:53] [自愈] 连续 3s 定位失配/低分 → 后台纯视觉复核当前 MapID（现=103020000）
+[11:05:54] [climb] HOLD t=4s rise=412px（瞬时 +412） anchor=(None,None) rope_above=None Δx=-10.2 wy=20.5
+[11:05:54] [climb] 到顶（爬升 460px ≥ 绳长 526×0.85）→ TOP_HOLD
+[11:05:54] [climb] TOP_HOLD 首段 1.02s（保持按住 ↑）
+[11:05:55] [climb] TOP_HOLD 0.83s 有符号区间到位（平台 #11，feet_wy=-34 ∈ [-49,-17]）→ VERIFY
+[11:05:55] [climb] 到平台后踏出：按住 right 0.12s（距台沿 405px）
+[11:05:55] [climb] 连续 2 帧已在平台 #11（0.05s）→ 提前结束观察
+[11:05:55] [climb] 结束 ok=True
+[11:05:55] [pathfsm] 边完成 4→11 (JUMP_CLIMB_ROPE_UP)
+[11:05:58] [pathfsm] 连续走位 2.6s → 自然松手 118ms 再继续
+[11:06:01] [pathfsm][C-411] 边 (11, 10, 'JUMP_RIGHT', None) 中途已到达目标后跌落（疑似击退：落点不符（期望 #10，实际 #7，已确认落地 0.30s）（wx=2883 wy=279 残差=2px Y幅度=0px），免罚 1/2）→ 免罚原地重试
+[11:06:01] [pathfsm] 规划 #7→#5：6 步 JUMP_CLIMB_ROPE_UP | DOWN_JUMP | DOWN_JUMP | WALK_RIGHT_DROP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT
+[11:06:02] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=3285，绳 x=2975）
+[11:06:02] [climb] 开始 → 目标绳 world x=2975 绳顶 y=37
+[11:06:02] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[11:06:02] [climb] HOLD t=0s rise=32px（瞬时 +32） anchor=(754.0,469.5) rope_above=False Δx=19.9 wy=246.5
+[11:06:02] [climb] 掉落基准采样 3 帧 → start_wy=214.2（中位数）
+[11:06:03] [climb] HOLD t=1s rise=81px（瞬时 +0） anchor=(746.0,456.5) rope_above=False Δx=51.9 wy=278.8
+[11:06:03] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=3060 runup=370ms
+[11:06:05] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(642.0,361.0) rope_above=False Δx=3.8 wy=198.1
+[11:06:06] [climb] HOLD t=1s rise=113px（瞬时 +113） anchor=(642.0,361.0) rope_above=False Δx=3.8 wy=85.1
+[11:06:07] [climb] 到顶（爬升 194px ≥ 绳长 226×0.85）→ TOP_HOLD
+[11:06:07] [climb] TOP_HOLD 首段 1.01s（保持按住 ↑）
+[11:06:07] [climb] TOP_HOLD 0.68s 有符号区间到位（平台 #10，feet_wy=30 ∈ [11,43]）→ VERIFY
+[11:06:07] [climb] 到平台后踏出：按住 right 0.12s（距台沿 402px）
+[11:06:07] [climb] 连续 2 帧已在平台 #10（0.05s）→ 提前结束观察
+[11:06:07] [climb] 结束 ok=True
+[11:06:08] [pathfsm] 边完成 7→10 (JUMP_CLIMB_ROPE_UP)
+[11:06:10] [pathfsm] 连续走位 2.6s → 自然松手 186ms 再继续
+[11:06:11] [pathfsm] DOWN_JUMP 起手（y0=-27.928571428571445 落差=180px 松down间隔=0ms）
+[11:06:12] [pathfsm] DOWN_JUMP 已穿台 y -28→37（+65px，落差 180px）→ VERIFY
+[11:06:12] [pathfsm] 落点偏差 DOWN_JUMP #10→#8 预期 [3263,3307]（landing_x=3285） 实际 wx=3235 偏差=-28px（仅诊断）
+[11:06:12] [pathfsm] 边完成 10→8 (DOWN_JUMP)
+[11:06:13] [pathfsm] DOWN_JUMP 起手（y0=149.6428571428571 落差=360px 松down间隔=0ms）
+[11:06:14] [pathfsm] DOWN_JUMP 已穿台 y 150→198（+48px，落差 360px）→ VERIFY
+[11:06:15] [pathfsm] 边完成 8→3 (DOWN_JUMP)
+[11:06:16] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=3524 边缘=3544 pid=#3）→ 继续走，不提前松键
+[11:06:17] [pathfsm] 走出边缘（x=3572）→ VERIFY 核对落点
+[11:06:18] [pathfsm][C-411] 边 (3, 2, 'WALK_RIGHT_DROP', None) 中途已到达目标后跌落（疑似击退：落点不符（期望 #2，实际 #None）（wx=3540 wy=698 残差=2px Y幅度=?），免罚 1/2）→ 免罚原地重试
+[11:06:19] [pathfsm] 规划 #2→#5：2 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT
+[11:06:21] [pathfsm] 连续走位 2.6s → 自然松手 131ms 再继续
+[11:06:23] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=4148，绳 x=4019）
+[11:06:23] [climb] 开始 → 目标绳 world x=4019 绳顶 y=337
+[11:06:23] [climb][C-409] 分档斜跳 tier=wide side=left start_x=3934 runup=250ms avail=(450,152)
+[11:06:26] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(730.0,374.0) rope_above=False Δx=-29.9 wy=666.2
+[11:06:27] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=4104 runup=370ms
+[11:06:29] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(665.0,350.5) rope_above=False Δx=10.2 wy=617.8
+[11:06:29] [climb] 掉落基准采样 3 帧 → start_wy=617.8（中位数）
+[11:06:30] [climb] HOLD t=1s rise=97px（瞬时 +97） anchor=(666.0,326.5) rope_above=False Δx=10.2 wy=520.9
+[11:06:31] [climb] HOLD t=2s rise=210px（瞬时 +210） anchor=(666.0,326.5) rope_above=True Δx=10.2 wy=407.9
+[11:06:32] [climb] HOLD t=3s rise=307px（瞬时 +307） anchor=(None,None) rope_above=None Δx=10.2 wy=311.1
+[11:06:32] [climb] 到顶（爬升 339px ≥ 绳长 382×0.85）→ TOP_HOLD
+[11:06:32] [climb] TOP_HOLD 首段 1.15s（保持按住 ↑）
+[11:06:32] [climb] TOP_HOLD 0.45s 有符号区间到位（平台 #6，feet_wy=337 ∈ [311,343]）→ VERIFY
+[11:06:32] [climb] 到平台后踏出：按住 right 0.12s（距台沿 150px）
+[11:06:33] [climb] 连续 2 帧已在平台 #6（0.05s）→ 提前结束观察
+[11:06:33] [climb] 结束 ok=True
+[11:06:33] [pathfsm] 边完成 2→6 (JUMP_CLIMB_ROPE_UP)
+[11:06:34] [pathfsm][C-410] 窄窗行进间起跳触发 right (pred=4162.0 ∈ [4147.0,4160.5])
+[11:06:35] [pathfsm] 边完成 6→5 (JUMP_RIGHT)
+[11:06:35] [pathfsm] 结束 ok=True 步数=6 重规划=3 偏离=0 脱困=0 快速失败=1 落点偏差=1 tick 最大=2.24ms
+[11:06:38] [门] 对齐完成 wx=4617.8 target_x=4618 portal_x=4618 (第1次按UP)
+[11:06:40] [切图] 103020000 -> 103020100(逆恩森林Ⅱ) via=canvas_match score=0.84
+[11:06:40] [巡游] 载入地图 103020100(逆恩森林Ⅱ) 平台=19 梯绳=11 NPC排斥=0 feet_offset=58.0 x_offset=-10.0
+[11:06:41] [巡游] 跳#5/12: 103020100(逆恩森林Ⅱ) P6 -> 门east00@X=4479 -> 103020200(逆恩森林Ⅲ)
+[11:06:41] [pathfsm] 启动 → 目标平台 #6
+[11:06:41] [pathfsm] 位置寻路无解 → 回退 find_path 复核
+[11:06:41] [pathfsm] #1 → #6 无可行路径
+[11:06:41] [pathfsm] 结束 ok=False 步数=0 重规划=0 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=0.00ms
+[11:06:41] [巡游] PathFSM 重试 #1：103020100 cur_pid=1 -> P6
+[11:06:41] [pathfsm] 启动 → 目标平台 #6
+[11:06:41] [pathfsm] 位置寻路无解 → 回退 find_path 复核
+[11:06:41] [pathfsm] #1 → #6 无可行路径
+[11:06:41] [pathfsm] 结束 ok=False 步数=0 重规划=0 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=0.00ms
+[11:06:41] [巡游][失败] PathFSM 未到达 103020100 P6 fails={}
+[11:06:41] [pathfsm] 中止 退出清理
+[11:06:41] [debug] 可视化线程结束 frames=2928 topo_frames=2928 dropped=11
+[11:06:41] [汇总] {"planned_maps": [107000000, 103000000, 103010000, 103020000, 103020100, 103020200, 103030000, 104010000, 104000400, 104000300, 104000200, 104000100, 104000000], "visited_maps": [107000000, 103000000, 103010000, 103020000, 103020100], "unique_visited": 5, "returned_home": false, "hop_ok": 4, "hop_fail": 1, "yolo_hits": 934, "loc_stats": {"103000000": {"samples": 134, "err_x_mean": 0.4, "err_x_abs_p95": 19.6, "err_y_mean": -48.9, "pid_hit_rate": 0.97}, "103010000": {"samples": 194, "err_x_mean": 4.8, "err_x_abs_p95": 22.6, "err_y_mean": -51.0, "pid_hit_rate": 0.974}, "103020000": {"samples": 228, "err_x_mean": -4.2, "err_x_abs_p95": 19.8, "err_y_mean": -55.6, "pid_hit_rate": 0.807}, "103020100": {"samples": 3, "err_x_mean": 1.6, "err_x_abs_p95": 1.6, "err_y_mean": -55.3, "pid_hit_rate": 1.0}, "107000000": {"samples": 5, "err_x_mean": -7.9, "err_x_abs_p95": 8.0, "err_y_mean": -57.0, "pid_hit_rate": 1.0}}, "jsonl": "C:\\Users\\admin\\Desktop\\TLZ\\The_Hand_of_the_Discussion_Group\\logs\\victoria_tour_20261224_110406.jsonl"}

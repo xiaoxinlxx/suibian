@@ -1,0 +1,14 @@
+{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798180663.624}
+{"event": "nav_ok", "map": 200082100, "target_pid": 21, "edges_done": 9, "replans": 4, "failures": {"(12, 17, 'CLIMB_ROPE_UP', 9)": 1, "(10, 14, 'JUMP_CLIMB_ROPE_UP', 7)": 1}, "ts": 1798180711.966}
+{"event": "map_changed", "src": 200082100, "dst": 200082000, "actual": 200082000, "via": "ocr+canvas", "score": 0.412, "retries": 1, "ts": 1798180718.606}
+{"event": "load_map", "map_id": 200082000, "name": "通天塔<2层>", "nodes": 20, "ladders": 16, "ts": 1798180718.873}
+{"event": "nav_ok", "map": 200082000, "target_pid": 20, "edges_done": 12, "replans": 10, "failures": {"(16, 17, 'JUMP_CLIMB_ROPE_UP', 16)": 4, "(17, 18, 'JUMP_RIGHT', None)": 2, "(18, 19, 'JUMP_LEFT', None)": 1, "(19, 20, 'JUMP_LEFT', None)": 2}, "ts": 1798180830.929}
+{"event": "map_changed", "src": 200082000, "dst": 200081900, "actual": 200081900, "via": "ocr+canvas", "score": 0.513, "retries": 2, "ts": 1798180842.014}
+{"event": "load_map", "map_id": 200081900, "name": "通天塔<3层>", "nodes": 22, "ladders": 14, "ts": 1798180842.132}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 75, "replans": 36, "failures": {"(4, 7, 'JUMP_RIGHT', None)": 1, "(5, 8, 'JUMP_CLIMB_ROPE_UP', 3)": 4, "(3, 5, 'JUMP_RIGHT', None)": 1, "(3, 6, 'JUMP_LEFT', None)": 2, "(6, 7, 'JUMP_LEFT', None)": 4, "(7, 8, 'JUMP_CLIMB_LADDER_UP', 4)": 4, "(13, 14, 'JUMP_RIGHT', None)": 1}, "ts": 1798181234.477}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 0, "replans": 1, "failures": {"(1, 2, 'JUMP_CLIMB_ROPE_UP', 2)": 1}, "ts": 1798181247.594}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 0, "replans": 1, "failures": {"(1, 2, 'JUMP_CLIMB_ROPE_UP', 2)": 2}, "ts": 1798181260.046}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 0, "replans": 3, "failures": {"(1, 4, 'JUMP_CLIMB_ROPE_UP', 1)": 2, "(1, 2, 'JUMP_CLIMB_ROPE_UP', 2)": 3}, "ts": 1798181290.597}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 0, "replans": 3, "failures": {"(1, 4, 'JUMP_CLIMB_ROPE_UP', 1)": 4, "(1, 2, 'JUMP_CLIMB_ROPE_UP', 2)": 4}, "ts": 1798181332.129}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 0, "replans": 10, "failures": {"(1, 4, 'JUMP_CLIMB_ROPE_UP', 1)": 9, "(1, 2, 'JUMP_CLIMB_ROPE_UP', 2)": 1}, "ts": 1798181466.892}
+{"event": "hop_fail", "src": 200081900, "dst": 200081800, "reason": "portal_timeout", "ts": 1798181477.127}

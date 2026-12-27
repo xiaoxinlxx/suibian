@@ -1,0 +1,12 @@
+{"event": "load_map", "map_id": 200081900, "name": "通天塔<3层>", "nodes": 22, "ladders": 14, "ts": 1798224414.412}
+{"event": "nav_ok", "map": 200081900, "target_pid": 1, "edges_done": 2, "replans": 2, "failures": {"(11, 7, 'WALK_LEFT_DROP', None)": 1}, "ts": 1798224419.603}
+{"event": "map_changed", "src": 200081900, "dst": 200082000, "actual": 200082000, "via": "canvas_match", "score": 0.921, "retries": 2, "ts": 1798224428.372}
+{"event": "load_map", "map_id": 200082000, "name": "通天塔<2层>", "nodes": 20, "ladders": 16, "ts": 1798224428.375}
+{"event": "nav_ok", "map": 200082000, "target_pid": 1, "edges_done": 6, "replans": 2, "failures": {"(11, 10, 'DOWN_JUMP', None)": 1}, "ts": 1798224444.479}
+{"event": "map_changed", "src": 200082000, "dst": 200082100, "actual": 200082100, "via": "canvas_match", "score": 1.0, "retries": 1, "ts": 1798224447.176}
+{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798224447.303}
+{"event": "nav_ok", "map": 200082100, "target_pid": 1, "edges_done": 5, "replans": 5, "failures": {"(18, 10, 'WALK_RIGHT_DROP', None)": 1, "(4, 1, 'DOWN_JUMP', None)": 1, "(2, 1, 'DOWN_JUMP', None)": 1}, "ts": 1798224464.94}
+{"event": "map_changed", "src": 200082100, "dst": 211000200, "actual": 211000200, "via": "canvas_match", "score": 0.942, "retries": 1, "ts": 1798224470.269}
+{"event": "load_map", "map_id": 211000200, "name": "冰雪山丘", "nodes": 6, "ladders": 7, "ts": 1798224470.271}
+{"event": "nav_ok", "map": 211000200, "target_pid": 2, "edges_done": 2, "replans": 3, "failures": {"(4, 1, 'DOWN_JUMP', None)": 1, "(3, 2, 'JUMP_RIGHT', None)": 1}, "ts": 1798224500.747}
+{"event": "hop_fail", "src": 211000200, "dst": 211000000, "reason": "align_no_world_timeout", "ts": 1798224533.494}

@@ -1,0 +1,219 @@
+[19:27:18] [行程] 计划经过 7 跳（覆盖 4 张图）: [104000000, 104000100, 104000200, 104000300, 104000200, 104000100, 104000000]
+[19:27:18] [参数] 锁定 teleport=OFF speed=100 jump=100 feet_offset=62.0 preview=True
+[19:27:21] [帧源] 首帧自动定位游戏框 crop=(348, 104, 1229, 767) → 还原 1366x768
+[19:27:21] [UVC] 首帧=1366x768 auto_crop_rect=(348, 104, 1229, 767) crop=(348, 104, 1229, 767)
+[19:27:23] [视觉启动校验] OCR=104000100 计划起点=104000000
+[19:27:23] [视觉启动校验] 已按邻接图重算路线（8 跳）：[104000100, 104000000, 104000100, 104000200, 104000300, 104000200, 104000100, 104000000]
+[19:27:23] [审计] 旁路内存真值已启动（仅日志对照）：http://192.168.0.103:24950/state
+[19:27:23] [debug] 可视化线程启动 preview=True video=None
+[19:27:23] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[19:27:23] [巡游] 载入地图 104000100(明珠港郊外) 平台=11 梯绳=1 NPC排斥=0 feet_offset=62.0
+[19:27:23] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[19:27:23] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[19:27:24] [巡游] 跳#1/7: 104000100(明珠港郊外) P11 -> 门west00@X=-487 -> 104000000(明珠港)
+[19:27:24] [pathfsm] 启动 → 目标平台 #11
+[19:27:24] [pathfsm] 规划 #6→#11：2 步 CLIMB_ROPE_UP | JUMP_UP
+[19:27:24] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=472，绳 x=752）
+[19:27:24] [climb] 开始 → 目标绳 world x=752 绳顶 y=439
+[19:27:24] [climb] WALK t=0s 残差=+16 wx=730 目标=746
+[19:27:24] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:24] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:24] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:24] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] WALK t=1s 残差=+16 wx=730 目标=746
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:25] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:26] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:26] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:26] [climb] WALK t=2s 残差=+16 wx=730 目标=746
+[19:27:26] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:26] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:26] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] WALK t=3s 残差=+16 wx=730 目标=746
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:27] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:28] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:28] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:28] [climb] WALK t=4s 残差=+16 wx=730 目标=746
+[19:27:28] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:28] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:28] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] WALK t=5s 残差=+16 wx=730 目标=746
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:29] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] WALK t=6s 残差=+16 wx=730 目标=746
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:30] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:31] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:31] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:31] [climb] WALK t=7s 残差=+16 wx=730 目标=746
+[19:27:31] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:31] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:31] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] WALK t=8s 残差=+16 wx=730 目标=746
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:32] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] WALK t=9s 残差=+16 wx=730 目标=746
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:33] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:34] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:34] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:34] [climb] WALK t=10s 残差=+16 wx=730 目标=746
+[19:27:34] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:34] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:34] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] WALK t=11s 残差=+16 wx=730 目标=746
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:35] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] WALK t=12s 残差=+16 wx=730 目标=746
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:36] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:37] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:37] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:37] [climb] WALK t=13s 残差=+16 wx=730 目标=746
+[19:27:37] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:37] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:37] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] WALK t=14s 残差=+16 wx=730 目标=746
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:38] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:39] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:39] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:39] [climb] WALK t=15s 残差=+16 wx=730 目标=746
+[19:27:39] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:39] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:39] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] WALK t=16s 残差=+16 wx=730 目标=746
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:40] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] WALK t=17s 残差=+16 wx=730 目标=746
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:41] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:42] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:42] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:42] [climb] WALK t=18s 残差=+16 wx=730 目标=746
+[19:27:42] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:42] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:42] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] WALK t=19s 残差=+16 wx=730 目标=746
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:43] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] WALK t=20s 残差=+16 wx=730 目标=746
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:44] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:45] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:45] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:45] [climb] WALK t=21s 残差=+16 wx=730 目标=746
+[19:27:45] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:45] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:45] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] WALK t=22s 残差=+16 wx=730 目标=746
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:46] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] WALK t=23s 残差=+16 wx=730 目标=746
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:47] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:48] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:48] [climb] 近绳脉冲逼近 right 74ms（残差 +16）
+[19:27:48] [climb] 中止 总超时
+[19:27:48] [pathfsm] 边失败 (6, 7, 'CLIMB_ROPE_UP', 1)：爬升失败（累计 1 次）→ 重规划
+[19:27:48] [pathfsm] 规划 #6→#11：6 步 JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_UP | JUMP_UP
+[19:27:49] [pathfsm] WALK 撞墙/顶边（按住 left 0.71s 位移 0.0px < 5px）→ 反向轻拉 right 200ms 后重规划
+[19:27:49] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:27:49] [pathfsm] 规划 #6→#11：6 步 JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_UP | JUMP_UP
+[19:27:50] [pathfsm] WALK 连续撞墙/挂绳（按住 left 位移 0.0px）→ 方向+跳脱离 → 原子跳 left（保护窗 0.38s）
+[19:27:50] [pathfsm] 规划 #6→#11：6 步 JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_UP | JUMP_UP
+[19:27:51] [pathfsm] WALK 撞墙/顶边（按住 left 0.71s 位移 0.0px < 5px）→ 反向轻拉 right 200ms 后重规划
+[19:27:51] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:27:51] [pathfsm] 规划 #6→#11：6 步 JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_UP | JUMP_UP
+[19:27:52] [pathfsm] WALK 连续撞墙/挂绳（按住 left 位移 0.0px）→ 方向+跳脱离 → 原子跳 left（保护窗 0.38s）
+[19:27:52] [pathfsm] 规划 #6→#11：6 步 JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_LEFT | JUMP_UP | JUMP_UP
+[19:27:56] [pathfsm] 边完成 6→4 (JUMP_LEFT)
+[19:27:56] [pathfsm] 转身跳跃预压 left 55ms（上次走位 right）
+[19:27:58] [pathfsm] 边完成 4→3 (JUMP_LEFT)
+[19:27:58] [pathfsm] 刚在窄台 #4 落地 → 松键静置 180ms 泄速后再走位
+[19:27:59] [pathfsm] 边完成 3→1 (JUMP_LEFT)
+[19:27:59] [pathfsm] 落点是宽台（#1 宽 372px）→ 跳过泄速静置，直接走位
+[19:28:02] [pathfsm] 连续走位 2.6s → 自然松手 129ms 再继续
+[19:28:03] [pathfsm] 临跳点过冲反转 1 次（残差 +1px，台沿余量 45px）→ 停止修正，直接提交下一步动作
+[19:28:04] [pathfsm] 边完成 1→2 (JUMP_LEFT)
+[19:28:06] [pathfsm] 起跳前刹车 right 60ms（残余横速 -119px/s，纵向惯性，防起跳点偏移）
+[19:28:06] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-119px/s)）
+[19:28:08] [pathfsm] 落点平台辨识 #7≈#2（同层接缝，表面差 ≤26px）→ 视为达成
+[19:28:08] [pathfsm] 边完成 2→7 (JUMP_UP)
+[19:28:10] [pathfsm] 连续走位 2.6s → 自然松手 153ms 再继续
+[19:28:13] [pathfsm] 连续走位 2.6s → 自然松手 130ms 再继续
+[19:28:16] [pathfsm] 连续走位 2.6s → 自然松手 192ms 再继续
+[19:28:18] [pathfsm] 起跳前刹车 left 60ms（残余横速 +50px/s，纵向惯性，防起跳点偏移）
+[19:28:18] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=+50px/s)）
+[19:28:19] [pathfsm] 边完成 7→11 (JUMP_UP)
+[19:28:19] [pathfsm] 结束 ok=True 步数=6 重规划=6 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=2.30ms
+[19:28:27] [门] 对齐完成 wx=-481.3 portal_x=-487 (第1次按UP)
+[19:28:30] [门] 对齐完成 wx=-481.3 portal_x=-487 (第2次按UP)
+[19:28:33] [门] 对齐完成 wx=-497.3 portal_x=-487 (第3次按UP)
+[19:28:36] [门] 对齐完成 wx=-481.3 portal_x=-487 (第4次按UP)
+[19:28:39] [门] 对齐完成 wx=-497.3 portal_x=-487 (第5次按UP)
+[19:28:42] [巡游][失败] 连续 5 次按 UP 未切图 104000100->104000000
+[19:28:42] [pathfsm] 中止 退出清理
+[19:28:43] [debug] 可视化线程结束 frames=1542 topo_frames=1542 dropped=7
+[19:28:43] [汇总] {"planned_maps": [104000100, 104000000, 104000100, 104000200, 104000300, 104000200, 104000100, 104000000], "visited_maps": [104000100], "unique_visited": 1, "returned_home": false, "hop_ok": 0, "hop_fail": 1, "yolo_hits": 265, "loc_stats": {"104000100": {"samples": 267, "err_x_mean": -15.1, "err_x_abs_p95": 22.2, "err_y_mean": -56.6, "pid_hit_rate": 0.936}}, "jsonl": "C:\\Users\\admin\\Desktop\\TLZ\\The_Hand_of_the_Discussion_Group\\logs\\victoria_tour_20261223_192712.jsonl"}

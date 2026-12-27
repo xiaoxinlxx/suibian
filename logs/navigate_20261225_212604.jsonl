@@ -1,0 +1,16 @@
+{"event": "load_map", "map_id": 200081800, "name": "通天塔<4层>", "nodes": 30, "ladders": 9, "ts": 1798205170.201}
+{"event": "nav_ok", "map": 200081800, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798205175.76}
+{"event": "map_changed", "src": 200081800, "dst": 200081900, "actual": 200081900, "via": "canvas_match", "score": 0.89, "retries": 1, "ts": 1798205182.448}
+{"event": "load_map", "map_id": 200081900, "name": "通天塔<3层>", "nodes": 22, "ladders": 14, "ts": 1798205182.45}
+{"event": "nav_ok", "map": 200081900, "target_pid": 1, "edges_done": 7, "replans": 1, "failures": {}, "ts": 1798205195.444}
+{"event": "map_changed", "src": 200081900, "dst": 200082000, "actual": 200082000, "via": "canvas_match", "score": 0.921, "retries": 1, "ts": 1798205200.146}
+{"event": "load_map", "map_id": 200082000, "name": "通天塔<2层>", "nodes": 20, "ladders": 16, "ts": 1798205200.15}
+{"event": "nav_ok", "map": 200082000, "target_pid": 1, "edges_done": 7, "replans": 2, "failures": {"(11, 10, 'DOWN_JUMP', None)": 1}, "ts": 1798205217.361}
+{"event": "map_changed", "src": 200082000, "dst": 200082100, "actual": 200082100, "via": "canvas_match", "score": 1.0, "retries": 1, "ts": 1798205222.041}
+{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798205222.146}
+{"event": "nav_ok", "map": 200082100, "target_pid": 1, "edges_done": 5, "replans": 3, "failures": {"(18, 10, 'WALK_RIGHT_DROP', None)": 1}, "ts": 1798205238.44}
+{"event": "map_changed", "src": 200082100, "dst": 211000200, "actual": 211000200, "via": "canvas_match", "score": 0.942, "retries": 1, "ts": 1798205242.896}
+{"event": "load_map", "map_id": 211000200, "name": "冰雪山丘", "nodes": 6, "ladders": 7, "ts": 1798205242.899}
+{"event": "nav_ok", "map": 211000200, "target_pid": 2, "edges_done": 2, "replans": 2, "failures": {"(4, 1, 'DOWN_JUMP', None)": 1}, "ts": 1798205271.005}
+{"event": "map_changed", "src": 211000200, "dst": 211000000, "actual": 211000000, "via": "self_heal:ocr+canvas", "score": 0.664, "retries": 1, "ts": 1798205295.203}
+{"event": "load_map", "map_id": 211000000, "name": "冰峰雪域", "nodes": 54, "ladders": 8, "ts": 1798205295.335}

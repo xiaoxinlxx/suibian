@@ -1,0 +1,12 @@
+{"event": "load_map", "map_id": 211000000, "name": "冰峰雪域", "nodes": 52, "ladders": 8, "ts": 1798176853.938}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.697}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.723}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.754}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.781}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.805}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.831}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.867}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.895}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.933}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176865.96}
+{"event": "nav_fail", "map": 211000000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798176871.987}

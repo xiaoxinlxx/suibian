@@ -1,0 +1,5 @@
+{"event": "load_map", "map_id": 200081200, "name": "通天塔<10层>", "nodes": 36, "ladders": 13, "ts": 1798189515.409}
+{"event": "nav_ok", "map": 200081200, "target_pid": 36, "edges_done": 15, "replans": 2, "failures": {"(24, 26, 'JUMP_RIGHT', None)": 1}, "ts": 1798189562.355}
+{"event": "nav_ok", "map": 200081200, "target_pid": 36, "edges_done": 0, "replans": 1, "failures": {"(6, 10, 'JUMP_CLIMB_LADDER_UP', 5)": 1}, "ts": 1798189575.469}
+{"event": "map_changed", "src": 200081200, "dst": 200081100, "actual": 200081100, "via": "ocr+canvas", "score": 0.816, "retries": 0, "ts": 1798189575.518}
+{"event": "load_map", "map_id": 200081100, "name": "通天塔<11层>", "nodes": 12, "ladders": 8, "ts": 1798189575.519}

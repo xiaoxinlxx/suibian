@@ -1,0 +1,10 @@
+{"event": "load_map", "map_id": 211000000, "name": "冰峰雪域", "nodes": 52, "ladders": 8, "ts": 1798176542.455}
+{"event": "map_changed", "src": 211000000, "dst": 211010000, "actual": 211010000, "via": "canvas_match", "score": 0.933, "retries": 1, "ts": 1798176547.184}
+{"event": "load_map", "map_id": 211010000, "name": "冰面Ⅰ", "nodes": 3, "ladders": 4, "ts": 1798176547.188}
+{"event": "map_changed", "src": 211010000, "dst": 211020000, "actual": 211020000, "via": "canvas_match", "score": 0.945, "retries": 1, "ts": 1798176577.204}
+{"event": "load_map", "map_id": 211020000, "name": "冰面Ⅱ", "nodes": 3, "ladders": 4, "ts": 1798176577.207}
+{"event": "map_changed", "src": 211020000, "dst": 211030000, "actual": 211030000, "via": "canvas_match", "score": 0.939, "retries": 2, "ts": 1798176611.268}
+{"event": "load_map", "map_id": 211030000, "name": "结冰的平原Ⅰ", "nodes": 5, "ladders": 5, "ts": 1798176611.271}
+{"event": "map_changed", "src": 211030000, "dst": 211040000, "actual": 211040000, "via": "canvas_match", "score": 0.937, "retries": 1, "ts": 1798176638.255}
+{"event": "load_map", "map_id": 211040000, "name": "结冰的平原Ⅱ", "nodes": 14, "ladders": 11, "ts": 1798176638.259}
+{"event": "final_climb_ok", "map": 211040000, "target_pid": 13, "ts": 1798176663.197}

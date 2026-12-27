@@ -1,0 +1,734 @@
+{
+  "preview": true,
+  "client_root": "C:/Users/admin/Desktop/TLZ/BeiDou_Shapes_v4_Release/BeiDou-Client",
+  "client_size": [
+    1366,
+    768
+  ],
+  "player_hat_to_feet": 38.0,
+  "player_nametag_masked": true,
+  "player_nametag_masked_thr": 0.6,
+  "player_detector_mode": "yolo",
+  "player_class_names": [
+    "player",
+    "hero"
+  ],
+  "player_yolo_confidence": 0.6,
+  "player_model_path": "",
+  "player_model_every": 2,
+  "player_infer_imgsz": 640,
+  "input_mode": "foreground",
+  "movement_speed_percent": 105.0,
+  "jump_power_percent": 112.0,
+  "compute_device": "auto",
+  "monster_backend": "yolo",
+  "monster_models": {
+    "101030110": "models/101030110/best.onnx",
+    "101030111": "models/101030111/best.onnx",
+    "101030112": "models/101030112/best.onnx",
+    "101040001": "models/101040001/best.onnx",
+    "104040000": "models/104040000/best.onnx",
+    "105040304": "models/105040304/best.onnx",
+    "105040306": "models/105040306/best.onnx",
+    "200010000": "models/200010000/best.onnx",
+    "200010111": "models/200010111/best.onnx",
+    "200010121": "models/200010121/best.onnx",
+    "200010131": "models/200010131/best.onnx",
+    "200020000": "models/200020000/best.onnx",
+    "200040000": "models/200040000/best.onnx",
+    "200050000": "models/200050000/best.onnx",
+    "200070000": "models/200070000/best.onnx",
+    "200080000": "models/200080000/best.onnx",
+    "211030000": "models/211030000/best.onnx",
+    "211040000": "models/211040000/best.onnx",
+    "211041100": "models/211041100/best.onnx",
+    "211041200": "models/211041200/best.onnx",
+    "211041300": "models/211041300/best.onnx",
+    "211041400": "models/211041400/best.onnx",
+    "211050000": "models/211050000/best.onnx"
+  },
+  "monster_model_path": "models/105040304/best.onnx",
+  "monster_infer_interval_frames": 3,
+  "monster_infer_imgsz": 640,
+  "monster_confidence": 0.35,
+  "minimap_default_pad_px": 12,
+  "minimap_match_min_score": 0.55,
+  "foot_offset_px": 55,
+  "tracker_buffer_ms": 100,
+  "attack_observation_hard_timeout_ms": 500,
+  "recognition_exclusion_regions": [
+    {
+      "x": 0,
+      "y": 16,
+      "w": 186,
+      "h": 182,
+      "monster": true,
+      "player": false,
+      "label": "minimap_panel"
+    },
+    {
+      "x": 1030,
+      "y": 0,
+      "w": 336,
+      "h": 92,
+      "monster": true,
+      "player": true,
+      "label": "ad_banner_and_quest"
+    },
+    {
+      "x": 0,
+      "y": 700,
+      "w": 1366,
+      "h": 68,
+      "monster": true,
+      "player": true,
+      "label": "bottom_bar"
+    },
+    {
+      "x": 1204,
+      "y": 606,
+      "w": 152,
+      "h": 90,
+      "monster": true,
+      "player": false,
+      "label": "skill_grid"
+    }
+  ],
+  "yellow_dot_candidate_sizes": [
+    "4x4",
+    "4x5",
+    "5x4",
+    "5x5",
+    "6x5",
+    "5x6",
+    "6x6",
+    "6x7",
+    "7x6",
+    "7x7"
+  ],
+  "player_feature_entry_threshold": 0.7,
+  "enable_two_stage_feature": true,
+  "costume_verification": true,
+  "grind": {
+    "attack": {
+      "front": 150,
+      "back": 150,
+      "up": 100,
+      "down": 100,
+      "two_way": false,
+      "min_targets": 1,
+      "mode": "aabb"
+    },
+    "control_hz": 40,
+    "attack_key": "q",
+    "jump_key": "alt",
+    "attack_interval_sec": 0.65,
+    "reach_x": 200,
+    "reach_y_up": 150,
+    "reach_y_down": 150,
+    "attack_enter_ratio": 0.85,
+    "approach_ratio": 3.2,
+    "same_platform_band_px": 190,
+    "safe_margin": 25,
+    "stuck_check_sec": 1.2,
+    "stuck_min_dx": 12,
+    "stuck_min_norm": 0.004,
+    "focus_click_mode": "off",
+    "potions": {
+      "enabled": false,
+      "note": "C-280 启用（C-277 已按实际端标定 status_bars hp=(465,747,167,16)/mp=(633,747,167,16)）。读数为 None/低于 2%/单次下跌>0.75/快照过期/死亡/接管 → 一律不按键；连续 5 次异常悬挂该通道，连续 3 次正常恢复。C-284：血条白色数字遮挡列已按前沿口径计入（旧口径系统性偏低 ~0.08 的根因），纯黑/无效切图帧返回 None 不再冒充 0%。",
+      "hp_key": "1",
+      "mp_key": "2",
+      "hp_threshold": 0.35,
+      "mp_threshold": 0.15,
+      "cooldown_sec": 0.6,
+      "eval_hz": 10.0,
+      "min_valid": 0.02,
+      "anomaly_frames": 5,
+      "recover_frames": 3,
+      "max_drop": 0.75
+    },
+    "patrol_edge_margin": 70,
+    "fence_margin_px": 170,
+    "patrol_positions": [
+      0.5
+    ],
+    "dwell_sec": [
+      3,
+      8
+    ],
+    "arrive_tolerance_px": 30,
+    "center_band_ratio": 0.5,
+    "random_patrol": true,
+    "level_band_px": 70,
+    "jump": {
+      "height_px": 77,
+      "air_sec": 0.62,
+      "span_same_level_px": 70,
+      "span_diagonal_px": 50,
+      "drop_margin_px": 18,
+      "vy0": 555,
+      "gravity": 2000,
+      "owner_span_same_level_px": 120,
+      "owner_air_sec_note": "未给",
+      "measured_span_same_level_px": 70,
+      "measured_air_sec": 0.62,
+      "world_scale_ratio_note": "所有者 120~150px 与实测 70px 相差 ~1.9x，疑为游戏 px 与小地图世界单位的比例差；规划统一使用时实测值（与 foothold 同坐标系）",
+      "runjump_lead_px": 26
+    },
+    "emergency_hotkey_vk": 118,
+    "target_hold_sec": 0.8,
+    "target_switch_margin_px": 90,
+    "combat": {
+      "chase_lock_ttl_sec": 1.0,
+      "chase_budget_sec": 2.5,
+      "chase_abort_cooldown_sec": 0.8,
+      "cast_lock_ms": 220,
+      "switch_margin_px": 90
+    },
+    "mode": "patrol",
+    "rope_sensor_hz": 10.0,
+    "auto_switch": {
+      "max_stay_sec": 30.0,
+      "w_pingpong": 2.5,
+      "w_recency": 1.5,
+      "enabled": false,
+      "idle_sec": 12.0,
+      "fast_leave_sec": 3.0,
+      "revisit_cooldown_sec": 6.0,
+      "fail_backoff_sec": 20.0,
+      "starve_cap_sec": 30.0,
+      "w_mob": 2.0,
+      "w_starve": 0.25,
+      "w_cost": 1.0,
+      "platforms": []
+    },
+    "attack_mode": "hold",
+    "attack_hold_human": {
+      "repress_interval_range": [
+        1.5,
+        3.2
+      ],
+      "release_ms_range": [
+        45.0,
+        110.0
+      ],
+      "min_hold_ms_range": [
+        85.0,
+        165.0
+      ],
+      "knockback_hold_sec_range": [
+        0.35,
+        0.55
+      ],
+      "tap_burst_prob": 0.25,
+      "tap_interval_range": [
+        0.45,
+        0.85
+      ]
+    },
+    "recover_clear_mobs": false,
+    "recover_clear_cooldown_sec": 1.8,
+    "attack_empty_grace_ms": 100,
+    "fence_release_extra_px": 70,
+    "recover_clear_rope_radius_px": 110,
+    "fence_left_margin_px": null,
+    "fence_right_margin_px": null,
+    "custom_fence_bounds": {},
+    "recover_clear_mode": "off",
+    "recover_clear_max_sec": 4.5,
+    "recover_clear_confirm_sec": 0.25,
+    "fence_lag_lead_px": 40,
+    "control_jitter_ratio": 0.06,
+    "key_timing": {
+      "enabled": true,
+      "min_pulse_ms": 38,
+      "min_repress_ms": 38,
+      "pulse_range_ms": [
+        38,
+        58
+      ],
+      "repress_range_ms": [
+        38,
+        58
+      ],
+      "stagger_keep_p": 0.05,
+      "stagger_ms": [
+        5,
+        22
+      ],
+      "jitter_ms": [
+        0,
+        3
+      ],
+      "note": "C-329：毫秒级发键调度器。min_pulse_ms=同键最小按住；min_repress_ms=同键 up→down 最小间隔；stagger_ms=同毫秒多键微交错；jitter_ms=释放时刻微随机。enabled=false 完全退回旧直发。"
+    },
+    "patrol_range_mode": "platform",
+    "patrol_left_range_px": 160,
+    "patrol_right_range_px": 160,
+    "anchor_lock_stable_sec": 0.4,
+    "anchor_lock_eps_px": 12,
+    "world_stale_grace_plan_sec": 6.0,
+    "locate_jump_guard_y_px": 600,
+    "job": "ice_lightning",
+    "teleport_enabled": false,
+    "teleport_key": "x",
+    "teleport_trigger_dist": 260.0,
+    "teleport_cooldown_sec": 0.55,
+    "teleport_settle_sec": 0.39,
+    "smart_grind": {
+      "center_bias_enabled": true,
+      "center_bias": 0.85,
+      "aoe_only_reposition": true,
+      "aoe_reposition_max_dx": 240.0,
+      "teleport_preview_enabled": true,
+      "teleport_preview_min_gain": 1,
+      "teleport_fresh_unlock": true,
+      "teleport_max_settle_sec": 0.4,
+      "widescreen_turnback_enabled": true,
+      "widescreen_edge_pad_px": 45.0,
+      "widescreen_turnback_cd_sec": 1.2,
+      "heatmap_camp_enabled": true,
+      "heatmap_window_sec": 240.0,
+      "heatmap_grid_px": 40.0,
+      "heatmap_min_samples": 3,
+      "heatmap_camp_prob": 0.75
+    },
+    "patrol_platforms": [],
+    "rest": {
+      "enabled": false,
+      "grind_minutes_range": [
+        90.0,
+        120.0
+      ],
+      "exp_gain_target_pct": 0.0,
+      "rest_minutes_range": [
+        5.0,
+        15.0
+      ],
+      "spot_preference": "auto",
+      "seek_timeout_sec": 30.0
+    },
+    "buffs": {
+      "enabled": false,
+      "global_gap_sec": 0.35,
+      "jitter_ratio": 0.06,
+      "slots": [
+        {
+          "name": "Buff 1",
+          "key": "",
+          "interval_sec": 180.0,
+          "cast_lock_sec": 0.75,
+          "cast_on_start": true,
+          "enabled": true
+        },
+        {
+          "name": "Buff 2",
+          "key": "",
+          "interval_sec": 180.0,
+          "cast_lock_sec": 0.75,
+          "cast_on_start": true,
+          "enabled": true
+        },
+        {
+          "name": "Buff 3",
+          "key": "",
+          "interval_sec": 180.0,
+          "cast_lock_sec": 0.75,
+          "cast_on_start": true,
+          "enabled": true
+        },
+        {
+          "name": "Buff 4",
+          "key": "",
+          "interval_sec": 300.0,
+          "cast_lock_sec": 0.75,
+          "cast_on_start": true,
+          "enabled": true
+        }
+      ]
+    },
+    "pet_feed": {
+      "enabled": true,
+      "key": "3",
+      "interval_sec": 500.0,
+      "burst_count": 2,
+      "burst_gap_sec": 0.45,
+      "jitter_ratio": 0.08,
+      "feed_on_start": false
+    },
+    "combat_fluidity": {
+      "flow_walk_enabled": true,
+      "coast_initial_px": 24.0,
+      "coast_alpha": 0.3,
+      "symmetric_aoe_facing_enabled": true,
+      "aoe_push_px": 21.0,
+      "cliff_margin_px": 110.0,
+      "suck_bump_px": 78.0,
+      "enter_inset_px": 10.0,
+      "hold_hysteresis_px": 12.0,
+      "min_overlap_px": 6.0,
+      "incoming_wait_enabled": true,
+      "incoming_wait_s": 0.9,
+      "rope_clear_px": 32.0,
+      "direction_reverse_gap_ms": [
+        55.0,
+        95.0
+      ]
+    },
+    "micro_break": {
+      "enabled": true,
+      "short_interval_range": [
+        480.0,
+        1800.0
+      ],
+      "short_duration_range": [
+        3.0,
+        12.0
+      ],
+      "long_interval_range": [
+        2700.0,
+        7200.0
+      ],
+      "long_duration_range": [
+        10.0,
+        28.0
+      ]
+    },
+    "idle_mouse": {
+      "enabled": true,
+      "interval_range_sec": [
+        18.0,
+        55.0
+      ]
+    },
+    "home_pid": "6"
+  },
+  "minimap_x_offset": 0.0,
+  "minimap_feet_offset_world": 38.0,
+  "minimap_thumb_size_tol_px": 2,
+  "minimap_calibration": {
+    "104040000": {
+      "mode": "full_thumb",
+      "note": "射手训练场：inner 144x114 == canvas 144x114，整图缩略图。2026-12-02 真机多点标定（777 样本 / 黄点跨度 66px、世界跨度 1063px，斜率 15.90 对理论 16.09 差 1.2%，标定后残差 P95 12.4px）：x_offset=-7.8。D-133 的单点 -360 已证伪——地图 X 覆盖 [-530,1787] 恰好包住平台 1 的 [-489,1749]。",
+      "x_offset": -7.8,
+      "calibrated_at": "2026-12-02"
+    },
+    "102000000": {
+      "mode": "scrolled",
+      "x_offset": -4.0,
+      "y_offset": 0.0,
+      "calibrated_at": "2026-12-25",
+      "note": "勇士部落（scrolled canvas=206x185, 2^mag=16, trim=(3.0,9.0)）。实机梯绳 Δx 双点标定：x_offset=0.0 时 mean=-9.20px (n=14, 084815.log)；x_offset=-8.0 时 mean=+7.72px (n=8, 085307.log)；取中值 x_offset=-4.0 兼顾 L#5/L#9/L#11/L#14。"
+    },
+    "101000000": {
+      "mode": "scrolled",
+      "note": "魔法密林（超高纵向滚动图，怀旧服 canvas 174x310 / trim=(3,9) / 2^mag=16；测试端 BeiDou 为 179x322 禁止混用）。C-202 结论：**不要给这张图加 y_offset**。",
+      "x_offset": -7.5,
+      "y_offset": 0.0,
+      "calibrated_at": "2026-12-03",
+      "x_calibrated_at": "2026-12-16",
+      "x_note": "C-373 水平标定：retro_unity (174x310, trim=(3,9)) 下 7 根绳 15 帧真爬升(rise_inst>=100px) 实测 Δx 均值 -7.5px（中位数 -7.7px，恰合 0.5*2^4=8px 像素格中心偏置），由 0.0 校准为 -7.5。"
+    },
+    "211040000": {
+      "x_offset": -15.3,
+      "y_offset": -4.0,
+      "mode": "full_thumb",
+      "calibrated_at": "2026-12-05",
+      "x_calibrated_at": "2026-12-16",
+      "x_note": "C-377 实机挂绳抓帧校准：玩家实机挂在 L#4(x=787.0) 上抓 UVC 帧测得 full_thumb(213x102/canvas 209x91, 无绳吸附) wx=807.41，相对真绳偏右 +20.4px（且 logs/rope_bench_211040000_20261216_130026.log 中 12 次抓绳前 t=0 Δx 中位数 +21.9px，两路实证吻合）；按 wx = raw - x_offset 由 -35.7（已于 C-377 废弃）调整为 -15.3。",
+      "y_calibrated_at": "2026-12-16",
+      "y_note": "C-376 纵向重校：C-327 的 y_offset=-54.0 按旧测试端 203x95 WZ 标定；retro_unity (209x91) 下 logs/rope_bench_211040000_20261216_124417.log 20 轮实测 #1 y0=-136.5(feet -98.5 对 -146.0 偏下 +47.5px)、#6 end_wy=-443.1(feet -405.1 对 -457.0 偏下 +51.9px，卡死 LAND_RESID=52 致 TOP_HOLD 8 次延长与 R07 误中止)，均值 +49.7px → -54.0 + 50.0 = -4.0。"
+    },
+    "101030111": {
+      "mode": "scrolled",
+      "x_offset": 0.0,
+      "y_offset": -56.0,
+      "calibrated_at": "2026-12-22",
+      "note": "C-405 军营2 纵向校准（logs/grind_20261222_204720.log，scrolled canvas=55x119 inner=73x128 trim=(2.0,6.0) 2^mag=16 feet_offset=38px）：未校准前 #7(-421) feet=-473 残差-52px、#10(-474) feet=-537 残差-63px(>accept=60)、#12(-587) feet=-619 残差-32px。按 wy=raw-y_offset 设 y_offset=-56.0 后残差收敛至 #7:+4px / #10:-7px / #12:+24px。"
+    }
+  },
+  "recognition_exclusion_base_size": [
+    1366,
+    768
+  ],
+  "prefer_rope_route": true,
+  "ladder_jump_first": false,
+  "air_steer_max": 0.0,
+  "top_hold_sec": 1.2,
+  "blocked_ladder_ids": [
+    3
+  ],
+  "path_max_fail_per_edge": 4,
+  "auto_switch": {
+    "enabled": false,
+    "idle_sec": 15.0,
+    "platforms": [
+      1,
+      6,
+      12,
+      18
+    ]
+  },
+  "snapshot_stale_sec": 0.75,
+  "patrol": {
+    "use_random": true,
+    "positions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "arrive_tolerance": 16
+  },
+  "player_on_demand": true,
+  "nametag_miss_threshold": 2,
+  "infer_intra_threads": 0,
+  "path_layer_switch_penalty": 0.25,
+  "path_walk_off_sec": 0.18,
+  "path_verify_wrong_sec": 0.28,
+  "path_landing_x_tol": 22.0,
+  "mode": "patrol",
+  "ui_theme": "cyberpunk",
+  "retro_client_root": "D:/MXD",
+  "unity_client_root": "D:/MXD/冒险岛online",
+  "map_prefer_unity": false,
+  "physics": {
+    "teleport_distance": 0.0,
+    "speed_pct": 105.0
+  },
+  "skills": {
+    "aoe": {
+      "key": "w",
+      "reach": 150.0,
+      "height": 100.0,
+      "aoe": true,
+      "cooldown": 0.6,
+      "min_targets": 2
+    },
+    "single": {
+      "key": "q",
+      "reach": 320.0,
+      "height": 100.0,
+      "aoe": true,
+      "cooldown": 0.65,
+      "min_targets": 1
+    },
+    "melee_push": {
+      "key": "e",
+      "reach": 150.0,
+      "height": 100.0,
+      "aoe": true,
+      "cooldown": 0.6,
+      "min_targets": 2
+    },
+    "mode": "aoe_only",
+    "aoe_min_targets": 2,
+    "note": "C-284：aoe_only 模式阈值固定 1（1 只也放群攻、绝不回落单体）；coexist 下群攻范围内活怪 ≥ aoe_min_targets（默认 2，只能调高）即强制群攻，群攻盒外/单攻盒内的死区会先贴进群攻射程再打。single.aoe 字段在 single 槽的语义是「双向判定（back=reach）」而非群攻——single.reach=320 远大于 aoe.reach=150 时，机器人会先贴进 150 再出群攻，320 只作为单体/追击的兜底射程。"
+  },
+  "window_title": "冒险岛怀旧服",
+  "window_process": "Maplestory.exe",
+  "window_hwnd": 131460,
+  "input_driver": "interception",
+  "player_profiles": {
+    "default": {
+      "template_dir": "assets/templates",
+      "player_hat_to_feet": 38.0,
+      "job": "ice_lightning"
+    },
+    "龙港守法市民": {
+      "template_dir": "assets/players/龙港守法市民",
+      "job": "ice_lightning",
+      "player_hat_to_feet": 38.0,
+      "note": "本端实机角色（铭牌「龙港守法市民」，70x16 白底深字）。模板与 assets/templates 同源，改动两边要同步。",
+      "model": "assets/players/龙港守法市民/best.onnx"
+    },
+    "浙CB88888": {
+      "template_dir": "assets/players/浙CB88888",
+      "model": "assets/players/浙CB88888/best.onnx"
+    }
+  },
+  "player_profile": "龙港守法市民",
+  "web_hotkey_enabled": true,
+  "capture_source": "uvc",
+  "input_sink": "serial",
+  "uvc": {
+    "device_index": 0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "fourcc": "MJPG",
+    "auto_crop": true,
+    "crop": [
+      104,
+      32,
+      1229,
+      768
+    ],
+    "output_size": [
+      1366,
+      768
+    ],
+    "buffersize": 1,
+    "reconnect_sec": 1.0,
+    "stale_sec": 1.0,
+    "note": "C-306：capture_source=uvc 时默认 auto_crop=true，首帧自动定位游戏客户区框（免疫游戏窗口位置变化），未命中时回退 crop=[345,208,1229,768]，并按 output_size=[1366,768] 还原标准分辨率。"
+  },
+  "key_audit": {
+    "enabled": true,
+    "dir": "logs",
+    "queue_max": 8192,
+    "flush_ms": 200,
+    "note": "C-324：独立按键审计。默认关；--record-keys 或 enabled=true 开启，写 logs/key_audit_YYYYMMDD_HHMMSS.jsonl（不入库）。只记键盘，不含任何文本输入。C-361：不再写 state 字段（只留 ts_ms/key/action/hold_ms/gap_ms/same_key_gap_ms）。"
+  },
+  "serial": {
+    "port": "COM3",
+    "baud": 921600,
+    "note": "C-299：input_sink=serial 时，键鼠经串口交给 ESP32-S3 HID 桥（firmware/esp32s3_hid）。板子右侧 UART/COM 接控制机、OTG 接游戏机；固件看门狗 1500ms 未收到任何指令自动全松。"
+  },
+  "override_server": {
+    "alert_enabled": true,
+    "alert_wav": "",
+    "note": "C-320：进入接管（测谎/小游戏）瞬间响提示音。alert_enabled=false 静音；alert_wav 留空=系统 Beep 三连；本段故意不写 enabled 键，保留“双机模式默认开启服务”的既有判定。"
+  },
+  "net": {
+    "host": "",
+    "port": 8765,
+    "token": "",
+    "connect_timeout_sec": 2.0,
+    "reconnect_sec": 0.5,
+    "stale_sec": 1.0
+  },
+  "vision": {
+    "model": "best",
+    "stride": 1,
+    "facing_detect": true
+  },
+  "wz_pack_region": "auto",
+  "status_bars": {
+    "hp_rect": [
+      464,
+      748,
+      167,
+      16
+    ],
+    "mp_rect": [
+      632,
+      748,
+      168,
+      16
+    ],
+    "fill_threshold": 0.4,
+    "calibrated_at": "2026-12-15 14:06:37",
+    "calibrated_from": "uvc(dev=0, crop=(347, 167, 1227, 767))",
+    "exp_rect": [
+      810,
+      747,
+      167,
+      16
+    ],
+    "frame_w": 1366,
+    "frame_h": 768,
+    "note": "C-280 在 logs/_probe/shot.png(1366x768) 上复核：HP(465,747,167,16)=52.8%、MP(633,747,167,16)=75.2%（UI 文本 1378/2620=52.6%、1304/1737=75.1%，误差 ≤0.2%），EXP 条 (810,747,167,16)。三条同排、从左到右 = HP / MP / EXP。"
+  },
+  "live_telemetry": {
+    "enabled": true,
+    "file": "logs/live_telemetry.json",
+    "hz": 5,
+    "stale_sec": 3.0,
+    "preview": {
+      "enabled": true,
+      "file": "logs/live_preview.jpg",
+      "lease_file": "logs/live_preview.lease",
+      "lease_ttl_sec": 2.5,
+      "hz": 6,
+      "quality": 70,
+      "scale": 0.75,
+      "draw": true
+    },
+    "note": "C-280：run_grind 原子写遥测(5Hz)；只有 /api/frame 在租约内且未接管时才画标注帧并编码 JPEG(6Hz)。路径全部相对仓库根。"
+  },
+  "status_bar_ocr": {
+    "enabled": true,
+    "hz": 1.0,
+    "ocr_hp_mp": false,
+    "max_frame_age_sec": 0.5,
+    "max_fail": 5,
+    "roi": {
+      "x": 460,
+      "y": 726,
+      "w": 520,
+      "h": 42,
+      "frame_w": 1366,
+      "frame_h": 768
+    },
+    "roi_pad_top": 44,
+    "roi_pad_bottom": 14,
+    "roi_pad_x": 10,
+    "window_sec": 300.0,
+    "note": "C-280：独立 1Hz 线程跑 EXP OCR，绝不进 40Hz 主循环。roi=null 时由 status_bars 的 hp/mp 矩形并集外扩推导；读不到就报 ok=false，不编造 0。",
+    "calibrated_from": "logs/_probe/shot.png（1366x768）",
+    "full_ocr_fallback_sec": 30
+  },
+  "frame_fill": {
+    "enabled": true,
+    "pad": 14,
+    "accept": 0.55,
+    "max_dets": 12,
+    "note": "C-282（SKILL Phase 4）：YOLO 关键帧间隔帧用小 ROI 模板匹配补怪物框（相机位移=命中框位移中位数）。失败退回旧框，宁旧勿错。"
+  },
+  "visual_facing": {
+    "enabled": true,
+    "period_sec": 1.0,
+    "min_conf": 0.08,
+    "confirm": 3,
+    "note": "C-282：独立视觉朝向估计（帽子左右模板分数，~1s 节流）；控制层连续 confirm 次与指令记忆不符才翻转，防击退/被撞背身空打。"
+  },
+  "last_map_id": "211040000",
+  "notify": {
+    "wecom": {
+      "enabled": true,
+      "webhook_url": "",
+      "exp_interval_min": 0,
+      "alert_override": true,
+      "alert_dead": true,
+      "send_preview_image": true,
+      "webhook_url_file": ".secrets/wecom_webhook.txt"
+    }
+  },
+  "social": {
+    "party_guard": {
+      "enabled": false,
+      "mode": "accept",
+      "confirm_method": "mouse_or_enter",
+      "poll_interval_sec": 2.5,
+      "action_ttl_sec": 3.5,
+      "cooldown_sec": 8.0,
+      "dialog_roi_ratios": [
+        0.0,
+        0.68,
+        0.8,
+        0.98
+      ],
+      "ocr_max_width": 480,
+      "log_path": "logs/party_events.log"
+    },
+    "chat_guard": {
+      "enabled": false,
+      "own_character_name": "",
+      "chat_roi": [
+        0,
+        680,
+        620,
+        740
+      ],
+      "poll_interval_sec": 1.2,
+      "global_cooldown_sec": 4.0,
+      "per_speaker_cooldown_sec": 20.0,
+      "pause_on_high_risk": false,
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "api_key_file": ".secrets/deepseek_api_key.txt",
+      "log_path": "logs/chat_history.log"
+    },
+    "note": "C-442：已启用 party_guard（accept + MotionCursorLocator 相对鼠标闭环/回车降级）与 chat_guard（DeepSeek 纯 ASCII 短回复 + 高风险企微兜底）。"
+  }
+}

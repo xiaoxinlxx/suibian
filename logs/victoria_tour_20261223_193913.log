@@ -1,0 +1,319 @@
+[19:39:19] [行程] 计划经过 7 跳（覆盖 4 张图）: [104000000, 104000100, 104000200, 104000300, 104000200, 104000100, 104000000]
+[19:39:19] [参数] 锁定 teleport=OFF speed=100 jump=100 feet_offset=62.0 preview=True
+[19:39:21] [帧源] 首帧自动定位游戏框 crop=(348, 104, 1229, 767) → 还原 1366x768
+[19:39:21] [UVC] 首帧=1366x768 auto_crop_rect=(348, 104, 1229, 767) crop=(348, 104, 1229, 767)
+[19:39:24] [视觉启动校验] OCR=104000000 计划起点=104000000
+[19:39:24] [审计] 旁路内存真值已启动（仅日志对照）：http://192.168.0.103:24950/state
+[19:39:24] [debug] 可视化线程启动 preview=True video=None
+[19:39:24] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[19:39:24] [巡游] 载入地图 104000000(明珠港) 平台=72 梯绳=17 NPC排斥=36 feet_offset=62.0
+[19:39:24] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[19:39:24] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[19:39:25] [巡游] 跳#1/6: 104000000(明珠港) P4 -> 门east00@X=5247 -> 104000100(明珠港郊外)
+[19:39:25] [门] 对齐完成 wx=5256.6 portal_x=5247 (第1次按UP)
+[19:39:28] [切图] 104000000 -> 104000100(明珠港郊外) via=ocr+canvas score=0.79
+[19:39:28] [巡游] 载入地图 104000100(明珠港郊外) 平台=11 梯绳=1 NPC排斥=0 feet_offset=62.0
+[19:39:28] [巡游] 跳#2/6: 104000100(明珠港郊外) P10 -> 门east00@X=2457 -> 104000200(海岸草丛Ⅰ)
+[19:39:28] [pathfsm] 启动 → 目标平台 #10
+[19:39:28] [pathfsm] 规划 #11→#10：5 步 DOWN_JUMP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT
+[19:39:31] [pathfsm] 连续走位 2.6s → 自然松手 129ms 再继续
+[19:39:33] [pathfsm] DOWN_JUMP 起手（y0=229.56962025316454 落差=220px 松down间隔=0ms）
+[19:39:34] [pathfsm] DOWN_JUMP 已穿台 y 230→310（+80px，落差 220px）→ VERIFY
+[19:39:35] [pathfsm] 边完成 11→7 (DOWN_JUMP)
+[19:39:38] [pathfsm] 连续走位 2.6s → 自然松手 164ms 再继续
+[19:39:41] [pathfsm] 边失败 (7, 6, 'JUMP_RIGHT', None)：落点不符（期望 #6，实际 #7，已确认落地 0.30s）（wx=690 wy=390 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[19:39:41] [pathfsm] 规划 #7→#10：4 步 CLIMB_ROPE_DOWN | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT
+[19:39:42] [pathfsm] 下绳 #1 x=752 → 按住 ↓（上限 2.4s）
+[19:39:44] [pathfsm] 下绳到时 → VERIFY 核对落点
+[19:39:44] [pathfsm] 边完成 7→6 (CLIMB_ROPE_DOWN)
+[19:39:47] [pathfsm] 连续走位 2.6s → 自然松手 153ms 再继续
+[19:39:50] [pathfsm] 连续走位 2.6s → 自然松手 190ms 再继续
+[19:39:52] [pathfsm] 连续走位 2.6s → 自然松手 147ms 再继续
+[19:39:53] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 -0.2px)）
+[19:39:53] [pathfsm] 离right沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[19:39:54] [pathfsm] 边失败 (6, 8, 'JUMP_RIGHT', None)：落点不符（期望 #8，实际 #6，已确认落地 0.30s）（wx=1749 wy=463 残差=50px Y幅度=0px）（累计 1 次）→ 重规划
+[19:39:54] [pathfsm] 规划 #6→#10：3 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT
+[19:39:54] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 4.6px)）
+[19:39:55] [pathfsm] 离right沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[19:39:56] [pathfsm] 落点偏差 JUMP_RIGHT #6→#8 预期 [1773,1803]（landing_x=1800） 实际 wx=1829 偏差=+26px 起跳wx=1760(计划1749 Δ=+11) 空中漂=+69（仅诊断）
+[19:39:56] [pathfsm] 边完成 6→8 (JUMP_RIGHT)
+[19:39:57] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 5.2px)）
+[19:39:57] [pathfsm] 离right沿仅 16px → 预压夹紧到 50ms（防转身走下台）
+[19:39:58] [pathfsm] 边完成 8→9 (JUMP_RIGHT)
+[19:40:01] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #9）（wx=2021 wy=334 残差=1px Y幅度=0px）（累计 1 次）→ 重规划
+[19:40:01] [pathfsm] 规划 #9→#10：1 步 JUMP_RIGHT
+[19:40:01] [pathfsm] 落点是宽台（#10 宽 618px）→ 跳过泄速静置，直接走位
+[19:40:01] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 4.0px)）
+[19:40:02] [pathfsm] 离right沿仅 10px → 预压夹紧到 50ms（防转身走下台）
+[19:40:02] [pathfsm] 中止 已站上出口平台
+[19:40:05] [门] 对齐完成 wx=2454.4 portal_x=2457 (第1次按UP)
+[19:40:08] [门] 对齐完成 wx=2454.4 portal_x=2457 (第2次按UP)
+[19:40:09] [切图] 104000100 -> 104000200(海岸草丛Ⅰ) via=ocr+canvas score=0.56
+[19:40:09] [巡游] 载入地图 104000200(海岸草丛Ⅰ) 平台=24 梯绳=9 NPC排斥=0 feet_offset=62.0
+[19:40:09] [巡游] 跳#3/6: 104000200(海岸草丛Ⅰ) P1 -> 门east00@X=2166 -> 104000300(海岸草丛Ⅱ)
+[19:40:09] [pathfsm] 启动 → 目标平台 #1
+[19:40:09] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:11] [pathfsm] WALK 撞墙/顶边（按住 right 1.04s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:11] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:11] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:12] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:12] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:13] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:13] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:13] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:14] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:14] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:15] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:15] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:15] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:16] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:17] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:17] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:18] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:18] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:18] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:19] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:19] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:20] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:20] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:20] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:21] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:22] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:22] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:22] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:23] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:23] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:24] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:24] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:24] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:25] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:25] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:26] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:26] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:26] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:27] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:27] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:28] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:28] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:28] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:29] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:30] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:30] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:31] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:31] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:31] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:32] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:33] [pathfsm] WALK 撞墙/顶边（按住 right 1.19s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:33] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:33] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:34] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:34] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:35] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:35] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:35] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:36] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:37] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:37] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:38] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:38] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:39] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:39] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:40] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:40] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:40] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:41] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:41] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:42] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:42] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:42] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:43] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:44] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:44] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:45] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:45] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:45] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:46] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:47] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:47] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:47] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:48] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:48] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:49] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:49] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:49] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:50] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:50] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:51] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:51] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:51] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:52] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:52] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:53] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:53] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:53] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:54] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:54] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:55] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:55] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:55] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:56] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:57] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:57] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:40:58] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:40:58] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:40:58] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:40:59] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:00] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:00] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:00] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:01] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:01] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:02] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:02] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:02] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:03] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:03] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:04] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:04] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:04] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:05] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:05] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:06] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:06] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:06] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:07] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:07] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:08] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:08] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:08] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:09] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:10] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:10] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:11] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:11] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:11] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:12] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:13] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:13] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:13] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:14] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:14] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:15] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:15] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:15] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:16] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:16] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:17] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:17] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:17] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:18] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:18] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:19] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:19] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:19] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:20] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:21] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:21] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:21] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:22] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:22] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:23] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:23] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:24] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:24] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:24] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:25] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:26] [pathfsm] WALK 撞墙/顶边（按住 right 0.94s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:26] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:26] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:27] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:28] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:28] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:29] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:29] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:29] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:30] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:31] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:31] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:31] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:32] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:32] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:33] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:33] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:33] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:34] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:35] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:36] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:36] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:36] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:37] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:38] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:38] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:39] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:39] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:39] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:40] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:40] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:41] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:41] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:41] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:42] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:43] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:43] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:43] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:44] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:44] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:45] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:45] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:45] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:46] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:46] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:47] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:47] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:47] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:48] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:48] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:49] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:49] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:49] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:50] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:51] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:51] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:52] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:52] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:52] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:53] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:53] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:54] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:54] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:54] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:55] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:56] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:56] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:56] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:57] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:57] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:58] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:41:58] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:41:58] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:41:59] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:41:59] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:00] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:42:00] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:42:00] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:01] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:42:01] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:02] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:42:02] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:42:02] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:03] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:42:04] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:04] [pathfsm] WALK 撞墙/顶边（按住 right 0.71s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:42:05] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:42:05] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:05] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）
+[19:42:06] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:07] [pathfsm] WALK 撞墙/顶边（按住 right 0.89s 位移 0.0px < 5px）→ 反向轻拉 left 200ms 后重规划
+[19:42:07] [pathfsm] 反向轻拉完成 → 交回 PLAN 重规划
+[19:42:07] [pathfsm] 规划 #5→#1：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | DOWN_JUMP
+[19:42:08] [pathfsm] WALK 连续撞墙/挂绳（按住 right 位移 0.0px）→ 方向+跳脱离 → 原子跳 right（保护窗 0.38s）

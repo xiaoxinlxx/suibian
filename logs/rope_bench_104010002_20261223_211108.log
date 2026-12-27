@@ -1,0 +1,21 @@
+21:11:03 [采集] 源=uvc 首帧=1920x1080
+21:11:03 [地图] id=104010002 来源=wz:C:\Users\admin\Desktop\TLZ\BeiDou_Shapes_v4_Release\BeiDou-Client\Data\Map 平台=75 梯绳=10
+21:11:03 [输入] 串口 HID 桥 → COM3 @ 921600
+21:11:03 [人物] 预设=default 模板=assets/templates 模型=无 hat_to_feet=None
+21:11:05 [vision] 死亡检测 OCR 预热完成 1470ms
+21:11:08 [目标绳] ladder_id=10 P#5->P#29 x=-898.0 top_y=-83.0 bottom_y=152.0 return=OK
+21:11:08 [debug] 可视化线程启动 preview=True video=None
+21:11:08 [pathfsm] 启动 → 目标平台 #5
+21:11:08 [debug] 拓扑底图预渲染 520x270（75 平台 / 10 梯绳，2.6ms）
+21:11:08 [debug] 预览窗口 1440x810（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x270
+21:11:08 [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+21:11:09 [pathfsm] PLAN 等待世界坐标…（已等 1.0s，wp=None（视觉未提供世界坐标））
+21:11:10 [vision] 均值/P95 capture=1.8/3.2ms  tracker=10.5/12.3ms  bars=0.3/0.7ms  loop=3.4/12.0ms  death=1.4/1.8ms  fast=0 slow=0 慢路径占比=0%
+21:11:11 [pathfsm] PLAN 等待世界坐标…（已等 3.0s，wp=None（视觉未提供世界坐标））
+21:11:13 [pathfsm] PLAN 等待世界坐标…（已等 5.0s，wp=None（视觉未提供世界坐标））
+21:11:14 [pathfsm] 中止 规划阶段拿不到世界坐标（wp=None（视觉未提供世界坐标））
+21:11:14 [bench] R01/10 FAIL dir=right off=-63px phase=None 1shot=False jumps=0 scans=0 walk_ret=0 t=6.00s reason=descend_failed(PathFSM 归位未落在目标下层平台)
+21:11:14 [pathfsm] 启动 → 目标平台 #5
+21:11:15 [pathfsm] PLAN 等待世界坐标…（已等 1.0s，wp=None（视觉未提供世界坐标））
+21:11:15 [vision] 均值/P95 bars=0.3/0.6ms  death=1.5/2.1ms  loop=3.1/11.4ms  capture=1.7/3.1ms  tracker=10.5/13.2ms  fast=0 slow=0 慢路径占比=0%
+21:11:17 [pathfsm] PLAN 等待世界坐标…（已等 3.0s，wp=None（视觉未提供世界坐标））

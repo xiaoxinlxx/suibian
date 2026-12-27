@@ -1,0 +1,7 @@
+{"event": "load_map", "map_id": 211010000, "name": "冰面Ⅰ", "nodes": 3, "ladders": 4, "ts": 1798284452.942}
+{"event": "map_changed", "src": 211010000, "dst": 211020000, "actual": 211020000, "via": "canvas_match", "score": 0.944, "retries": 1, "ts": 1798284483.175}
+{"event": "load_map", "map_id": 211020000, "name": "冰面Ⅱ", "nodes": 3, "ladders": 4, "ts": 1798284483.231}
+{"event": "map_changed", "src": 211020000, "dst": 211030000, "actual": 211030000, "via": "canvas_match", "score": 0.939, "retries": 1, "ts": 1798284515.07}
+{"event": "load_map", "map_id": 211030000, "name": "结冰的平原Ⅰ", "nodes": 5, "ladders": 5, "ts": 1798284515.102}
+{"event": "nav_ok", "map": 211030000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798284529.689}
+{"event": "nav_ok", "map": 211030000, "target_pid": 1, "edges_done": 0, "replans": 0, "failures": {}, "ts": 1798284529.736}

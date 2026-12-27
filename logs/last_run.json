@@ -1,0 +1,33 @@
+{
+ "frames": 5602,
+ "locate_fail": 0,
+ "actions": 1,
+ "state": "SOCIAL_PAUSE",
+ "dot_norm": [
+  0.7276190476190477,
+  0.02548076923076923
+ ],
+ "targets": 0,
+ "infer_ms": 19.004900008440018,
+ "log": "C:\\Users\\admin\\Desktop\\TLZ\\The_Hand_of_the_Discussion_Group\\logs\\grind_20261225_092118.log",
+ "exp": {
+  "ok": true,
+  "reason": "",
+  "ts": 1798161803.4735243,
+  "exp_current": 250564,
+  "exp_percent": 38.24,
+  "hp_percent": 0.9940119760479043,
+  "mp_percent": 1.0,
+  "ocr_ms": 0.8,
+  "ocr_confidence": 0.907,
+  "total_gain": 0,
+  "avg_exp_per_hour": 0.0,
+  "realtime_exp_per_hour": 0.0,
+  "samples": 122,
+  "rejected": 0,
+  "elapsed_sec": 121.2,
+  "reads": 122,
+  "ocr_runs": 122,
+  "alive": false
+ }
+}

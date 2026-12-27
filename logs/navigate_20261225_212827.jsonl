@@ -1,0 +1,18 @@
+{"event": "load_map", "map_id": 211000000, "name": "冰峰雪域", "nodes": 54, "ladders": 8, "ts": 1798205313.753}
+{"event": "map_changed", "src": 211000000, "dst": 211000200, "actual": 211000200, "via": "canvas_match", "score": 0.938, "retries": 1, "ts": 1798205317.58}
+{"event": "load_map", "map_id": 211000200, "name": "冰雪山丘", "nodes": 6, "ladders": 7, "ts": 1798205317.583}
+{"event": "nav_ok", "map": 211000200, "target_pid": 4, "edges_done": 3, "replans": 2, "failures": {"(1, 4, 'JUMP_CLIMB_LADDER_UP', 3)": 1}, "ts": 1798205345.198}
+{"event": "map_changed", "src": 211000200, "dst": 200082100, "actual": 200082100, "via": "canvas_match", "score": 0.934, "retries": 1, "ts": 1798205357.631}
+{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798205357.633}
+{"event": "nav_ok", "map": 200082100, "target_pid": 21, "edges_done": 37, "replans": 11, "failures": {"(4, 5, 'JUMP_CLIMB_ROPE_UP', 2)": 4, "(3, 4, 'JUMP_RIGHT', None)": 2, "(6, 9, 'JUMP_CLIMB_ROPE_UP', 4)": 3, "(18, 19, 'JUMP_LEFT', None)": 1}, "ts": 1798205517.903}
+{"event": "map_changed", "src": 200082100, "dst": 200082000, "actual": 200082000, "via": "canvas_match", "score": 0.923, "retries": 1, "ts": 1798205521.936}
+{"event": "load_map", "map_id": 200082000, "name": "通天塔<2层>", "nodes": 20, "ladders": 16, "ts": 1798205521.939}
+{"event": "nav_ok", "map": 200082000, "target_pid": 20, "edges_done": 15, "replans": 3, "failures": {"(2, 3, 'JUMP_CLIMB_ROPE_UP', 3)": 1, "(10, 13, 'JUMP_CLIMB_ROPE_UP', 11)": 1}, "ts": 1798205581.602}
+{"event": "map_changed", "src": 200082000, "dst": 200081900, "actual": 200081900, "via": "canvas_match", "score": 0.893, "retries": 2, "ts": 1798205589.726}
+{"event": "load_map", "map_id": 200081900, "name": "通天塔<3层>", "nodes": 22, "ladders": 14, "ts": 1798205589.728}
+{"event": "nav_ok", "map": 200081900, "target_pid": 22, "edges_done": 17, "replans": 8, "failures": {"(4, 7, 'JUMP_RIGHT', None)": 1, "(7, 8, 'JUMP_CLIMB_LADDER_UP', 4)": 3, "(5, 8, 'JUMP_CLIMB_ROPE_UP', 3)": 1, "(14, 16, 'JUMP_CLIMB_LADDER_UP', 7)": 1, "(12, 15, 'CLIMB_ROPE_UP', 6)": 1}, "ts": 1798205686.738}
+{"event": "map_changed", "src": 200081900, "dst": 200081800, "actual": 200081800, "via": "canvas_match", "score": 0.889, "retries": 1, "ts": 1798205690.551}
+{"event": "load_map", "map_id": 200081800, "name": "通天塔<4层>", "nodes": 30, "ladders": 9, "ts": 1798205690.552}
+{"event": "nav_ok", "map": 200081800, "target_pid": 30, "edges_done": 25, "replans": 3, "failures": {"(4, 8, 'JUMP_LEFT', None)": 1, "(12, 15, 'JUMP_CLIMB_ROPE_UP', 3)": 1}, "ts": 1798205761.661}
+{"event": "map_changed", "src": 200081800, "dst": 200081700, "actual": 200081700, "via": "canvas_match", "score": 0.911, "retries": 2, "ts": 1798205770.511}
+{"event": "load_map", "map_id": 200081700, "name": "通天塔<5层>", "nodes": 26, "ladders": 11, "ts": 1798205770.512}

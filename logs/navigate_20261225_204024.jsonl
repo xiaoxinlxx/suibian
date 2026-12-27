@@ -1,0 +1,68 @@
+{"event": "load_map", "map_id": 200000000, "name": "天空之城", "nodes": 79, "ladders": 13, "ts": 1798202438.931}
+{"event": "map_changed", "src": 200000000, "dst": 200080100, "actual": 200080100, "via": "canvas_match", "score": 0.9, "retries": 1, "ts": 1798202441.282}
+{"event": "load_map", "map_id": 200080100, "name": "通天塔门口", "nodes": 14, "ladders": 1, "ts": 1798202441.325}
+{"event": "nav_ok", "map": 200080100, "target_pid": 4, "edges_done": 2, "replans": 1, "failures": {}, "ts": 1798202445.636}
+{"event": "map_changed", "src": 200080100, "dst": 200080200, "actual": 200080200, "via": "canvas_match", "score": 0.942, "retries": 1, "ts": 1798202448.494}
+{"event": "load_map", "map_id": 200080200, "name": "通天塔<20层>", "nodes": 25, "ladders": 11, "ts": 1798202448.496}
+{"event": "nav_ok", "map": 200080200, "target_pid": 1, "edges_done": 8, "replans": 4, "failures": {"(19, 11, 'DOWN_JUMP', None)": 1}, "ts": 1798202465.735}
+{"event": "map_changed", "src": 200080200, "dst": 200080300, "actual": 200080300, "via": "canvas_match", "score": 0.907, "retries": 1, "ts": 1798202471.27}
+{"event": "load_map", "map_id": 200080300, "name": "通天塔<19层>", "nodes": 21, "ladders": 11, "ts": 1798202471.272}
+{"event": "nav_ok", "map": 200080300, "target_pid": 1, "edges_done": 7, "replans": 2, "failures": {"(13, 12, 'DOWN_JUMP', None)": 1}, "ts": 1798202486.938}
+{"event": "map_changed", "src": 200080300, "dst": 200080400, "actual": 200080400, "via": "canvas_match", "score": 0.837, "retries": 1, "ts": 1798202490.553}
+{"event": "load_map", "map_id": 200080400, "name": "通天塔<18层>", "nodes": 21, "ladders": 8, "ts": 1798202490.554}
+{"event": "nav_ok", "map": 200080400, "target_pid": 1, "edges_done": 6, "replans": 1, "failures": {}, "ts": 1798202500.539}
+{"event": "map_changed", "src": 200080400, "dst": 200080500, "actual": 200080500, "via": "self_heal:ocr+canvas", "score": 0.814, "retries": 0, "ts": 1798202511.675}
+{"event": "load_map", "map_id": 200080500, "name": "通天塔<17层>", "nodes": 24, "ladders": 9, "ts": 1798202511.783}
+{"event": "nav_ok", "map": 200080500, "target_pid": 1, "edges_done": 6, "replans": 1, "failures": {}, "ts": 1798202523.406}
+{"event": "map_changed", "src": 200080500, "dst": 200080600, "actual": 200080600, "via": "canvas_match", "score": 0.9, "retries": 2, "ts": 1798202530.613}
+{"event": "load_map", "map_id": 200080600, "name": "通天塔<16层>", "nodes": 26, "ladders": 9, "ts": 1798202530.617}
+{"event": "nav_ok", "map": 200080600, "target_pid": 1, "edges_done": 5, "replans": 4, "failures": {"(11, 3, 'DOWN_JUMP', None)": 1, "(11, 6, 'WALK_LEFT_DROP', None)": 1, "(9, 3, 'WALK_RIGHT_DROP', None)": 1}, "ts": 1798202548.142}
+{"event": "map_changed", "src": 200080600, "dst": 200080700, "actual": 200080700, "via": "canvas_match", "score": 0.82, "retries": 2, "ts": 1798202557.06}
+{"event": "load_map", "map_id": 200080700, "name": "通天塔<15层>", "nodes": 25, "ladders": 10, "ts": 1798202557.063}
+{"event": "nav_ok", "map": 200080700, "target_pid": 1, "edges_done": 4, "replans": 4, "failures": {}, "ts": 1798202568.402}
+{"event": "map_changed", "src": 200080700, "dst": 200080800, "actual": 200080800, "via": "canvas_match", "score": 0.846, "retries": 1, "ts": 1798202572.371}
+{"event": "load_map", "map_id": 200080800, "name": "通天塔<14层>", "nodes": 27, "ladders": 12, "ts": 1798202572.373}
+{"event": "nav_ok", "map": 200080800, "target_pid": 1, "edges_done": 5, "replans": 39, "failures": {"(19, 17, 'DOWN_JUMP', None)": 1, "(19, 17, 'CLIMB_ROPE_DOWN', 7)": 1, "(17, 12, 'DOWN_JUMP', None)": 1, "(17, 9, 'WALK_LEFT_DROP', None)": 1, "(16, 2, 'WALK_RIGHT_DROP', None)": 1, "(12, 4, 'WALK_LEFT_DROP', None)": 1, "(9, 2, 'WALK_RIGHT_DROP', None)": 1, "(2, 1, 'JUMP_LEFT', None)": 1}, "ts": 1798202625.976}
+{"event": "map_changed", "src": 200080800, "dst": 200080900, "actual": 200080900, "via": "canvas_match", "score": 0.825, "retries": 1, "ts": 1798202628.986}
+{"event": "load_map", "map_id": 200080900, "name": "通天塔<13层>", "nodes": 23, "ladders": 9, "ts": 1798202628.988}
+{"event": "nav_ok", "map": 200080900, "target_pid": 1, "edges_done": 5, "replans": 3, "failures": {"(12, 4, 'WALK_LEFT_DROP', None)": 1}, "ts": 1798202641.024}
+{"event": "map_changed", "src": 200080900, "dst": 200081000, "actual": 200081000, "via": "canvas_match", "score": 0.924, "retries": 1, "ts": 1798202645.042}
+{"event": "load_map", "map_id": 200081000, "name": "通天塔<12层>", "nodes": 27, "ladders": 9, "ts": 1798202645.044}
+{"event": "nav_ok", "map": 200081000, "target_pid": 1, "edges_done": 5, "replans": 8, "failures": {"(27, 23, 'DOWN_JUMP', None)": 1, "knocked_back": 1, "(25, 22, 'WALK_RIGHT_DROP', None)": 1, "(24, 11, 'WALK_LEFT_DROP', None)": 1, "(14, 10, 'DOWN_JUMP', None)": 1, "(13, 3, 'WALK_LEFT_DROP', None)": 1, "(9, 2, 'DOWN_JUMP', None)": 1}, "ts": 1798202671.278}
+{"event": "map_changed", "src": 200081000, "dst": 200081100, "actual": 200081100, "via": "canvas_match", "score": 0.816, "retries": 4, "ts": 1798202690.588}
+{"event": "load_map", "map_id": 200081100, "name": "通天塔<11层>", "nodes": 12, "ladders": 8, "ts": 1798202690.589}
+{"event": "nav_ok", "map": 200081100, "target_pid": 1, "edges_done": 6, "replans": 1, "failures": {}, "ts": 1798202705.906}
+{"event": "map_changed", "src": 200081100, "dst": 200081200, "actual": 200081200, "via": "canvas_match", "score": 0.913, "retries": 2, "ts": 1798202714.973}
+{"event": "load_map", "map_id": 200081200, "name": "通天塔<10层>", "nodes": 36, "ladders": 13, "ts": 1798202715.001}
+{"event": "nav_ok", "map": 200081200, "target_pid": 1, "edges_done": 7, "replans": 2, "failures": {"(6, 2, 'DOWN_JUMP', None)": 1}, "ts": 1798202731.373}
+{"event": "map_changed", "src": 200081200, "dst": 200081300, "actual": 200081300, "via": "canvas_match", "score": 0.896, "retries": 1, "ts": 1798202736.393}
+{"event": "load_map", "map_id": 200081300, "name": "通天塔<9层>", "nodes": 25, "ladders": 6, "ts": 1798202736.394}
+{"event": "nav_ok", "map": 200081300, "target_pid": 1, "edges_done": 2, "replans": 4, "failures": {"(18, 9, 'JUMP_LEFT_LONG_DROP', None)": 1, "(17, 8, 'WALK_RIGHT_DROP', None)": 1, "(16, 11, 'DOWN_JUMP', None)": 1}, "ts": 1798202746.076}
+{"event": "map_changed", "src": 200081300, "dst": 200081400, "actual": 200081400, "via": "canvas_match", "score": 0.825, "retries": 1, "ts": 1798202750.303}
+{"event": "load_map", "map_id": 200081400, "name": "通天塔<8层>", "nodes": 31, "ladders": 7, "ts": 1798202750.306}
+{"event": "nav_ok", "map": 200081400, "target_pid": 1, "edges_done": 6, "replans": 4, "failures": {"(23, 21, 'DOWN_JUMP', None)": 1, "(23, 20, 'WALK_LEFT_DROP', None)": 1, "(19, 8, 'WALK_RIGHT_DROP', None)": 1}, "ts": 1798202768.899}
+{"event": "map_changed", "src": 200081400, "dst": 200081500, "actual": 200081500, "via": "canvas_match", "score": 0.887, "retries": 1, "ts": 1798202774.188}
+{"event": "load_map", "map_id": 200081500, "name": "通天塔<7层>", "nodes": 18, "ladders": 12, "ts": 1798202774.189}
+{"event": "nav_ok", "map": 200081500, "target_pid": 1, "edges_done": 7, "replans": 3, "failures": {"(18, 14, 'DOWN_JUMP', None)": 1, "(3, 1, 'DOWN_JUMP', None)": 1}, "ts": 1798202793.307}
+{"event": "map_changed", "src": 200081500, "dst": 200081600, "actual": 200081600, "via": "canvas_match", "score": 0.881, "retries": 1, "ts": 1798202796.588}
+{"event": "load_map", "map_id": 200081600, "name": "通天塔<6层>", "nodes": 18, "ladders": 7, "ts": 1798202796.591}
+{"event": "nav_ok", "map": 200081600, "target_pid": 1, "edges_done": 6, "replans": 2, "failures": {"(11, 4, 'WALK_LEFT_DROP', None)": 1}, "ts": 1798202808.524}
+{"event": "map_changed", "src": 200081600, "dst": 200081700, "actual": 200081700, "via": "canvas_match", "score": 0.902, "retries": 2, "ts": 1798202817.102}
+{"event": "load_map", "map_id": 200081700, "name": "通天塔<5层>", "nodes": 26, "ladders": 11, "ts": 1798202817.104}
+{"event": "nav_ok", "map": 200081700, "target_pid": 1, "edges_done": 6, "replans": 3, "failures": {"(18, 16, 'DOWN_JUMP', None)": 1, "(15, 13, 'DOWN_JUMP', None)": 1}, "ts": 1798202831.814}
+{"event": "map_changed", "src": 200081700, "dst": 200081800, "actual": 200081800, "via": "canvas_match", "score": 0.872, "retries": 1, "ts": 1798202835.9}
+{"event": "load_map", "map_id": 200081800, "name": "通天塔<4层>", "nodes": 30, "ladders": 9, "ts": 1798202835.902}
+{"event": "nav_ok", "map": 200081800, "target_pid": 1, "edges_done": 7, "replans": 2, "failures": {"(18, 12, 'DOWN_JUMP', None)": 1}, "ts": 1798202853.389}
+{"event": "map_changed", "src": 200081800, "dst": 200081900, "actual": 200081900, "via": "canvas_match", "score": 0.89, "retries": 1, "ts": 1798202858.653}
+{"event": "load_map", "map_id": 200081900, "name": "通天塔<3层>", "nodes": 22, "ladders": 14, "ts": 1798202858.655}
+{"event": "nav_ok", "map": 200081900, "target_pid": 1, "edges_done": 7, "replans": 1, "failures": {}, "ts": 1798202872.403}
+{"event": "map_changed", "src": 200081900, "dst": 200082000, "actual": 200082000, "via": "canvas_match", "score": 0.922, "retries": 1, "ts": 1798202877.278}
+{"event": "load_map", "map_id": 200082000, "name": "通天塔<2层>", "nodes": 20, "ladders": 16, "ts": 1798202877.28}
+{"event": "nav_ok", "map": 200082000, "target_pid": 1, "edges_done": 5, "replans": 2, "failures": {"(7, 4, 'DOWN_JUMP', None)": 1, "(4, 1, 'DOWN_JUMP', None)": 1}, "ts": 1798202895.144}
+{"event": "map_changed", "src": 200082000, "dst": 200082100, "actual": 200082100, "via": "canvas_match", "score": 1.0, "retries": 1, "ts": 1798202900.491}
+{"event": "load_map", "map_id": 200082100, "name": "通天塔<1层>", "nodes": 22, "ladders": 11, "ts": 1798202900.523}
+{"event": "nav_ok", "map": 200082100, "target_pid": 1, "edges_done": 5, "replans": 3, "failures": {"(18, 10, 'WALK_RIGHT_DROP', None)": 1}, "ts": 1798202917.069}
+{"event": "map_changed", "src": 200082100, "dst": 211000200, "actual": 211000200, "via": "canvas_match", "score": 0.944, "retries": 1, "ts": 1798202921.585}
+{"event": "load_map", "map_id": 211000200, "name": "冰雪山丘", "nodes": 6, "ladders": 7, "ts": 1798202921.587}
+{"event": "nav_ok", "map": 211000200, "target_pid": 2, "edges_done": 2, "replans": 3, "failures": {"(4, 1, 'DOWN_JUMP', None)": 1, "(3, 2, 'JUMP_RIGHT', None)": 1}, "ts": 1798202954.235}
+{"event": "hop_fail", "src": 211000200, "dst": 211000000, "reason": "align_no_world_timeout", "ts": 1798202987.475}

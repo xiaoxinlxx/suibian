@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>手机远程控制台</title>
+  <link rel="stylesheet" href="/static/mobile.css">
+</head>
+<body>
+  <header class="m-header">
+    <div class="m-head-left">
+      <span id="mRunPill" class="pill idle">已停止</span>
+      <div class="m-map-title">
+        <div id="mMapName" class="m-map-name">未选择地图</div>
+        <div id="mSubMeta" class="m-sub-meta">FPS -- · 状态 --</div>
+      </div>
+    </div>
+    <a class="m-link" href="/" title="切换桌面完整版">桌面版</a>
+  </header>
+
+  <main class="m-main">
+    <!-- 实时画面 -->
+    <section class="m-card m-video-card">
+      <div class="m-card-bar">
+        <span class="m-card-title">实时画面</span>
+        <div class="m-seg" id="mRateGroup">
+          <button type="button" class="seg-btn active" data-ms="500">流畅</button>
+          <button type="button" class="seg-btn" data-ms="1300">省流</button>
+          <button type="button" class="seg-btn" data-ms="0">暂停</button>
+        </div>
+      </div>
+      <div class="m-frame-wrap">
+        <img id="mFrame" alt="实时画面" decoding="async">
+        <div id="mFrameHint" class="m-frame-hint">等待画面...</div>
+      </div>
+      <div class="m-bars" id="mBars">
+        <div class="m-bar-item">
+          <span class="m-bar-lbl">HP</span>
+          <div class="m-bar-track"><div id="mHpFill" class="m-bar-fill hp" style="width:0%"></div></div>
+          <span id="mHpVal" class="m-bar-val">--</span>
+        </div>
+        <div class="m-bar-item">
+          <span class="m-bar-lbl">MP</span>
+          <div class="m-bar-track"><div id="mMpFill" class="m-bar-fill mp" style="width:0%"></div></div>
+          <span id="mMpVal" class="m-bar-val">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心控制 -->
+    <section class="m-card">
+      <div class="m-btn-row">
+        <button type="button" id="mBtnStart" class="m-btn primary">开始运行</button>
+        <button type="button" id="mBtnPause" class="m-btn warn">暂停</button>
+        <button type="button" id="mBtnStop" class="m-btn danger">停止</button>
+      </div>
+
+      <div class="m-field">
+        <label for="mMode">运行模式</label>
+        <select id="mMode">
+          <option value="patrol">单台巡逻</option>
+          <option value="map">全图扫荡</option>
+          <option value="navigate">跨图寻路（走到目标地图）</option>
+        </select>
+      </div>
+
+      <div class="m-field">
+        <label for="mMapInput">目标地图（编号或中文名）</label>
+        <div class="m-map-row">
+          <input id="mMapInput" type="text" placeholder="输入地图名或编号，如 魔法密林 / 211040000" autocomplete="off">
+          <button type="button" id="mBtnClearMap" class="m-mini-btn" title="清空">清空</button>
+        </div>
+        <div id="mMapSuggest" class="m-suggest hide"></div>
+      </div>
+
+      <div class="m-switch-row">
+        <label class="m-check">
+          <input id="mDryRun" type="checkbox">
+          <span>试跑模式（仅识别不按键）</span>
+        </label>
+        <span id="mPidBadge" class="m-pid-badge">平台 --</span>
+      </div>
+    </section>
+
+    <!-- 精简日志 -->
+    <section class="m-card">
+      <div class="m-card-bar">
+        <span class="m-card-title">运行日志</span>
+        <button type="button" id="mBtnRefreshLog" class="m-mini-btn">刷新</button>
+      </div>
+      <pre id="mLogs" class="m-logs">等待日志...</pre>
+    </section>
+  </main>
+
+  <div id="mToast" class="m-toast hide"></div>
+  <script src="/static/mobile.js"></script>
+</body>
+</html>

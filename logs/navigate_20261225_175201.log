@@ -1,0 +1,1663 @@
+[17:52:01] [寻路] 目标地图：200000000 (天空之城)  串口=COM3@921600  UVC=0  图内传送门=禁用  瞬移=禁用
+[17:52:03] [帧源] 首帧自动定位游戏框 crop=(347, 166, 1227, 768) → 还原 1366x768
+[17:52:06] [寻路] 视觉识别当前地图：200081000 (通天塔<12层>)
+[17:52:06] [寻路] 规划完成（共 10 跳）：200081000(通天塔<12层>) -> 200080900(通天塔<13层>) -> 200080800(通天塔<14层>) -> 200080700(通天塔<15层>) -> 200080600(通天塔<16层>) -> 200080500(通天塔<17层>) -> 200080400(通天塔<18层>) -> 200080300(通天塔<19层>) -> 200080200(通天塔<20层>) -> 200080100(通天塔门口) -> 200000000(天空之城)
+[17:52:06] [debug] 可视化线程启动 preview=True video=None
+[17:52:06] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[17:52:06] [巡游] 载入地图 200081000(通天塔<12层>) 平台=27 梯绳=9 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[17:52:06] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[17:52:06] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[17:52:07] [巡游] 跳#1/10: 200081000(通天塔<12层>) P27 -> 门top00@X=168 -> 200080900(通天塔<13层>)
+[17:52:07] [pathfsm] 启动 → 目标平台 #27
+[17:52:07] [pathfsm] 寻路耗时 13.1ms（9→27，10 步；40Hz 预算 25ms）
+[17:52:07] [pathfsm] 规划 #9→#27：10 步 JUMP_RIGHT | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_RIGHT | JUMP_UP | JUMP_CLIMB_LADDER_UP | JUMP_CLIMB_ROPE_UP
+[17:52:07] [pathfsm] WALK 走廊微修（wx=-292，台=[-310,3]）→ 先向台内 right 60ms 防掉层
+[17:52:11] [pathfsm] 边完成 9→7 (JUMP_RIGHT)
+[17:52:11] [pathfsm] 转身跳跃预压 left 55ms（上次走位 right）
+[17:52:13] [pathfsm] 已落到目标平台 #8 且站稳 0.30s（0.56s）（wx=28 wy=922 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:52:13] [pathfsm] 边完成 7→8 (JUMP_LEFT)
+[17:52:13] [pathfsm] 刚在窄台 #7 落地 → 松键静置 180ms 泄速后再走位
+[17:52:13] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-35，绳 x=30）
+[17:52:13] [climb] 开始 → 目标绳 world x=30 绳顶 y=647
+[17:52:13] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:52:13] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(748.5,411.5) rope_above=False Δx=-2.0 wy=906.0
+[17:52:14] [climb] HOLD t=1s rise=176px（瞬时 +176） anchor=(747.5,326.5) rope_above=False Δx=-2.0 wy=746.0
+[17:52:15] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:52:15] [climb] TOP_HOLD 首段 0.96s（保持按住 ↑）
+[17:52:15] [climb] TOP_HOLD 0.96s 有符号区间到位（平台 #10，feet_wy=640 ∈ [621,653]）→ VERIFY
+[17:52:16] [climb] 到平台后踏出：按住 left 0.00s（距台沿 31px，太贴沿 → 跳过踏出）
+[17:52:16] [climb] 连续 2 帧已在平台 #10（0.05s）→ 提前结束观察
+[17:52:16] [climb] 结束 ok=True
+[17:52:16] [pathfsm] 边完成 8→10 (JUMP_CLIMB_ROPE_UP)
+[17:52:16] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-97，绳 x=-35）
+[17:52:16] [climb] 开始 → 目标绳 world x=-35 绳顶 y=481
+[17:52:16] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=41 runup=120ms avail=(0,66)
+[17:52:18] [climb] HOLD t=0s rise=144px（瞬时 +48） anchor=(822.5,470.5) rope_above=False Δx=111.0 wy=970.0
+[17:52:18] [climb] 掉落基准采样 3 帧 → start_wy=970.0（中位数）
+[17:52:18] [climb] 爬升中被怪撞落绳（rise=144→0px，残差 -63px）→ 无敌帧回 WALK 归位
+[17:52:18] [climb] WALK t=0s 残差=-21 wx=28 目标=7
+[17:52:18] [climb] WALK 期连续掉层（wy=1018 vs 基线=602）→ 立刻止损
+[17:52:18] [climb] 中止 WALK/ALIGN 掉层
+[17:52:18] [pathfsm] 边失败 (10, 13, 'CLIMB_ROPE_UP', 4)：爬升失败（累计 1 次）→ 重规划
+[17:52:18] [pathfsm] 规划 #6→#27：10 步 JUMP_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | WALK_LEFT_DROP | JUMP_CLIMB_LADDER_UP | JUMP_CLIMB_ROPE_UP
+[17:52:19] [pathfsm] 临跳点过冲反转 1 次（残差 -1px，台沿余量 73px）→ 停止修正，直接提交下一步动作
+[17:52:19] [pathfsm] 起跳前刹车 left 60ms（残余横速 +64px/s 滑距=2.6px，纵向惯性，防起跳点偏移）
+[17:52:19] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=+64px/s)）
+[17:52:20] [pathfsm] 边完成 6→7 (JUMP_UP)
+[17:52:21] [pathfsm] 起跳前刹车 left 60ms（残余横速 +88px/s 滑距=4.8px，转身反向，防起跳点偏移）
+[17:52:21] [pathfsm] 可行性延后起跳（brake：JUMP_LEFT 反向余速过大(vx=+88px/s)）
+[17:52:21] [pathfsm] 转身跳跃预压 left 50ms（上次走位 right）
+[17:52:22] [pathfsm] 已落到目标平台 #8 且站稳 0.30s（0.43s）（wx=28 wy=922 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:52:22] [pathfsm] 边完成 7→8 (JUMP_LEFT)
+[17:52:22] [pathfsm] 刚在窄台 #7 落地 → 松键静置 180ms 泄速后再走位
+[17:52:22] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=92，绳 x=30）
+[17:52:22] [climb] 开始 → 目标绳 world x=30 绳顶 y=647
+[17:52:22] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:52:23] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(750.5,375.5) rope_above=False Δx=-2.0 wy=906.0
+[17:52:24] [climb] HOLD t=1s rise=176px（瞬时 +176） anchor=(748.5,302.0) rope_above=False Δx=-2.0 wy=746.0
+[17:52:24] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:52:24] [climb] TOP_HOLD 首段 0.94s（保持按住 ↑）
+[17:52:25] [climb] TOP_HOLD 0.96s 有符号区间到位（平台 #10，feet_wy=640 ∈ [621,653]）→ VERIFY
+[17:52:25] [climb] 到平台后踏出：按住 right 0.00s（距台沿 23px，太贴沿 → 跳过踏出）
+[17:52:25] [climb] 连续 2 帧已在平台 #10（0.05s）→ 提前结束观察
+[17:52:25] [climb] 结束 ok=True
+[17:52:26] [pathfsm] 边完成 8→10 (JUMP_CLIMB_ROPE_UP)
+[17:52:26] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=158，绳 x=92）
+[17:52:26] [climb] 开始 → 目标绳 world x=92 绳顶 y=515
+[17:52:26] [climb][C-409] 分档斜跳 tier=wide side=left start_x=7 runup=120ms avail=(75,0)
+[17:52:27] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(800.0,310.5) rope_above=False Δx=0.0 wy=538.0
+[17:52:28] [climb] 到顶（有符号高度区间 feet_wy=512 ∈ [489,521]，平台 #12）→ TOP_HOLD
+[17:52:28] [climb] TOP_HOLD 首段 1.01s（保持按住 ↑）
+[17:52:28] [climb] TOP_HOLD 0.45s 有符号区间到位（平台 #12，feet_wy=496 ∈ [489,521]）→ VERIFY
+[17:52:28] [climb] 到平台后踏出：按住 right 0.12s（距台沿 30px）
+[17:52:28] [climb] 连续 2 帧已在平台 #12（0.05s）→ 提前结束观察
+[17:52:28] [climb] 结束 ok=True
+[17:52:29] [pathfsm] 边完成 10→12 (CLIMB_ROPE_UP)
+[17:52:29] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=27，绳 x=158）
+[17:52:29] [climb] 开始 → 目标绳 world x=158 绳顶 y=351
+[17:52:29] [climb][C-409] 分档斜跳 tier=wide side=left start_x=72 runup=120ms avail=(76,0)
+[17:52:30] [climb] HOLD t=0s rise=144px（瞬时 +16） anchor=(819.5,510.0) rope_above=False Δx=-66.0 wy=618.0
+[17:52:30] [climb] 掉落基准采样 3 帧 → start_wy=618.0（中位数）
+[17:52:31] [climb] 爬升中被怪撞落绳（rise=144→0px，残差 +66px）→ 无敌帧回 WALK 归位
+[17:52:31] [climb] WALK t=0s 残差=+20 wx=92 目标=112
+[17:52:32] [climb] WALK t=1s 残差=+20（补偿后 +20） wx=92 目标=112
+[17:52:32] [climb] 卡死脱困原子跳 right（脱困 #1 right+跳，保护窗 0.38s）→ STUCK_JUMP_WAIT
+[17:52:32] [climb] WALK t=0s 残差=+20 wx=92 目标=112
+[17:52:32] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:33] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:33] [自愈] 连续 3s 定位失配/低分 → 后台纯视觉复核当前 MapID（现=200081000）
+[17:52:33] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:33] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:33] [climb] WALK t=1s 残差=+20 wx=92 目标=112
+[17:52:34] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:34] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:34] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:34] [climb] WALK t=2s 残差=+20 wx=92 目标=112
+[17:52:34] [climb] 近绳脉冲 2.0s 无位移（距绳 66px）→ 方向+跳 right 脱困
+[17:52:35] [climb] 窄台脉冲逼近 right 54ms（残差 +20）
+[17:52:35] [climb] 横移到位 残差=4 → ALIGN（高速横移 vx=+52px/s → 清过冲历史 + 停稳 226ms）
+[17:52:35] [climb] ALIGN 期连续掉层（wy=586 vs 基线=458）→ 立刻止损
+[17:52:35] [climb] 中止 WALK/ALIGN 掉层
+[17:52:35] [pathfsm] 边失败 (12, 14, 'CLIMB_ROPE_UP', 5)：爬升失败（累计 1 次）→ 重规划
+[17:52:36] [pathfsm] 规划 #6→#27：10 步 JUMP_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_RIGHT | JUMP_UP | JUMP_CLIMB_LADDER_UP | JUMP_CLIMB_ROPE_UP
+[17:52:37] [pathfsm] 同向连跳且横速已稳（-25px/s） → 停稳缩到 80ms
+[17:52:38] [pathfsm] 边完成 6→7 (JUMP_UP)
+[17:52:39] [pathfsm] 转身跳跃预压 left 55ms（上次走位 right）
+[17:52:40] [pathfsm] 已落到目标平台 #8 且站稳 0.30s（0.53s）（wx=12 wy=922 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:52:40] [pathfsm] 边完成 7→8 (JUMP_LEFT)
+[17:52:40] [pathfsm] 刚在窄台 #7 落地 → 松键静置 180ms 泄速后再走位
+[17:52:40] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-35，绳 x=30）
+[17:52:40] [climb] 开始 → 目标绳 world x=30 绳顶 y=647
+[17:52:40] [climb][C-409] 分档斜跳 tier=island_direct side=None start_x=30 runup=0ms avail=(0,20)
+[17:52:41] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(772.0,376.5) rope_above=False Δx=14.0 wy=922.0
+[17:52:42] [climb] HOLD t=1s rise=176px（瞬时 +176） anchor=(767.0,302.5) rope_above=False Δx=-2.0 wy=746.0
+[17:52:42] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:52:42] [climb] TOP_HOLD 首段 1.02s（保持按住 ↑）
+[17:52:43] [climb] TOP_HOLD 1.04s 有符号区间到位（平台 #10，feet_wy=640 ∈ [621,653]）→ VERIFY
+[17:52:43] [climb] 到平台后踏出：按住 left 0.00s（距台沿 31px，太贴沿 → 跳过踏出）
+[17:52:43] [climb] 连续 2 帧已在平台 #10（0.05s）→ 提前结束观察
+[17:52:43] [climb] 结束 ok=True
+[17:52:44] [pathfsm] 边完成 8→10 (JUMP_CLIMB_ROPE_UP)
+[17:52:44] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-97，绳 x=-35）
+[17:52:44] [climb] 开始 → 目标绳 world x=-35 绳顶 y=481
+[17:52:44] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=41 runup=120ms avail=(0,66)
+[17:52:45] [climb] HOLD t=0s rise=160px（瞬时 +48） anchor=(832.0,477.5) rope_above=False Δx=127.0 wy=954.0
+[17:52:45] [climb] 掉落基准采样 3 帧 → start_wy=954.0（中位数）
+[17:52:46] [climb] HOLD t=1s rise=160px（瞬时 +32） anchor=(807.0,462.0) rope_above=False Δx=111.0 wy=970.0
+[17:52:47] [climb] HOLD t=2s rise=160px（瞬时 +32） anchor=(805.0,439.0) rope_above=False Δx=111.0 wy=970.0
+[17:52:48] [climb] HOLD t=3s rise=160px（瞬时 +32） anchor=(806.0,430.0) rope_above=False Δx=111.0 wy=970.0
+[17:52:49] [climb] HOLD t=4s rise=160px（瞬时 +32） anchor=(805.5,429.5) rope_above=False Δx=111.0 wy=970.0
+[17:52:50] [climb] HOLD t=5s rise=160px（瞬时 +32） anchor=(805.5,429.5) rope_above=False Δx=111.0 wy=970.0
+[17:52:51] [climb] 爬升停滞 5.7s（rise=160px ≈ 绳长 224 的 71%，wy 与锚点都不动）→ 切 TOP_HOLD 核对是否已站上平台
+[17:52:51] [climb] TOP_HOLD 首段 1.07s（保持按住 ↑）
+[17:52:52] [climb] 还没站上平台（平台 #7, 稳定=True）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.37s）
+[17:52:52] [climb] TOP_HOLD 按住 ↑ 但 y 已 1.2s 不动（wy=970，rope_above=False）→ 提前 VERIFY
+[17:52:52] [climb] 结束 ok=False rise=160.0 platform=7
+[17:52:52] [pathfsm] 边失败 (10, 13, 'CLIMB_ROPE_UP', 4)：爬升失败（累计 2 次）→ 重规划
+[17:52:52] [pathfsm] 规划 #7→#27：9 步 JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | WALK_LEFT_DROP | JUMP_CLIMB_LADDER_UP | JUMP_CLIMB_ROPE_UP
+[17:52:53] [pathfsm] 转身跳跃预压 left 55ms（上次走位 right）
+[17:52:54] [pathfsm] 已落到目标平台 #8 且站稳 0.30s（0.43s）（wx=28 wy=922 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:52:54] [pathfsm] 边完成 7→8 (JUMP_LEFT)
+[17:52:54] [pathfsm] 刚在窄台 #7 落地 → 松键静置 180ms 泄速后再走位
+[17:52:54] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=92，绳 x=30）
+[17:52:54] [climb] 开始 → 目标绳 world x=30 绳顶 y=647
+[17:52:54] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:52:54] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(755.5,387.5) rope_above=False Δx=-2.0 wy=906.0
+[17:52:55] [climb] HOLD t=1s rise=176px（瞬时 +176） anchor=(750.5,309.0) rope_above=False Δx=-2.0 wy=746.0
+[17:52:56] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:52:56] [climb] TOP_HOLD 首段 1.02s（保持按住 ↑）
+[17:52:57] [climb] TOP_HOLD 1.04s 有符号区间到位（平台 #10，feet_wy=640 ∈ [621,653]）→ VERIFY
+[17:52:57] [climb] 到平台后踏出：按住 right 0.00s（距台沿 23px，太贴沿 → 跳过踏出）
+[17:52:57] [climb] 连续 2 帧已在平台 #10（0.05s）→ 提前结束观察
+[17:52:57] [climb] 结束 ok=True
+[17:52:57] [pathfsm] 边完成 8→10 (JUMP_CLIMB_ROPE_UP)
+[17:52:57] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=158，绳 x=92）
+[17:52:57] [climb] 开始 → 目标绳 world x=92 绳顶 y=515
+[17:52:57] [climb][C-409] 分档斜跳 tier=wide side=left start_x=7 runup=120ms avail=(75,0)
+[17:52:59] [climb] HOLD t=0s rise=80px（瞬时 +80） anchor=(803.5,314.5) rope_above=False Δx=0.0 wy=522.0
+[17:52:59] [climb] 到顶（有符号高度区间 feet_wy=512 ∈ [489,521]，平台 #12）→ TOP_HOLD
+[17:52:59] [climb] TOP_HOLD 首段 1.10s（保持按住 ↑）
+[17:53:00] [climb] TOP_HOLD 0.46s 有符号区间到位（平台 #12，feet_wy=496 ∈ [489,521]）→ VERIFY
+[17:53:00] [climb] 到平台后踏出：按住 right 0.12s（距台沿 30px）
+[17:53:00] [climb] 连续 2 帧已在平台 #12（0.05s）→ 提前结束观察
+[17:53:00] [climb] 结束 ok=True
+[17:53:00] [pathfsm] 边完成 10→12 (CLIMB_ROPE_UP)
+[17:53:00] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=27，绳 x=158）
+[17:53:00] [climb] 开始 → 目标绳 world x=158 绳顶 y=351
+[17:53:00] [climb][C-409] 分档斜跳 tier=wide side=left start_x=72 runup=120ms avail=(76,0)
+[17:53:02] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(863.5,302.0) rope_above=False Δx=-2.0 wy=394.0
+[17:53:02] [climb] 到顶（有符号高度区间 feet_wy=352 ∈ [325,357]，平台 #14）→ TOP_HOLD
+[17:53:02] [climb] TOP_HOLD 首段 1.10s（保持按住 ↑）
+[17:53:03] [climb] TOP_HOLD 0.91s 有符号区间到位（平台 #14，feet_wy=336 ∈ [325,357]）→ VERIFY
+[17:53:03] [climb] 到平台后踏出：按住 left 0.12s（距台沿 77px）
+[17:53:04] [climb] 连续 2 帧已在平台 #14（0.05s）→ 提前结束观察
+[17:53:04] [climb] 结束 ok=True
+[17:53:04] [pathfsm] 边完成 12→14 (CLIMB_ROPE_UP)
+[17:53:04] [climb] 开始 → 目标绳 world x=27 绳顶 y=121
+[17:53:04] [climb][C-409] 分档斜跳 tier=wide side=right start_x=112 runup=180ms avail=(8,173)
+[17:53:06] [climb][C-409] 窄台穿越提前松方向 left，继续保持 ↑
+[17:53:06] [climb] HOLD t=0s rise=96px（瞬时 +96） anchor=(777.5,313.0) rope_above=False Δx=1.0 wy=202.0
+[17:53:07] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:53:07] [climb] TOP_HOLD 首段 1.06s（保持按住 ↑）
+[17:53:08] [climb] TOP_HOLD 0.76s 有符号区间到位（平台 #22，feet_wy=112 ∈ [95,127]）→ VERIFY
+[17:53:08] [climb] 到平台后踏出：按住 right 0.12s（距台沿 192px）
+[17:53:08] [climb] 连续 2 帧已在平台 #22（0.05s）→ 提前结束观察
+[17:53:08] [climb] 结束 ok=True
+[17:53:08] [pathfsm] 边完成 14→22 (JUMP_CLIMB_ROPE_UP)
+[17:53:09] [pathfsm] 边完成 22→21 (JUMP_LEFT)
+[17:53:10] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=-68 边缘=-81 pid=#21）→ 继续走，不提前松键
+[17:53:10] [pathfsm] 走出边缘已落到 #20 → VERIFY
+[17:53:10] [pathfsm] 边完成 21→20 (WALK_LEFT_DROP)
+[17:53:10] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=24，绳 x=-110）
+[17:53:10] [climb] 开始 → 目标绳 world x=-110 绳顶 y=-165
+[17:53:10] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:53:11] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(627.0,441.0) rope_above=False Δx=10.0 wy=106.0
+[17:53:12] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(627.0,442.0) rope_above=False Δx=-6.0 wy=-54.0
+[17:53:12] [climb] 到顶（爬升 256px ≥ 绳长 295×0.85）→ TOP_HOLD
+[17:53:12] [climb] TOP_HOLD 首段 0.97s（保持按住 ↑）
+[17:53:13] [climb] 还没站上平台（平台 #23, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.27s）
+[17:53:14] [climb] TOP_HOLD 1.29s 有符号区间到位（平台 #23，feet_wy=-176 ∈ [-191,-159]）→ VERIFY
+[17:53:14] [climb] 到平台后踏出：按住 right 0.12s（距台沿 240px）
+[17:53:14] [climb] 连续 2 帧已在平台 #23（0.05s）→ 提前结束观察
+[17:53:14] [climb] 结束 ok=True
+[17:53:14] [pathfsm] 边完成 20→23 (JUMP_CLIMB_LADDER_UP)
+[17:53:14] [climb] 开始 → 目标绳 world x=24 绳顶 y=-450
+[17:53:14] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-61 runup=180ms avail=(314,176)
+[17:53:16] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(755.5,309.5) rope_above=False Δx=4.0 wy=-326.0
+[17:53:17] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(755.5,309.5) rope_above=False Δx=4.0 wy=-422.0
+[17:53:17] [climb] 到顶（爬升 224px ≥ 绳长 250×0.85）→ TOP_HOLD
+[17:53:17] [climb] TOP_HOLD 首段 0.97s（保持按住 ↑）
+[17:53:18] [climb] TOP_HOLD 0.91s 有符号区间到位（平台 #27，feet_wy=-464 ∈ [-476,-444]）→ VERIFY
+[17:53:18] [climb] 到平台后踏出：按住 right 0.12s（距台沿 192px）
+[17:53:18] [climb] 连续 2 帧已在平台 #27（0.05s）→ 提前结束观察
+[17:53:18] [climb] 结束 ok=True
+[17:53:19] [pathfsm] 边完成 23→27 (JUMP_CLIMB_ROPE_UP)
+[17:53:19] [pathfsm] 结束 ok=True 步数=19 重规划=4 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=13.38ms
+[17:53:19] [门] 对齐完成 wx=156.0 target_x=168 portal_x=168 (第1次按UP)
+[17:53:22] [切图] 200081000 -> 200080900(通天塔<13层>) via=canvas_match score=0.83
+[17:53:22] [巡游] 载入地图 200080900(通天塔<13层>) 平台=23 梯绳=9 NPC排斥=0 feet_offset=38.0 x_offset=0.0
+[17:53:23] [巡游] 跳#2/10: 200080900(通天塔<13层>) P23 -> 门top00@X=155 -> 200080800(通天塔<14层>)
+[17:53:23] [pathfsm] 启动 → 目标平台 #23
+[17:53:23] [pathfsm] 寻路耗时 14.7ms（1→23，9 步；40Hz 预算 25ms）
+[17:53:23] [pathfsm] 规划 #1→#23：9 步 CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_CLIMB_LADDER_UP | JUMP_RIGHT
+[17:53:23] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=8，绳 x=77）
+[17:53:23] [climb] 开始 → 目标绳 world x=77 绳顶 y=36
+[17:53:23] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-8 runup=180ms avail=(367,123)
+[17:53:25] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(777.5,504.0) rope_above=False Δx=-10.0 wy=178.0
+[17:53:26] [climb] HOLD t=1s rise=224px（瞬时 +224） anchor=(777.5,504.0) rope_above=False Δx=-10.0 wy=66.0
+[17:53:27] [climb] 到顶（爬升 240px ≥ 绳长 282×0.85）→ TOP_HOLD
+[17:53:27] [climb] TOP_HOLD 首段 0.97s（保持按住 ↑）
+[17:53:27] [climb] TOP_HOLD 0.91s 有符号区间到位（平台 #6，feet_wy=24 ∈ [10,42]）→ VERIFY
+[17:53:27] [climb] 到平台后踏出：按住 left 0.12s（距台沿 76px）
+[17:53:28] [climb] 连续 2 帧已在平台 #6（0.05s）→ 提前结束观察
+[17:53:28] [climb] 结束 ok=True
+[17:53:28] [pathfsm] 边完成 1→6 (CLIMB_ROPE_UP)
+[17:53:29] [pathfsm] 已落到目标平台 #7 且站稳 0.30s（0.46s）（wx=-61 wy=-46 残差=4px Y幅度=16px）→ 提前 VERIFY
+[17:53:29] [pathfsm] 边完成 6→7 (JUMP_LEFT)
+[17:53:30] [climb] 开始 → 目标绳 world x=-111 绳顶 y=-342
+[17:53:30] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-39 runup=180ms avail=(179,72)
+[17:53:31] [climb] HOLD t=0s rise=16px（瞬时 +0） anchor=(682.5,375.5) rope_above=False Δx=50.0 wy=-46.0
+[17:53:32] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-196 runup=300ms
+[17:53:34] [climb] HOLD t=0s rise=128px（瞬时 +128） anchor=(608.5,306.0) rope_above=False Δx=-14.0 wy=-174.0
+[17:53:35] [climb] HOLD t=1s rise=224px（瞬时 +224） anchor=(608.5,306.0) rope_above=False Δx=-14.0 wy=-270.0
+[17:53:35] [climb] 到顶（爬升 256px ≥ 绳长 283×0.85）→ TOP_HOLD
+[17:53:35] [climb] TOP_HOLD 首段 0.94s（保持按住 ↑）
+[17:53:36] [climb] TOP_HOLD 0.96s 有符号区间到位（平台 #15，feet_wy=-344 ∈ [-368,-336]）→ VERIFY
+[17:53:36] [climb] 到平台后踏出：按住 left 0.12s（距台沿 185px）
+[17:53:37] [climb] 连续 2 帧已在平台 #15（0.05s）→ 提前结束观察
+[17:53:37] [climb] 结束 ok=True
+[17:53:37] [pathfsm] 边完成 7→15 (JUMP_CLIMB_ROPE_UP)
+[17:53:38] [pathfsm] 已落到目标平台 #16 且站稳 0.30s（0.46s）（wx=-29 wy=-446 残差=7px Y幅度=16px）→ 提前 VERIFY
+[17:53:38] [pathfsm] 边完成 15→16 (JUMP_RIGHT)
+[17:53:38] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=24，绳 x=-35）
+[17:53:38] [climb] 开始 → 目标绳 world x=-35 绳顶 y=-739
+[17:53:38] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:53:38] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(704.0,358.5) rope_above=False Δx=6.0 wy=-446.0
+[17:53:39] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(704.0,292.0) rope_above=False Δx=-10.0 wy=-606.0
+[17:53:40] [climb] 到顶（爬升 272px ≥ 绳长 309×0.85）→ TOP_HOLD
+[17:53:40] [climb] TOP_HOLD 首段 1.02s（保持按住 ↑）
+[17:53:41] [climb] TOP_HOLD 0.91s 有符号区间到位（平台 #17，feet_wy=-744 ∈ [-765,-733]）→ VERIFY
+[17:53:41] [climb] 到平台后踏出：按住 right 0.00s（距台沿 27px，太贴沿 → 跳过踏出）
+[17:53:41] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[17:53:41] [climb] 结束 ok=True
+[17:53:42] [pathfsm] 边完成 16→17 (JUMP_CLIMB_ROPE_UP)
+[17:53:42] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=74，绳 x=24）
+[17:53:42] [climb] 开始 → 目标绳 world x=24 绳顶 y=-857
+[17:53:42] [climb][C-409] 分档斜跳 tier=narrow side=left start_x=-49 runup=85ms avail=(63,0)
+[17:53:43] [climb] HOLD t=0s rise=32px（瞬时 +0） anchor=(730.0,385.5) rope_above=False Δx=-5.0 wy=-750.0
+[17:53:43] [climb] 掉落基准采样 3 帧 → start_wy=-750.0（中位数）
+[17:53:44] [climb] HOLD t=1s rise=96px（瞬时 +96） anchor=(730.0,385.5) rope_above=False Δx=-5.0 wy=-846.0
+[17:53:44] [climb] 到顶（有符号高度区间 feet_wy=-856 ∈ [-883,-851]，平台 #18）→ TOP_HOLD
+[17:53:44] [climb] TOP_HOLD 首段 1.01s（保持按住 ↑）
+[17:53:45] [climb] TOP_HOLD 0.46s 有符号区间到位（平台 #18，feet_wy=-856 ∈ [-883,-851]）→ VERIFY
+[17:53:45] [climb] 到平台后踏出：按住 right 0.00s（距台沿 29px，太贴沿 → 跳过踏出）
+[17:53:45] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:53:45] [climb] 结束 ok=True
+[17:53:45] [pathfsm] 边完成 17→18 (CLIMB_ROPE_UP)
+[17:53:45] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-36，绳 x=74）
+[17:53:45] [climb] 开始 → 目标绳 world x=74 绳顶 y=-1024
+[17:53:45] [climb][C-409] 分档斜跳 tier=narrow side=left start_x=4 runup=120ms avail=(60,0)
+[17:53:47] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(777.0,295.5) rope_above=False Δx=-7.0 wy=-1006.0
+[17:53:47] [climb] 到顶（爬升 144px ≥ 绳长 168×0.85）→ TOP_HOLD
+[17:53:47] [climb] TOP_HOLD 首段 1.05s（保持按住 ↑）
+[17:53:47] [climb] TOP_HOLD 0.58s 有符号区间到位（平台 #21，feet_wy=-1032 ∈ [-1050,-1018]）→ VERIFY
+[17:53:47] [climb] 到平台后踏出：按住 left 0.12s（距台沿 377px）
+[17:53:48] [climb] 连续 2 帧已在平台 #21（0.05s）→ 提前结束观察
+[17:53:48] [climb] 结束 ok=True
+[17:53:48] [pathfsm] 边完成 18→21 (CLIMB_ROPE_UP)
+[17:53:49] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-17，绳 x=-36）
+[17:53:49] [climb] 开始 → 目标绳 world x=-36 绳顶 y=-1255
+[17:53:49] [climb][C-409] 分档斜跳 tier=wide side=right start_x=49 runup=180ms avail=(254,236)
+[17:53:51] [climb] HOLD t=0s rise=48px（瞬时 +48） anchor=(724.5,306.5) rope_above=False Δx=-9.0 wy=-1118.0
+[17:53:52] [climb] HOLD t=1s rise=144px（瞬时 +144） anchor=(53.5,450.5) rope_above=False Δx=-9.0 wy=-1214.0
+[17:53:52] [climb] 到顶（爬升 176px ≥ 绳长 199×0.85）→ TOP_HOLD
+[17:53:52] [climb] TOP_HOLD 首段 1.00s（保持按住 ↑）
+[17:53:53] [climb] TOP_HOLD 0.79s 有符号区间到位（平台 #22，feet_wy=-1256 ∈ [-1281,-1249]）→ VERIFY
+[17:53:53] [climb] 到平台后踏出：按住 right 0.12s（距台沿 43px）
+[17:53:53] [climb] 连续 2 帧已在平台 #22（0.05s）→ 提前结束观察
+[17:53:53] [climb] 结束 ok=True
+[17:53:54] [pathfsm] 边完成 21→22 (JUMP_CLIMB_LADDER_UP)
+[17:53:55] [pathfsm] 已落到目标平台 #23 且站稳 0.30s（0.48s）（wx=67 wy=-1326 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:53:55] [pathfsm] 边完成 22→23 (JUMP_RIGHT)
+[17:53:55] [pathfsm] 结束 ok=True 步数=9 重规划=1 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=15.18ms
+[17:53:56] [门] 对齐完成 wx=147.0 target_x=155 portal_x=155 (第1次按UP)
+[17:53:57] [切图] 200080900 -> 200080800(通天塔<14层>) via=canvas_match score=0.85
+[17:53:57] [巡游] 载入地图 200080800(通天塔<14层>) 平台=26 梯绳=12 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[17:53:58] [巡游] 跳#3/10: 200080800(通天塔<14层>) P26 -> 门top00@X=174 -> 200080700(通天塔<15层>)
+[17:53:58] [pathfsm] 启动 → 目标平台 #26
+[17:53:58] [pathfsm] 寻路耗时 8.7ms（1→26，8 步；40Hz 预算 25ms）
+[17:53:58] [pathfsm] 规划 #1→#26：8 步 JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_LADDER_UP | JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:01] [pathfsm] 连续走位 2.6s → 自然松手 115ms 再继续
+[17:54:01] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-251，绳 x=-203）
+[17:54:01] [climb] 开始 → 目标绳 world x=-203 绳顶 y=-401
+[17:54:01] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-118 runup=180ms avail=(87,403)
+[17:54:03] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(555.5,492.5) rope_above=False Δx=-1.0 wy=-290.0
+[17:54:04] [climb] 到顶（爬升 144px ≥ 绳长 167×0.85）→ TOP_HOLD
+[17:54:04] [climb] TOP_HOLD 首段 1.06s（保持按住 ↑）
+[17:54:05] [climb] TOP_HOLD 0.89s 有符号区间到位（平台 #5，feet_wy=-396 ∈ [-427,-395]）→ VERIFY
+[17:54:05] [climb] 到平台后踏出：按住 left 0.12s（距台沿 90px）
+[17:54:05] [climb] 连续 2 帧已在平台 #5（0.05s）→ 提前结束观察
+[17:54:05] [climb] 结束 ok=True
+[17:54:05] [pathfsm] 边完成 1→5 (JUMP_CLIMB_ROPE_UP)
+[17:54:05] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-94，绳 x=-251）
+[17:54:05] [climb] 开始 → 目标绳 world x=-251 绳顶 y=-609
+[17:54:05] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-166 runup=180ms avail=(39,164)
+[17:54:07] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(505.5,304.5) rope_above=False Δx=-17.0 wy=-466.0
+[17:54:08] [climb] HOLD t=1s rise=144px（瞬时 +144） anchor=(505.5,304.5) rope_above=False Δx=-17.0 wy=-578.0
+[17:54:08] [climb] 到顶（爬升 160px ≥ 绳长 174×0.85）→ TOP_HOLD
+[17:54:08] [climb] TOP_HOLD 首段 1.08s（保持按住 ↑）
+[17:54:09] [climb] TOP_HOLD 0.71s 有符号区间到位（平台 #8，feet_wy=-604 ∈ [-635,-603]）→ VERIFY
+[17:54:09] [climb] 到平台后踏出：按住 right 0.12s（距台沿 488px）
+[17:54:09] [climb] 连续 2 帧已在平台 #8（0.05s）→ 提前结束观察
+[17:54:09] [climb] 结束 ok=True
+[17:54:09] [pathfsm] 边完成 5→8 (JUMP_CLIMB_LADDER_UP)
+[17:54:10] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-151，绳 x=-94）
+[17:54:10] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[17:54:10] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-179 runup=180ms avail=(196,294)
+[17:54:12] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(703.0,326.0) rope_above=False Δx=66.0 wy=-674.0
+[17:54:13] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=-9 runup=300ms
+[17:54:14] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(656.0,331.5) rope_above=False Δx=-14.0 wy=-754.0
+[17:54:15] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:54:15] [climb] TOP_HOLD 首段 0.99s（保持按住 ↑）
+[17:54:16] [climb] TOP_HOLD 1.01s 到位（平台 #13，y 稳定）→ VERIFY
+[17:54:16] [climb] 到平台后踏出：按住 left 0.12s（距台沿 202px）
+[17:54:16] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[17:54:16] [climb] 结束 ok=True
+[17:54:16] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[17:54:16] [pathfsm] 同向连跳且横速已稳（+0px/s） → 停稳缩到 80ms
+[17:54:18] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:54:19] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:19] [pathfsm] 规划 #13→#26：5 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:20] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:54:20] [pathfsm] 起跳前刹车 right 60ms（残余横速 -56px/s 滑距=2.0px，纵向惯性，防起跳点偏移）
+[17:54:20] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=-56px/s)）
+[17:54:21] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:54:23] [pathfsm] 已落到目标平台 #15 且站稳 0.30s（0.43s）（wx=-92 wy=-978 残差=6px Y幅度=16px）→ 提前 VERIFY
+[17:54:23] [pathfsm] 边完成 14→15 (JUMP_RIGHT)
+[17:54:23] [pathfsm] 刚在窄台 #14 落地 → 松键静置 180ms 泄速后再走位
+[17:54:23] [pathfsm] 离right沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[17:54:24] [pathfsm] 已落到实体平台 #13 且站稳（0.33s）（wx=-44 wy=-866 残差=14px Y幅度=0px）→ 提前 VERIFY
+[17:54:24] [pathfsm] 边失败 (15, 17, 'JUMP_RIGHT', None)：落点不符（期望 #17，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:24] [pathfsm] 规划 #13→#26：6 步 DOWN_JUMP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:24] [pathfsm] DOWN_JUMP 起手（y0=-866.0 落差=231px 松down间隔=0ms）
+[17:54:25] [pathfsm] DOWN_JUMP 已穿台 y -866→-818（+48px，落差 231px）→ VERIFY
+[17:54:25] [pathfsm] 边失败 (13, 8, 'DOWN_JUMP', None)：落点不符（期望 #8，实际 #9，已确认落地 0.30s）（wx=-44 wy=-674 残差=20px Y幅度=16px）（累计 1 次）→ 重规划
+[17:54:25] [pathfsm] 规划 #9→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:26] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:54:27] [pathfsm] 已落到目标平台 #10 且站稳 0.30s（0.48s）（wx=36 wy=-722 残差=11px Y幅度=16px）→ 提前 VERIFY
+[17:54:27] [pathfsm] 边完成 9→10 (JUMP_RIGHT)
+[17:54:27] [pathfsm] 刚在窄台 #9 落地 → 松键静置 180ms 泄速后再走位
+[17:54:27] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:54:28] [pathfsm] 边失败 (10, 11, 'JUMP_RIGHT', None)：落点不符（期望 #11，实际 #8，已确认落地 0.30s）（wx=84 wy=-658 残差=9px Y幅度=16px）（累计 1 次）→ 重规划
+[17:54:28] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:29] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:54:29] [pathfsm] 起跳前刹车 right 60ms（残余横速 -126px/s 滑距=9.9px，转身反向，防起跳点偏移）
+[17:54:29] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-126px/s)）
+[17:54:29] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:54:30] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:54:30] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=116 wy=-642 残差=7px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:30] [pathfsm] 规划 #8→#26：7 步 JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:32] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-151，绳 x=-94）
+[17:54:32] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[17:54:32] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[17:54:34] [climb] HOLD t=0s rise=48px（瞬时 +48） anchor=(659.5,357.5) rope_above=False Δx=2.0 wy=-690.0
+[17:54:35] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-179 runup=300ms
+[17:54:37] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(641.0,336.5) rope_above=False Δx=-14.0 wy=-754.0
+[17:54:37] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:54:37] [climb] TOP_HOLD 首段 1.06s（保持按住 ↑）
+[17:54:38] [climb] 还没站上平台（平台 #13, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.36s）
+[17:54:39] [climb] TOP_HOLD 1.37s 到位（平台 #13，y 稳定）→ VERIFY
+[17:54:39] [climb] 到平台后踏出：按住 left 0.12s（距台沿 122px）
+[17:54:39] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[17:54:39] [climb] 结束 ok=True
+[17:54:39] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[17:54:40] [pathfsm] 起跳前刹车 left 60ms（残余横速 +107px/s 滑距=7.2px，纵向惯性，防起跳点偏移）
+[17:54:40] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=+107px/s)）
+[17:54:41] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:54:41] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-92 wy=-866 残差=14px Y幅度=16px）（累计 1 次）→ 重规划
+[17:54:41] [pathfsm] 规划 #13→#26：6 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:42] [pathfsm] 起跳前刹车 right 60ms（残余横速 -48px/s 滑距=1.5px，转身反向，防起跳点偏移）
+[17:54:42] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-48px/s)）
+[17:54:42] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:54:43] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:54:43] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-92 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:43] [pathfsm] 规划 #13→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:44] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:54:44] [pathfsm] 起跳前刹车 right 60ms（残余横速 -100px/s 滑距=6.2px，纵向惯性，防起跳点偏移）
+[17:54:44] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-100px/s)）
+[17:54:45] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:54:45] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-140 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[17:54:45] [pathfsm] 规划 #13→#26：6 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:46] [pathfsm] 起跳前刹车 right 60ms（残余横速 -44px/s 滑距=1.2px，转身反向，防起跳点偏移）
+[17:54:46] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:54:47] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:54:47] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-92 wy=-866 残差=14px Y幅度=16px）（累计 2 次）→ 重规划
+[17:54:47] [pathfsm] 规划 #13→#26：6 步 CLIMB_ROPE_DOWN | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:47] [pathfsm] 下绳 #4 x=-94 → 按住 ↓（上限 2.4s）
+[17:54:50] [pathfsm] 下绳到时 → VERIFY 核对落点
+[17:54:50] [pathfsm] 边失败 (13, 8, 'CLIMB_ROPE_DOWN', 4)：落点不符（期望 #8，实际 #13，已确认落地 0.30s）（wx=-92 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:50] [pathfsm] 规划 #13→#26：7 步 WALK_RIGHT_DROP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:52] [pathfsm] 走出边缘（x=36）→ VERIFY 核对落点
+[17:54:52] [pathfsm] 边失败 (13, 7, 'WALK_RIGHT_DROP', None)：落点不符（期望 #7，实际 #12，已确认落地 0.30s）（wx=52 wy=-818 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[17:54:52] [pathfsm] 规划 #12→#26：6 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:53] [pathfsm] WALK_DROP 未真正越过边缘（真实 x=4 边缘=-15 pid=#12）→ 继续走，不提前松键
+[17:54:53] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[17:54:53] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[17:54:53] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[17:54:55] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=36 wy=-642 残差=7px Y幅度=16px）（累计 1 次）→ 重规划
+[17:54:55] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:55] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:54:55] [pathfsm] 起跳前刹车 right 60ms（残余横速 -51px/s 滑距=1.6px，转身反向，防起跳点偏移）
+[17:54:56] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-51px/s)）
+[17:54:56] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:54:57] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:54:57] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=84 wy=-642 残差=7px Y幅度=16px）（累计 2 次）→ 重规划
+[17:54:57] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:54:58] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:54:58] [pathfsm] 起跳前刹车 right 71ms（残余横速 -156px/s 滑距=15.3px，转身反向，防起跳点偏移）
+[17:54:58] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-156px/s)）
+[17:54:58] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:54:59] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:54:59] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=116 wy=-642 残差=7px Y幅度=16px）（累计 3 次）→ 重规划
+[17:54:59] [pathfsm] 规划 #8→#26：7 步 JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:01] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-151，绳 x=-94）
+[17:55:01] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[17:55:01] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[17:55:02] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(673.0,340.5) rope_above=False Δx=2.0 wy=-674.0
+[17:55:03] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-179 runup=300ms
+[17:55:05] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(624.0,345.0) rope_above=False Δx=-14.0 wy=-754.0
+[17:55:06] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:55:06] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[17:55:07] [climb] TOP_HOLD 1.06s 到位（平台 #13，y 稳定）→ VERIFY
+[17:55:07] [climb] 到平台后踏出：按住 left 0.12s（距台沿 202px）
+[17:55:07] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[17:55:07] [climb] 结束 ok=True
+[17:55:07] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[17:55:07] [pathfsm] 同向连跳且横速已稳（+0px/s） → 停稳缩到 80ms
+[17:55:08] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:55:09] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-108 wy=-866 残差=14px Y幅度=16px）（累计 3 次）→ 重规划
+[17:55:09] [pathfsm] 规划 #13→#26：6 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:09] [pathfsm] 起跳前刹车 right 60ms（残余横速 -70px/s 滑距=3.0px，转身反向，防起跳点偏移）
+[17:55:10] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-70px/s)）
+[17:55:10] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:55:11] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:55:11] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-220 wy=-866 残差=14px Y幅度=0px）（累计 3 次）→ 重规划
+[17:55:11] [pathfsm] 规划 #13→#26：6 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:11] [pathfsm] 起跳前刹车 right 60ms（残余横速 -53px/s 滑距=1.7px，转身反向，防起跳点偏移）
+[17:55:11] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-53px/s)）
+[17:55:12] [pathfsm] 转身跳跃预压 right 50ms（上次走位 right）
+[17:55:12] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:55:13] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-108 wy=-866 残差=14px Y幅度=16px）（累计 4 次）→ 重规划
+[17:55:13] [pathfsm] 边 (13, 14, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:55:13] [pathfsm] 规划 #13→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:13] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:55:13] [pathfsm] 起跳前刹车 right 60ms（残余横速 -120px/s 滑距=9.0px，纵向惯性，防起跳点偏移）
+[17:55:13] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-120px/s)）
+[17:55:14] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:55:15] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-188 wy=-882 残差=2px Y幅度=16px）（累计 4 次）→ 重规划
+[17:55:15] [pathfsm] 边 (13, 14, 'JUMP_UP', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:55:15] [pathfsm] 规划 #13→#26：6 步 DOWN_JUMP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:16] [pathfsm] DOWN_JUMP 起手（y0=-866.0 落差=231px 松down间隔=0ms）
+[17:55:16] [pathfsm] DOWN_JUMP 已开始下穿（y -866→-850）→ 立刻松 down
+[17:55:17] [pathfsm] DOWN_JUMP 已穿台 y -866→-818（+48px，落差 231px）→ VERIFY
+[17:55:17] [pathfsm] 边失败 (13, 8, 'DOWN_JUMP', None)：落点不符（期望 #8，实际 #12，已确认落地 0.30s）（wx=36 wy=-818 残差=15px Y幅度=0px）（累计 2 次）→ 重规划
+[17:55:17] [pathfsm] 规划 #12→#26：6 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:17] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[17:55:18] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[17:55:18] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[17:55:19] [pathfsm] 可行性延后起跳（realign：向右助跑惯性接近崖沿(余量 6.0px)）
+[17:55:19] [pathfsm] 已在right台沿外（余量 -3px）→ 禁止向外预压，先向台内 left 80ms 退回安全区再起跳
+[17:55:19] [pathfsm] 转身跳跃预压 right 50ms（上次走位 -）
+[17:55:20] [pathfsm] 已落到目标平台 #10 且站稳 0.30s（0.33s）（wx=36 wy=-722 残差=11px Y幅度=16px）→ 提前 VERIFY
+[17:55:20] [pathfsm] 边完成 9→10 (JUMP_RIGHT)
+[17:55:20] [pathfsm] 刚在窄台 #9 落地 → 松键静置 180ms 泄速后再走位
+[17:55:20] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:55:21] [pathfsm] 已落到目标平台 #11 且站稳 0.30s（0.33s）（wx=100 wy=-770 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:55:21] [pathfsm] 边完成 10→11 (JUMP_RIGHT)
+[17:55:21] [pathfsm] 刚在窄台 #10 落地 → 松键静置 180ms 泄速后再走位
+[17:55:21] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[17:55:21] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[17:55:21] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[17:55:23] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(866.5,303.0) rope_above=False Δx=-18.0 wy=-882.0
+[17:55:24] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(866.5,303.0) rope_above=False Δx=-18.0 wy=-978.0
+[17:55:24] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:55:24] [climb] TOP_HOLD 首段 0.96s（保持按住 ↑）
+[17:55:25] [climb] TOP_HOLD 0.76s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[17:55:25] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[17:55:25] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[17:55:25] [climb] 结束 ok=True
+[17:55:25] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[17:55:25] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[17:55:25] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[17:55:25] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[17:55:27] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(857.5,303.0) rope_above=False Δx=-17.0 wy=-1122.0
+[17:55:28] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(842.5,338.0) rope_above=False Δx=-17.0 wy=-1218.0
+[17:55:29] [climb] HOLD t=2s rise=256px（瞬时 +256） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1314.0
+[17:55:30] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[17:55:30] [climb] TOP_HOLD 首段 1.10s（保持按住 ↑）
+[17:55:31] [climb] TOP_HOLD 1.11s 到位（平台 #19，y 稳定）→ VERIFY
+[17:55:31] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[17:55:32] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[17:55:32] [climb] 结束 ok=True
+[17:55:32] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[17:55:32] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[17:55:32] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[17:55:34] [climb] HOLD t=0s rise=96px（瞬时 +64） anchor=(745.5,441.5) rope_above=False Δx=-72.0 wy=-1090.0
+[17:55:34] [climb] 掉落基准采样 3 帧 → start_wy=-1090.0（中位数）
+[17:55:35] [climb] HOLD t=1s rise=96px（瞬时 +32） anchor=(746.0,457.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:55:36] [climb] HOLD t=2s rise=96px（瞬时 +32） anchor=(747.0,439.5) rope_above=False Δx=-88.0 wy=-1058.0
+[17:55:37] [climb] HOLD t=3s rise=96px（瞬时 +32） anchor=(746.5,430.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:55:38] [climb] HOLD t=4s rise=96px（瞬时 +48） anchor=(747.0,429.5) rope_above=False Δx=-120.0 wy=-1074.0
+[17:55:38] [climb] HOLD 已 4.3s 未见上升（超时阈值 2.01s）→ 交给停滞判定处理
+[17:55:38] [climb] 疑似掉层（Δy=+80px）→ 先复核 0.20s，避免单帧抖动误判
+[17:55:38] [climb] 中止 起跳/扫绳掉层
+[17:55:38] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 1 次）→ 重规划
+[17:55:38] [pathfsm] 规划 #15→#26：4 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:38] [pathfsm] 窄台脉冲逼近（残差 +19，点按 80ms + 停稳 80ms）
+[17:55:40] [pathfsm] 边失败 (15, 16, 'JUMP_RIGHT', None)：落点不符（期望 #16，实际 #12，已确认落地 0.30s）（wx=20 wy=-818 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[17:55:40] [pathfsm] 规划 #12→#26：6 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:41] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[17:55:41] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[17:55:41] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[17:55:42] [pathfsm] 离right沿仅 13px → 预压夹紧到 50ms（防转身走下台）
+[17:55:43] [pathfsm] 已落到实体平台 #8 且站稳（0.33s）（wx=52 wy=-642 残差=7px Y幅度=0px）→ 提前 VERIFY
+[17:55:43] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=52 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[17:55:43] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:55:43] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:55:43] [pathfsm] 起跳前刹车 right 63ms（残余横速 -140px/s 滑距=12.2px，转身反向，防起跳点偏移）
+[17:55:43] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-140px/s)）
+[17:55:44] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:55:44] [pathfsm] 已落到目标平台 #10 且站稳 0.30s（0.33s）（wx=4 wy=-722 残差=11px Y幅度=16px）→ 提前 VERIFY
+[17:55:44] [pathfsm] 落点偏差 JUMP_RIGHT #8→#10 预期 [41,85]（landing_x=63） 实际 wx=4 偏差=-37px 起跳wx=-44 空中漂=+48（仅诊断）
+[17:55:44] [pathfsm] 边完成 8→10 (JUMP_RIGHT)
+[17:55:46] [pathfsm] 已落到目标平台 #11 且站稳 0.30s（0.33s）（wx=84 wy=-770 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:55:46] [pathfsm] 边完成 10→11 (JUMP_RIGHT)
+[17:55:46] [pathfsm] 刚在窄台 #10 落地 → 松键静置 180ms 泄速后再走位
+[17:55:46] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[17:55:46] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[17:55:46] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[17:55:47] [climb] HOLD t=0s rise=96px（瞬时 +96） anchor=(854.0,300.0) rope_above=False Δx=-18.0 wy=-866.0
+[17:55:48] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(872.5,309.5) rope_above=False Δx=-18.0 wy=-978.0
+[17:55:48] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:55:48] [climb] TOP_HOLD 首段 0.91s（保持按住 ↑）
+[17:55:49] [climb] TOP_HOLD 0.74s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[17:55:49] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[17:55:49] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[17:55:49] [climb] 结束 ok=True
+[17:55:50] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[17:55:50] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[17:55:50] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[17:55:50] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[17:55:52] [climb] HOLD t=0s rise=64px（瞬时 +48） anchor=(857.0,312.0) rope_above=False Δx=-1.0 wy=-1106.0
+[17:55:53] [climb] HOLD t=1s rise=144px（瞬时 +144） anchor=(839.5,351.5) rope_above=False Δx=-17.0 wy=-1202.0
+[17:55:54] [climb] HOLD t=2s rise=240px（瞬时 +240） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1298.0
+[17:55:55] [climb] HOLD t=3s rise=352px（瞬时 +352） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1410.0
+[17:55:55] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[17:55:55] [climb] TOP_HOLD 首段 1.00s（保持按住 ↑）
+[17:55:56] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.30s）
+[17:55:56] [climb] TOP_HOLD 1.32s 到位（平台 #19，y 稳定）→ VERIFY
+[17:55:56] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[17:55:56] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[17:55:56] [climb] 结束 ok=True
+[17:55:57] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[17:55:57] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[17:55:57] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[17:55:58] [climb] HOLD t=0s rise=96px（瞬时 +32） anchor=(758.0,464.5) rope_above=False Δx=-72.0 wy=-1058.0
+[17:55:58] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[17:55:59] [climb] HOLD t=1s rise=96px（瞬时 +32） anchor=(781.0,458.0) rope_above=False Δx=-56.0 wy=-1058.0
+[17:56:00] [climb] HOLD t=2s rise=96px（瞬时 +32） anchor=(784.0,437.5) rope_above=False Δx=-56.0 wy=-1058.0
+[17:56:01] [climb] HOLD t=3s rise=96px（瞬时 +32） anchor=(782.0,428.5) rope_above=False Δx=-56.0 wy=-1058.0
+[17:56:02] [climb] HOLD t=4s rise=96px（瞬时 +32） anchor=(783.0,429.0) rope_above=False Δx=-56.0 wy=-1058.0
+[17:56:03] [climb] HOLD t=5s rise=96px（瞬时 +32） anchor=(782.5,428.5) rope_above=False Δx=-56.0 wy=-1058.0
+[17:56:04] [climb] HOLD 已 5.5s 未见上升（超时阈值 2.12s）→ 交给停滞判定处理
+[17:56:04] [climb] HOLD t=6s rise=96px（瞬时 +0） anchor=(678.0,452.0) rope_above=False Δx=-152.0 wy=-1026.0
+[17:56:05] [climb] HOLD t=7s rise=96px（瞬时 +0） anchor=(676.5,436.5) rope_above=False Δx=-152.0 wy=-1026.0
+[17:56:06] [climb] HOLD t=8s rise=96px（瞬时 +0） anchor=(678.5,430.0) rope_above=False Δx=-152.0 wy=-1026.0
+[17:56:07] [climb] HOLD t=9s rise=96px（瞬时 +0） anchor=(676.0,430.0) rope_above=False Δx=-152.0 wy=-1026.0
+[17:56:08] [climb] HOLD t=10s rise=96px（瞬时 +0） anchor=(678.5,430.0) rope_above=False Δx=-152.0 wy=-1026.0
+[17:56:09] [climb] 中止 爬升长期停滞（rise=96px，锚点/world_y 双冻结）
+[17:56:09] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 2 次）→ 重规划
+[17:56:09] [pathfsm] 规划 #16→#26：3 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:56:09] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-55，绳 x=-43）
+[17:56:09] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[17:56:09] [climb][C-409] 分档斜跳 tier=island_direct side=None start_x=-43 runup=0ms avail=(0,8)
+[17:56:09] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(700.5,428.5) rope_above=False Δx=-1.0 wy=-1042.0
+[17:56:10] [climb] HOLD t=1s rise=96px（瞬时 +0） anchor=(700.0,438.0) rope_above=False Δx=-1.0 wy=-1026.0
+[17:56:10] [climb][C-409] 未抓牢换侧重试 #1/3 tier=island_direct side=None start_x=-35 runup=0ms
+[17:56:11] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(709.5,429.5) rope_above=False Δx=15.0 wy=-1026.0
+[17:56:12] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(673.5,336.0) rope_above=False Δx=-17.0 wy=-1186.0
+[17:56:13] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(673.5,336.0) rope_above=False Δx=-17.0 wy=-1298.0
+[17:56:14] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[17:56:14] [climb] TOP_HOLD 首段 1.09s（保持按住 ↑）
+[17:56:15] [climb] TOP_HOLD 1.11s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[17:56:15] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[17:56:15] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:56:15] [climb] 结束 ok=True
+[17:56:15] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[17:56:16] [pathfsm] 已落到目标平台 #19 且站稳 0.30s（0.43s）（wx=20 wy=-1506 残差=19px Y幅度=16px）→ 提前 VERIFY
+[17:56:17] [pathfsm] 边完成 18→19 (JUMP_RIGHT)
+[17:56:17] [pathfsm] 刚在窄台 #18 落地 → 松键静置 180ms 泄速后再走位
+[17:56:17] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[17:56:17] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[17:56:20] [climb] HOLD t=0s rise=64px（瞬时 +48） anchor=(757.0,364.5) rope_above=False Δx=-88.0 wy=-1106.0
+[17:56:20] [climb] 掉落基准采样 3 帧 → start_wy=-1106.0（中位数）
+[17:56:20] [climb] 中止 分档斜跳掉层
+[17:56:20] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 3 次）→ 重规划
+[17:56:20] [pathfsm] 规划 #17→#26：2 步 JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:56:21] [pathfsm] WALK 走廊微修（wx=4，台=[-3,220]）→ 先向台内 right 60ms 防掉层
+[17:56:21] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[17:56:21] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[17:56:21] [climb][C-409] 分档斜跳 tier=wide side=left start_x=17 runup=180ms avail=(84,99)
+[17:56:23] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(669.0,410.5) rope_above=False Δx=-161.0 wy=-1090.0
+[17:56:23] [climb] 掉落基准采样 3 帧 → start_wy=-1090.0（中位数）
+[17:56:24] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(913.5,19.0) rope_above=False Δx=-161.0 wy=-1186.0
+[17:56:25] [climb] HOLD t=2s rise=320px（瞬时 +320） anchor=(None,None) rope_above=None Δx=-161.0 wy=-1298.0
+[17:56:26] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[17:56:26] [climb] TOP_HOLD 首段 1.02s（保持按住 ↑）
+[17:56:27] [climb] 还没站上平台（平台 #18, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.32s）
+[17:56:27] [climb] 还没站上平台（平台 #18, 稳定=False）→ 再按住 ↑ 0.30s （第 2 次延长，总需 1.62s）
+[17:56:27] [climb] 还没站上平台（平台 #18, 稳定=True）→ 再按住 ↑ 0.30s （第 3 次延长，总需 1.92s）
+[17:56:28] [climb] TOP_HOLD 按住 ↑ 但 y 已 1.2s 不动（wy=-1474，rope_above=False）→ 提前 VERIFY
+[17:56:28] [climb] 结束 ok=False rise=368.0 platform=18
+[17:56:28] [pathfsm] 边失败 (17, 19, 'JUMP_CLIMB_ROPE_UP', 7)：爬升失败（累计 1 次）→ 重规划
+[17:56:28] [pathfsm] 规划 #18→#26：2 步 JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:56:30] [pathfsm] 已落到目标平台 #19 且站稳 0.30s（0.48s）（wx=20 wy=-1506 残差=19px Y幅度=0px）→ 提前 VERIFY
+[17:56:30] [pathfsm] 边完成 18→19 (JUMP_RIGHT)
+[17:56:30] [pathfsm] 刚在窄台 #18 落地 → 松键静置 180ms 泄速后再走位
+[17:56:30] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[17:56:30] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[17:56:32] [climb][C-409] 窄台穿越提前松方向 right，继续保持 ↑
+[17:56:32] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(816.5,372.5) rope_above=False Δx=-8.0 wy=-1170.0
+[17:56:32] [climb] 掉落基准采样 3 帧 → start_wy=-1170.0（中位数）
+[17:56:33] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(816.5,372.5) rope_above=False Δx=-8.0 wy=-1266.0
+[17:56:34] [climb] 到顶（爬升 272px ≥ 绳长 310×0.85）→ TOP_HOLD
+[17:56:34] [climb] TOP_HOLD 首段 1.08s（保持按住 ↑）
+[17:56:35] [climb] 还没站上平台（平台 #None, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.38s）
+[17:56:35] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 2 次延长，总需 1.68s）
+[17:56:36] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 3 次延长，总需 1.98s）
+[17:56:37] [climb] TOP_HOLD 按住 ↑ 但 y 已 1.2s 不动（wy=-1506，rope_above=False）→ 提前 VERIFY
+[17:56:37] [climb] 结束 ok=False rise=272.0 platform=19
+[17:56:37] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 4 次）→ 重规划
+[17:56:37] [pathfsm] 边 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11) 连续失败 4 次 → 拉黑，改走其它路线
+[17:56:37] [pathfsm] 规划 #19→#26：5 步 JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:39] [pathfsm] 边失败 (19, 20, 'JUMP_LEFT', None)：落点不符（期望 #20，实际 #15，已确认落地 0.30s）（wx=-92 wy=-978 残差=6px Y幅度=0px）（累计 1 次）→ 重规划
+[17:56:39] [pathfsm] 规划 #15→#26：7 步 JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:39] [pathfsm] 窄台脉冲逼近（残差 -13，点按 80ms + 停稳 80ms）
+[17:56:39] [pathfsm] 起跳前刹车 right 60ms（残余横速 -97px/s 滑距=5.9px，转身反向，防起跳点偏移）
+[17:56:39] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-97px/s)）
+[17:56:39] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:56:41] [pathfsm] 边失败 (15, 16, 'JUMP_RIGHT', None)：落点不符（期望 #16，实际 #12，已确认落地 0.30s）（wx=20 wy=-818 残差=15px Y幅度=0px）（累计 2 次）→ 重规划
+[17:56:41] [pathfsm] 规划 #12→#26：11 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:41] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[17:56:42] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[17:56:42] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[17:56:44] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=52 wy=-642 残差=7px Y幅度=16px）（累计 3 次）→ 重规划
+[17:56:44] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:44] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:56:44] [pathfsm] 起跳前刹车 right 60ms（残余横速 -113px/s 滑距=8.0px，转身反向，防起跳点偏移）
+[17:56:44] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-113px/s)）
+[17:56:44] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:56:45] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:56:45] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=100 wy=-642 残差=7px Y幅度=16px）（累计 3 次）→ 重规划
+[17:56:46] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:47] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:56:47] [pathfsm] 起跳前刹车 right 60ms（残余横速 -47px/s 滑距=1.4px，转身反向，防起跳点偏移）
+[17:56:47] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-47px/s)）
+[17:56:47] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:56:48] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:56:48] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=116 wy=-642 残差=7px Y幅度=0px）（累计 4 次）→ 重规划
+[17:56:48] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:56:48] [pathfsm] 规划 #8→#26：11 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:50] [pathfsm] 起跳前刹车 right 60ms（残余横速 -124px/s 滑距=9.5px，纵向惯性，防起跳点偏移）
+[17:56:50] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-124px/s)）
+[17:56:51] [pathfsm] 已落到目标平台 #9 且站稳 0.30s（0.51s）（wx=-12 wy=-722 残差=28px Y幅度=16px）→ 提前 VERIFY
+[17:56:51] [pathfsm] 边完成 8→9 (JUMP_UP)
+[17:56:51] [pathfsm] 临跳点已越出right台沿 3px（台内 44px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 1/2 次）
+[17:56:52] [pathfsm] 窄台脉冲逼近（残差 -19，点按 80ms + 停稳 80ms）
+[17:56:52] [pathfsm] 临跳点已越出right台沿 3px（台内 44px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 2/2 次）
+[17:56:52] [pathfsm] 距right沿仅 13px < 28px → 跳过向外刹车，自然停稳 120ms
+[17:56:52] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-88px/s)）
+[17:56:52] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:56:53] [pathfsm] 已落到实体平台 #8 且站稳（0.53s）（wx=-12 wy=-642 残差=7px Y幅度=16px）→ 提前 VERIFY
+[17:56:53] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=-12 wy=-642 残差=7px Y幅度=16px）（累计 4 次）→ 重规划
+[17:56:53] [pathfsm] 边 (9, 10, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:56:53] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:53] [pathfsm] 起跳前刹车 right 60ms（残余横速 -49px/s 滑距=1.5px，转身反向，防起跳点偏移）
+[17:56:54] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-49px/s)）
+[17:56:54] [pathfsm] 转身跳跃预压 right 50ms（上次走位 right）
+[17:56:55] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:56:55] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=100 wy=-642 残差=7px Y幅度=16px）（累计 5 次）→ 重规划
+[17:56:55] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 5 次 → 拉黑，改走其它路线
+[17:56:55] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:56] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:56:56] [pathfsm] 起跳前刹车 right 60ms（残余横速 -130px/s 滑距=10.5px，转身反向，防起跳点偏移）
+[17:56:56] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-130px/s)）
+[17:56:56] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:56:57] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:56:58] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=100 wy=-642 残差=7px Y幅度=0px）（累计 5 次）→ 重规划
+[17:56:58] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 5 次 → 拉黑，改走其它路线
+[17:56:58] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:56:58] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:56:58] [pathfsm] 起跳前刹车 right 60ms（残余横速 -77px/s 滑距=3.7px，转身反向，防起跳点偏移）
+[17:56:58] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-77px/s)）
+[17:56:59] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:00] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:00] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=100 wy=-642 残差=7px Y幅度=16px）（累计 5 次）→ 重规划
+[17:57:00] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 5 次 → 拉黑，改走其它路线
+[17:57:00] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:01] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:57:01] [pathfsm] 起跳前刹车 right 60ms（残余横速 -48px/s 滑距=1.4px，转身反向，防起跳点偏移）
+[17:57:01] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-48px/s)）
+[17:57:01] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:02] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:02] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=84 wy=-642 残差=7px Y幅度=0px）（累计 6 次）→ 重规划
+[17:57:02] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 6 次 → 拉黑，改走其它路线
+[17:57:02] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:03] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:57:03] [pathfsm] 起跳前刹车 right 60ms（残余横速 -46px/s 滑距=1.3px，转身反向，防起跳点偏移）
+[17:57:03] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-46px/s)）
+[17:57:03] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:04] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:04] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=116 wy=-642 残差=7px Y幅度=16px）（累计 7 次）→ 重规划
+[17:57:04] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 7 次 → 拉黑，改走其它路线
+[17:57:05] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:06] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:57:06] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:57:07] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:07] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=132 wy=-658 残差=9px Y幅度=16px）（累计 8 次）→ 重规划
+[17:57:07] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 8 次 → 拉黑，改走其它路线
+[17:57:07] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:08] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:57:08] [pathfsm] 起跳前刹车 right 60ms（残余横速 -130px/s 滑距=10.5px，转身反向，防起跳点偏移）
+[17:57:09] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-130px/s)）
+[17:57:09] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:10] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:10] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=132 wy=-642 残差=7px Y幅度=0px）（累计 9 次）→ 重规划
+[17:57:10] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 9 次 → 拉黑，改走其它路线
+[17:57:10] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:11] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:57:11] [pathfsm] 起跳前刹车 right 60ms（残余横速 -119px/s 滑距=8.9px，转身反向，防起跳点偏移）
+[17:57:11] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-119px/s)）
+[17:57:12] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:12] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:57:13] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=84 wy=-642 残差=7px Y幅度=0px）（累计 10 次）→ 重规划
+[17:57:13] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 10 次 → 拉黑，改走其它路线
+[17:57:13] [pathfsm] 规划 #8→#26：10 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:15] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-218，绳 x=-94）
+[17:57:15] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[17:57:15] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[17:57:16] [climb] HOLD t=0s rise=64px（瞬时 +48） anchor=(665.5,353.5) rope_above=False Δx=2.0 wy=-690.0
+[17:57:17] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-179 runup=300ms
+[17:57:19] [climb] HOLD t=0s rise=64px（瞬时 +48） anchor=(547.5,343.5) rope_above=False Δx=-78.0 wy=-690.0
+[17:57:19] [climb][C-409] 未抓牢换侧重试 #2/3 tier=wide side=right start_x=-39 runup=220ms
+[17:57:22] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(658.5,353.0) rope_above=False Δx=-14.0 wy=-754.0
+[17:57:23] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:57:23] [climb] TOP_HOLD 首段 1.07s（保持按住 ↑）
+[17:57:24] [climb] TOP_HOLD 1.09s 到位（平台 #13，y 稳定）→ VERIFY
+[17:57:24] [climb] 到平台后踏出：按住 left 0.12s（距台沿 282px）
+[17:57:24] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[17:57:24] [climb] 结束 ok=True
+[17:57:24] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[17:57:26] [pathfsm] 起跳前刹车 right 71ms（残余横速 -156px/s 滑距=15.3px，转身反向，防起跳点偏移）
+[17:57:26] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-156px/s)）
+[17:57:27] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:27] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:57:28] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-92 wy=-866 残差=14px Y幅度=16px）（累计 1 次）→ 重规划
+[17:57:28] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:29] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:57:29] [pathfsm] 起跳前刹车 right 60ms（残余横速 -44px/s 滑距=1.2px，纵向惯性，防起跳点偏移）
+[17:57:30] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:57:30] [pathfsm] 离right沿仅 19px → 预压夹紧到 50ms（防转身走下台）
+[17:57:30] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:31] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-76 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[17:57:31] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:32] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:57:32] [pathfsm] 起跳前刹车 right 60ms（残余横速 -46px/s 滑距=1.3px，纵向惯性，防起跳点偏移）
+[17:57:32] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=-46px/s)）
+[17:57:34] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:57:34] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:57:35] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-76 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[17:57:35] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:36] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:57:36] [pathfsm] 起跳前刹车 right 60ms（残余横速 -76px/s 滑距=3.6px，纵向惯性，防起跳点偏移）
+[17:57:36] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-76px/s)）
+[17:57:37] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:57:37] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-140 wy=-866 残差=14px Y幅度=16px）（累计 1 次）→ 重规划
+[17:57:37] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:37] [pathfsm] 起跳前刹车 right 60ms（残余横速 -49px/s 滑距=1.5px，纵向惯性，防起跳点偏移）
+[17:57:38] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=-49px/s)）
+[17:57:39] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:57:39] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[17:57:39] [pathfsm] 规划 #13→#26：9 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:40] [pathfsm] 起跳前刹车 right 60ms（残余横速 -129px/s 滑距=10.4px，转身反向，防起跳点偏移）
+[17:57:40] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-129px/s)）
+[17:57:40] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:57:41] [pathfsm] 已落到目标平台 #14 且站稳 0.30s（0.33s）（wx=-188 wy=-930 残差=6px Y幅度=16px）→ 提前 VERIFY
+[17:57:41] [pathfsm] 边完成 13→14 (JUMP_RIGHT)
+[17:57:42] [pathfsm] 已落到目标平台 #15 且站稳 0.30s（0.45s）（wx=-92 wy=-978 残差=6px Y幅度=0px）→ 提前 VERIFY
+[17:57:42] [pathfsm] 边完成 14→15 (JUMP_RIGHT)
+[17:57:42] [pathfsm] 刚在窄台 #14 落地 → 松键静置 180ms 泄速后再走位
+[17:57:43] [pathfsm] 窄台脉冲逼近（残差 -13，点按 80ms + 停稳 80ms）
+[17:57:44] [pathfsm] 已落到目标平台 #16 且站稳 0.30s（0.46s）（wx=-28 wy=-1026 残差=6px Y幅度=0px）→ 提前 VERIFY
+[17:57:44] [pathfsm] 边完成 15→16 (JUMP_RIGHT)
+[17:57:44] [pathfsm] 刚在窄台 #15 落地 → 松键静置 180ms 泄速后再走位
+[17:57:44] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[17:57:44] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[17:57:44] [climb][C-409] 分档斜跳 tier=island_direct side=None start_x=-43 runup=0ms avail=(0,8)
+[17:57:45] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(687.5,375.5) rope_above=False Δx=-17.0 wy=-1042.0
+[17:57:46] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(690.5,300.0) rope_above=False Δx=-17.0 wy=-1186.0
+[17:57:47] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(690.5,300.0) rope_above=False Δx=-17.0 wy=-1298.0
+[17:57:48] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[17:57:48] [climb] TOP_HOLD 首段 0.95s（保持按住 ↑）
+[17:57:49] [climb] TOP_HOLD 0.96s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[17:57:49] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[17:57:49] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:57:49] [climb] 结束 ok=True
+[17:57:49] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[17:57:49] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[17:57:49] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[17:57:49] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[17:57:51] [climb] HOLD t=0s rise=176px（瞬时 +0） anchor=(739.0,525.5) rope_above=False Δx=74.0 wy=-1058.0
+[17:57:51] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[17:57:51] [climb] 爬升中被怪撞落绳（rise=176→-32px，残差 -58px）→ 无敌帧回 WALK 归位
+[17:57:51] [climb] WALK t=0s 残差=-12 wx=-44 目标=-56
+[17:57:51] [climb] 窄台脉冲逼近 left 54ms（残差 -12）
+[17:57:51] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1474）→ 立刻止损
+[17:57:51] [climb] 中止 WALK/ALIGN 掉层
+[17:57:51] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 1 次）→ 重规划
+[17:57:51] [pathfsm] 规划 #16→#26：6 步 JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:51] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[17:57:51] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[17:57:51] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:57:51] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(695.0,482.5) rope_above=False Δx=-1.0 wy=-1026.0
+[17:57:52] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(688.0,477.5) rope_above=False Δx=-17.0 wy=-1186.0
+[17:57:53] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1298.0
+[17:57:54] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[17:57:54] [climb] TOP_HOLD 首段 0.99s（保持按住 ↑）
+[17:57:55] [climb] TOP_HOLD 1.01s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[17:57:55] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[17:57:55] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:57:55] [climb] 结束 ok=True
+[17:57:56] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[17:57:56] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[17:57:56] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[17:57:56] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[17:57:57] [climb] HOLD t=0s rise=288px（瞬时 +0） anchor=(735.0,523.5) rope_above=False Δx=74.0 wy=-1058.0
+[17:57:57] [climb] 到顶（爬升 288px ≥ 绳长 224×0.85）→ TOP_HOLD
+[17:57:57] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[17:57:58] [climb] 还没站上平台（平台 #16, 稳定=True）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.34s）
+[17:57:59] [climb] TOP_HOLD 按住 ↑ 但 y 已 1.2s 不动（wy=-1026，rope_above=False）→ 提前 VERIFY
+[17:57:59] [climb] 结束 ok=False rise=288.0 platform=16
+[17:57:59] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 2 次）→ 重规划
+[17:57:59] [pathfsm] 规划 #16→#26：6 步 JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:57:59] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[17:57:59] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[17:57:59] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:57:59] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(692.0,452.0) rope_above=False Δx=-1.0 wy=-1026.0
+[17:58:00] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(696.0,354.0) rope_above=False Δx=-17.0 wy=-1186.0
+[17:58:01] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(696.0,354.0) rope_above=False Δx=-17.0 wy=-1298.0
+[17:58:02] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[17:58:02] [climb] TOP_HOLD 首段 1.07s（保持按住 ↑）
+[17:58:03] [climb] TOP_HOLD 1.09s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[17:58:03] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[17:58:03] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:58:03] [climb] 结束 ok=True
+[17:58:03] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[17:58:03] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[17:58:03] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[17:58:03] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[17:58:05] [climb] HOLD t=0s rise=176px（瞬时 +0） anchor=(752.5,545.0) rope_above=False Δx=74.0 wy=-1058.0
+[17:58:05] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[17:58:05] [climb] 爬升中被怪撞落绳（rise=176→-32px，残差 -58px）→ 无敌帧回 WALK 归位
+[17:58:05] [climb] WALK t=0s 残差=-12 wx=-44 目标=-56
+[17:58:05] [climb] 窄台脉冲逼近 left 54ms（残差 -12）
+[17:58:05] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1474）→ 立刻止损
+[17:58:05] [climb] 中止 WALK/ALIGN 掉层
+[17:58:05] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 3 次）→ 重规划
+[17:58:05] [pathfsm] 规划 #16→#26：6 步 JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:05] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[17:58:05] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[17:58:05] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[17:58:05] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(694.0,481.5) rope_above=False Δx=-17.0 wy=-1026.0
+[17:58:06] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(683.5,478.5) rope_above=False Δx=-17.0 wy=-1186.0
+[17:58:07] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1298.0
+[17:58:08] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[17:58:08] [climb] TOP_HOLD 首段 0.96s（保持按住 ↑）
+[17:58:09] [climb] TOP_HOLD 0.99s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[17:58:09] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[17:58:09] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[17:58:09] [climb] 结束 ok=True
+[17:58:10] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[17:58:10] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[17:58:10] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[17:58:10] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[17:58:11] [climb] HOLD t=0s rise=176px（瞬时 +0） anchor=(818.0,528.0) rope_above=False Δx=154.0 wy=-1058.0
+[17:58:11] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[17:58:11] [climb] 爬升中被怪撞落绳（rise=176→0px，残差 -138px）→ 无敌帧回 WALK 归位
+[17:58:12] [climb] WALK t=0s 残差=-92 wx=36 目标=-56
+[17:58:12] [climb] WALK 已越出right台沿 61px（台内 102px）→ 向台内 left 80ms 退回（第 1/2 次）
+[17:58:12] [climb] WALK 期连续掉层（wy=-1058 vs 基线=-1474）→ 立刻止损
+[17:58:12] [climb] 中止 WALK/ALIGN 掉层
+[17:58:12] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 4 次）→ 重规划
+[17:58:12] [pathfsm] 边 (18, 20, 'CLIMB_ROPE_UP', 9) 连续失败 4 次 → 拉黑，改走其它路线
+[17:58:12] [pathfsm] 规划 #17→#26：6 步 JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:12] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-2，绳 x=101）
+[17:58:12] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[17:58:12] [climb][C-409] 分档斜跳 tier=wide side=left start_x=17 runup=180ms avail=(84,99)
+[17:58:15] [climb] HOLD t=0s rise=16px（瞬时 +0） anchor=(744.5,427.5) rope_above=False Δx=-65.0 wy=-1058.0
+[17:58:15] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=186 runup=300ms
+[17:58:18] [climb] HOLD t=0s rise=80px（瞬时 +80） anchor=(854.0,336.5) rope_above=False Δx=-17.0 wy=-1138.0
+[17:58:19] [climb] HOLD t=1s rise=192px（瞬时 +192） anchor=(838.0,355.0) rope_above=False Δx=-17.0 wy=-1250.0
+[17:58:20] [climb] HOLD t=2s rise=288px（瞬时 +288） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1346.0
+[17:58:20] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[17:58:20] [climb] TOP_HOLD 首段 0.98s（保持按住 ↑）
+[17:58:21] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.28s）
+[17:58:22] [climb] TOP_HOLD 1.29s 到位（平台 #19，y 稳定）→ VERIFY
+[17:58:22] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[17:58:22] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[17:58:22] [climb] 结束 ok=True
+[17:58:22] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[17:58:24] [pathfsm] 边失败 (19, 20, 'JUMP_LEFT', None)：落点不符（期望 #20，实际 #15，已确认落地 0.30s）（wx=-92 wy=-978 残差=6px Y幅度=0px）（累计 2 次）→ 重规划
+[17:58:24] [pathfsm] 规划 #15→#26：7 步 JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:24] [pathfsm] 起跳前刹车 right 60ms（残余横速 -109px/s 滑距=7.4px，转身反向，防起跳点偏移）
+[17:58:24] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-109px/s)）
+[17:58:24] [pathfsm] 已在right台沿外（余量 -20px）→ 禁止向外预压，先向台内 left 80ms 退回安全区再起跳
+[17:58:25] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-109px/s)）
+[17:58:25] [pathfsm] 已在right台沿外（余量 -4px，内侧 58px）→ 退回 WALK 走回安全起跳点（第 1/2 次，不拉黑此边）
+[17:58:25] [pathfsm] 临跳点已越出right台沿 4px（台内 58px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 1/2 次）
+[17:58:25] [pathfsm] 临跳点已越出right台沿 4px（台内 58px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 2/2 次）
+[17:58:25] [pathfsm] 临跳点已越出right台沿 4px 且退回 2 次无效 → 交回 WALK 继续走位
+[17:58:25] [pathfsm] 已在right台沿外（余量 -4px，内侧 58px）→ 退回 WALK 走回安全起跳点（第 2/2 次，不拉黑此边）
+[17:58:25] [pathfsm] 边失败 (15, 17, 'JUMP_RIGHT', None)：起跳点已在right台沿外（余量 -4px，内侧 58px）→ 站位无法起跳，重规划（累计 1 次）→ 重规划
+[17:58:25] [pathfsm] 规划 #13→#26：9 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:27] [pathfsm] 起跳前刹车 right 60ms（残余横速 -47px/s 滑距=1.4px，转身反向，防起跳点偏移）
+[17:58:27] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-47px/s)）
+[17:58:27] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:58:28] [pathfsm] 起跳未触发（世界 Y 起伏 0px，仍在 #13）→ 第 1 次重按（先 right 50ms 微调站位）
+[17:58:28] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-47px/s)）
+[17:58:29] [pathfsm] 转身跳跃预压 right 50ms（上次走位 right）
+[17:58:29] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:58:30] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=16px）（累计 2 次）→ 重规划
+[17:58:30] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:30] [pathfsm] 临跳点过冲反转 1 次（残差 +5px，台沿余量 154px）→ 停止修正，直接提交下一步动作
+[17:58:30] [pathfsm] 起跳前刹车 right 60ms（残余横速 -91px/s 滑距=5.1px，纵向惯性，防起跳点偏移）
+[17:58:30] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-91px/s)）
+[17:58:32] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:58:33] [pathfsm] 已落到目标平台 #15 且站稳 0.30s（0.45s）（wx=-92 wy=-978 残差=6px Y幅度=16px）→ 提前 VERIFY
+[17:58:33] [pathfsm] 边完成 14→15 (JUMP_RIGHT)
+[17:58:33] [pathfsm] 刚在窄台 #14 落地 → 松键静置 180ms 泄速后再走位
+[17:58:33] [pathfsm] 离right沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[17:58:34] [pathfsm] 已落到实体平台 #13 且站稳（0.33s）（wx=-44 wy=-866 残差=14px Y幅度=0px）→ 提前 VERIFY
+[17:58:34] [pathfsm] 边失败 (15, 17, 'JUMP_RIGHT', None)：落点不符（期望 #17，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[17:58:34] [pathfsm] 规划 #13→#26：10 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[17:58:35] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:35] [pathfsm] 起跳前刹车 right 61ms（残余横速 -135px/s 滑距=11.3px，纵向惯性，防起跳点偏移）
+[17:58:35] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-135px/s)）
+[17:58:37] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:58:37] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:58:38] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-76 wy=-866 残差=14px Y幅度=16px）（累计 3 次）→ 重规划
+[17:58:38] [pathfsm] 规划 #13→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:58:39] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:39] [pathfsm] 起跳前刹车 right 60ms（残余横速 -50px/s 滑距=1.6px，纵向惯性，防起跳点偏移）
+[17:58:39] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=-50px/s)）
+[17:58:40] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:58:40] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-140 wy=-866 残差=14px Y幅度=0px）（累计 3 次）→ 重规划
+[17:58:40] [pathfsm] 规划 #13→#26：6 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:58:41] [pathfsm] 起跳前刹车 right 60ms（残余横速 -86px/s 滑距=4.6px，转身反向，防起跳点偏移）
+[17:58:41] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-86px/s)）
+[17:58:41] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:58:42] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:58:42] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-92 wy=-882 残差=2px Y幅度=16px）（累计 3 次）→ 重规划
+[17:58:43] [pathfsm] 规划 #13→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:58:43] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:43] [pathfsm] 同向连跳且横速已稳（-26px/s） → 停稳缩到 80ms
+[17:58:45] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:58:46] [pathfsm] 已落到目标平台 #15 且站稳 0.30s（0.33s）（wx=-76 wy=-978 残差=6px Y幅度=16px）→ 提前 VERIFY
+[17:58:46] [pathfsm] 边完成 14→15 (JUMP_RIGHT)
+[17:58:46] [pathfsm] 刚在窄台 #14 落地 → 松键静置 180ms 泄速后再走位
+[17:58:46] [pathfsm] 窄台脉冲逼近（残差 -29，点按 80ms + 停稳 80ms）
+[17:58:46] [pathfsm] 起跳前刹车 right 60ms（残余横速 -120px/s 滑距=9.0px，转身反向，防起跳点偏移）
+[17:58:46] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-120px/s)）
+[17:58:47] [pathfsm] 转身跳跃预压 right 50ms（上次走位 -）
+[17:58:48] [pathfsm] 边失败 (15, 16, 'JUMP_RIGHT', None)：落点不符（期望 #16，实际 #12，已确认落地 0.30s）（wx=20 wy=-818 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[17:58:48] [pathfsm] 规划 #12→#26：7 步 JUMP_LEFT | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:58:48] [pathfsm] 可行性延后起跳（realign：向左助跑惯性接近崖沿(余量 2.4px)）
+[17:58:49] [pathfsm] 离left沿仅 6.0px ≤ 8.5px → 跳过同向预压，纯垂直起跳
+[17:58:49] [pathfsm][C-410] 过顶点落回源台 #12 → 提前转 VERIFY
+[17:58:50] [pathfsm] 边失败 (12, 13, 'JUMP_LEFT', None)：落点不符（期望 #13，实际 #12，已确认落地 0.30s）（wx=4 wy=-818 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[17:58:50] [pathfsm] 规划 #12→#26：7 步 JUMP_LEFT | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:58:50] [pathfsm] 临跳点已越出left台沿 10px（台内 64px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 1/2 次）
+[17:58:50] [pathfsm] 临跳点已越出left台沿 10px（台内 64px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 2/2 次）
+[17:58:50] [pathfsm] 距left沿仅 6px < 28px → 跳过向外刹车，自然停稳 120ms
+[17:58:50] [pathfsm] 可行性延后起跳（brake：JUMP_LEFT 反向余速过大(vx=+81px/s)）
+[17:58:50] [pathfsm] 离left沿仅 6.0px ≤ 8.5px → 跳过同向预压，纯垂直起跳
+[17:58:52] [pathfsm] 已落到目标平台 #13 且站稳 0.30s（0.51s）（wx=-28 wy=-866 残差=13px Y幅度=0px）→ 提前 VERIFY
+[17:58:52] [pathfsm] 边完成 12→13 (JUMP_LEFT)
+[17:58:52] [pathfsm] 落点是宽台（#13 宽 316px）→ 跳过泄速静置，直接走位
+[17:58:53] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:53] [pathfsm] 起跳前刹车 right 60ms（残余横速 -130px/s 滑距=10.5px，纵向惯性，防起跳点偏移）
+[17:58:53] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-130px/s)）
+[17:58:54] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:58:54] [pathfsm] 离right沿仅 19px → 预压夹紧到 50ms（防转身走下台）
+[17:58:54] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:58:56] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=16px）（累计 4 次）→ 重规划
+[17:58:56] [pathfsm] 边 (14, 15, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:58:56] [pathfsm] 规划 #13→#26：7 步 JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:58:56] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:56] [pathfsm] 起跳前刹车 right 60ms（残余横速 -47px/s 滑距=1.4px，纵向惯性，防起跳点偏移）
+[17:58:57] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=-47px/s)）
+[17:58:58] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:58:58] [pathfsm] 离right沿仅 19px → 预压夹紧到 50ms（防转身走下台）
+[17:58:59] [pathfsm] 已落到实体平台 #13 且站稳（0.33s）（wx=-76 wy=-882 残差=2px Y幅度=16px）→ 提前 VERIFY
+[17:58:59] [pathfsm] 边失败 (14, 9, 'JUMP_RIGHT_DROP', None)：落点不符（期望 #9，实际 #13，已确认落地 0.30s）（wx=-92 wy=-882 残差=2px Y幅度=16px）（累计 1 次）→ 重规划
+[17:58:59] [pathfsm] 规划 #13→#26：7 步 JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:58:59] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:58:59] [pathfsm] 同向连跳且横速已稳（-31px/s） → 停稳缩到 80ms
+[17:59:01] [pathfsm] 边完成 13→14 (JUMP_UP)
+[17:59:02] [pathfsm] 边失败 (14, 9, 'JUMP_RIGHT_DROP', None)：落点不符（期望 #9，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[17:59:02] [pathfsm] 规划 #13→#26：7 步 JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:03] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[17:59:03] [pathfsm] 起跳前刹车 right 60ms（残余横速 -130px/s 滑距=10.6px，纵向惯性，防起跳点偏移）
+[17:59:03] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-130px/s)）
+[17:59:05] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #12，已确认落地 0.30s）（wx=52 wy=-818 残差=15px Y幅度=0px）（累计 4 次）→ 重规划
+[17:59:05] [pathfsm] 边 (13, 14, 'JUMP_UP', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:59:05] [pathfsm] 规划 #12→#26：6 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:05] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[17:59:06] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[17:59:06] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[17:59:07] [pathfsm] 已落到实体平台 #8 且站稳（0.33s）（wx=-12 wy=-642 残差=7px Y幅度=16px）→ 提前 VERIFY
+[17:59:07] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=-12 wy=-642 残差=7px Y幅度=16px）（累计 1 次）→ 重规划
+[17:59:07] [pathfsm] 规划 #8→#26：8 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:08] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-218，绳 x=-94）
+[17:59:08] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[17:59:08] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[17:59:10] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(671.5,342.5) rope_above=False Δx=2.0 wy=-674.0
+[17:59:10] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-179 runup=300ms
+[17:59:12] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(618.5,346.0) rope_above=False Δx=-14.0 wy=-754.0
+[17:59:13] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[17:59:13] [climb] TOP_HOLD 首段 0.94s（保持按住 ↑）
+[17:59:14] [climb] TOP_HOLD 0.96s 到位（平台 #13，y 稳定）→ VERIFY
+[17:59:14] [climb] 到平台后踏出：按住 left 0.12s（距台沿 202px）
+[17:59:14] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[17:59:14] [climb] 结束 ok=True
+[17:59:14] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[17:59:15] [pathfsm] 起跳前刹车 right 60ms（残余横速 -46px/s 滑距=1.3px，转身反向，防起跳点偏移）
+[17:59:15] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-46px/s)）
+[17:59:15] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:59:16] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[17:59:16] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=0px）（累计 4 次）→ 重规划
+[17:59:16] [pathfsm] 边 (13, 14, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:59:16] [pathfsm] 规划 #13→#26：6 步 CLIMB_ROPE_DOWN | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:16] [pathfsm] 下绳 #4 x=-94 → 按住 ↓（上限 2.4s）
+[17:59:19] [pathfsm] 下绳到时 → VERIFY 核对落点
+[17:59:19] [pathfsm] 边完成 13→8 (CLIMB_ROPE_DOWN)
+[17:59:19] [pathfsm] 近距/窄目标（dx=39px, 宽=54px）→ 预压压到 60ms
+[17:59:20] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:59:21] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=68 wy=-642 残差=7px Y幅度=16px）（累计 1 次）→ 重规划
+[17:59:21] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:21] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[17:59:21] [pathfsm] 起跳前刹车 right 60ms（残余横速 -126px/s 滑距=10.0px，转身反向，防起跳点偏移）
+[17:59:21] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-126px/s)）
+[17:59:22] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:59:22] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:59:23] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=-44 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[17:59:23] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:23] [pathfsm] 近距/窄目标（dx=23px, 宽=54px）→ 预压压到 60ms
+[17:59:24] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:59:24] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=-60 wy=-642 残差=7px Y幅度=16px）（累计 3 次）→ 重规划
+[17:59:24] [pathfsm] 规划 #8→#26：5 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:24] [pathfsm] 近距/窄目标（dx=39px, 宽=54px）→ 预压压到 60ms
+[17:59:25] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:59:26] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=84 wy=-642 残差=7px Y幅度=0px）（累计 4 次）→ 重规划
+[17:59:26] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[17:59:26] [pathfsm] 规划 #8→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:27] [pathfsm] 临跳点过冲反转 1 次（残差 +7px，台沿余量 248px）→ 停止修正，直接提交下一步动作
+[17:59:27] [pathfsm] 起跳前刹车 right 72ms（残余横速 -158px/s 滑距=15.7px，纵向惯性，防起跳点偏移）
+[17:59:27] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-158px/s)）
+[17:59:28] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[17:59:29] [pathfsm] 边失败 (8, 9, 'JUMP_UP', None)：落点不符（期望 #9，实际 #8，已确认落地 0.30s）（wx=-60 wy=-658 残差=9px Y幅度=16px）（累计 1 次）→ 重规划
+[17:59:29] [pathfsm] 规划 #8→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:29] [pathfsm] 临跳点过冲反转 1 次（残差 -6px，台沿余量 264px）→ 停止修正，直接提交下一步动作
+[17:59:29] [pathfsm] 起跳前刹车 left 60ms（残余横速 +51px/s 滑距=1.6px，纵向惯性，防起跳点偏移）
+[17:59:30] [pathfsm] 可行性延后起跳（delay：JUMP_UP 横向余速未刹停(vx=+51px/s)）
+[17:59:31] [pathfsm] 边完成 8→9 (JUMP_UP)
+[17:59:32] [pathfsm] 已落到目标平台 #10 且站稳 0.30s（0.48s）（wx=36 wy=-722 残差=11px Y幅度=16px）→ 提前 VERIFY
+[17:59:32] [pathfsm] 边完成 9→10 (JUMP_RIGHT)
+[17:59:32] [pathfsm] 刚在窄台 #9 落地 → 松键静置 180ms 泄速后再走位
+[17:59:33] [pathfsm] 离right沿仅 18px → 预压夹紧到 50ms（防转身走下台）
+[17:59:33] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[17:59:34] [pathfsm] 已落到目标平台 #11 且站稳 0.30s（0.48s）（wx=100 wy=-770 残差=9px Y幅度=0px）→ 提前 VERIFY
+[17:59:34] [pathfsm] 边完成 10→11 (JUMP_RIGHT)
+[17:59:34] [pathfsm] 刚在窄台 #10 落地 → 松键静置 180ms 泄速后再走位
+[17:59:34] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[17:59:34] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[17:59:34] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[17:59:35] [climb] HOLD t=0s rise=96px（瞬时 +96） anchor=(857.0,301.5) rope_above=False Δx=-18.0 wy=-866.0
+[17:59:36] [climb] HOLD t=1s rise=192px（瞬时 +192） anchor=(857.0,301.5) rope_above=False Δx=-18.0 wy=-962.0
+[17:59:37] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[17:59:37] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[17:59:38] [climb] TOP_HOLD 0.76s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[17:59:38] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[17:59:38] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[17:59:38] [climb] 结束 ok=True
+[17:59:38] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[17:59:38] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[17:59:38] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[17:59:38] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[17:59:40] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(859.5,350.5) rope_above=True Δx=95.0 wy=-1090.0
+[17:59:41] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=17 runup=300ms
+[17:59:43] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(823.5,325.0) rope_above=False Δx=-17.0 wy=-1170.0
+[17:59:44] [climb] HOLD t=1s rise=224px（瞬时 +224） anchor=(823.5,325.0) rope_above=False Δx=-17.0 wy=-1282.0
+[17:59:45] [climb] HOLD t=2s rise=320px（瞬时 +320） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1378.0
+[17:59:46] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[17:59:46] [climb] TOP_HOLD 首段 1.12s（保持按住 ↑）
+[17:59:47] [climb] TOP_HOLD 1.14s 到位（平台 #19，y 稳定）→ VERIFY
+[17:59:47] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[17:59:47] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[17:59:47] [climb] 结束 ok=True
+[17:59:47] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[17:59:47] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[17:59:47] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[17:59:49] [climb] HOLD t=0s rise=96px（瞬时 +48） anchor=(751.5,442.0) rope_above=False Δx=-56.0 wy=-1074.0
+[17:59:49] [climb] 掉落基准采样 3 帧 → start_wy=-1074.0（中位数）
+[17:59:50] [climb] HOLD t=1s rise=96px（瞬时 +32） anchor=(743.0,458.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:59:51] [climb] HOLD t=2s rise=96px（瞬时 +32） anchor=(743.5,439.5) rope_above=False Δx=-88.0 wy=-1058.0
+[17:59:52] [climb] HOLD t=3s rise=96px（瞬时 +32） anchor=(743.5,429.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:59:53] [climb] HOLD t=4s rise=96px（瞬时 +32） anchor=(743.5,429.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:59:54] [climb] HOLD t=5s rise=96px（瞬时 +32） anchor=(743.5,429.0) rope_above=False Δx=-88.0 wy=-1058.0
+[17:59:55] [climb] 中止 爬升长期停滞（rise=96px，锚点/world_y 双冻结）
+[17:59:55] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 1 次）→ 重规划
+[17:59:55] [pathfsm] 规划 #17→#26：2 步 JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:55] [pathfsm] WALK 走廊微修（wx=-28，台=[-3,220]）→ 先向台内 right 60ms 防掉层
+[17:59:55] [pathfsm] WALK 走廊微修（wx=-108，台=[-3,220]）→ 先向台内 right 60ms 防掉层
+[17:59:55] [pathfsm] WALK 偏离原平台 #17 -> #15（持续 0.35s，x=-92 目标=101，连续第 1 次）→ 立即重规划
+[17:59:56] [pathfsm] 规划 #15→#26：4 步 JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[17:59:56] [pathfsm] 窄台脉冲逼近（残差 -15，点按 80ms + 停稳 80ms）
+[17:59:56] [pathfsm] 临跳点已越出right台沿 4px（台内 58px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 1/2 次）
+[17:59:56] [pathfsm] 临跳点已越出right台沿 4px（台内 58px）→ 禁止提交 JUMP_RIGHT，先向台内 left 80ms 退回（第 2/2 次）
+[17:59:56] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[17:59:58] [pathfsm] 边失败 (15, 16, 'JUMP_RIGHT', None)：落点不符（期望 #16，实际 #10，已确认落地 0.30s）（wx=4 wy=-722 残差=11px Y幅度=0px）（累计 2 次）→ 重规划
+[17:59:58] [pathfsm] 规划 #10→#26：4 步 JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[17:59:59] [pathfsm] 已落到目标平台 #11 且站稳 0.30s（0.46s）（wx=84 wy=-770 残差=9px Y幅度=16px）→ 提前 VERIFY
+[17:59:59] [pathfsm] 边完成 10→11 (JUMP_RIGHT)
+[17:59:59] [pathfsm] 刚在窄台 #10 落地 → 松键静置 180ms 泄速后再走位
+[17:59:59] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[17:59:59] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[17:59:59] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[18:00:01] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(861.0,338.5) rope_above=False Δx=-18.0 wy=-882.0
+[18:00:02] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(861.0,338.5) rope_above=False Δx=-18.0 wy=-978.0
+[18:00:02] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[18:00:02] [climb] TOP_HOLD 首段 0.96s（保持按住 ↑）
+[18:00:03] [climb] TOP_HOLD 0.78s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[18:00:03] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[18:00:03] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[18:00:03] [climb] 结束 ok=True
+[18:00:03] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[18:00:03] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[18:00:03] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[18:00:03] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[18:00:05] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(856.0,305.5) rope_above=False Δx=-17.0 wy=-1122.0
+[18:00:06] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(843.0,338.5) rope_above=False Δx=-17.0 wy=-1218.0
+[18:00:07] [climb] HOLD t=2s rise=256px（瞬时 +256） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1314.0
+[18:00:08] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[18:00:08] [climb] TOP_HOLD 首段 0.99s（保持按住 ↑）
+[18:00:09] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.29s）
+[18:00:09] [climb] TOP_HOLD 1.29s 到位（平台 #19，y 稳定）→ VERIFY
+[18:00:09] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[18:00:10] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[18:00:10] [climb] 结束 ok=True
+[18:00:10] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[18:00:10] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[18:00:10] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[18:00:12] [climb] HOLD t=0s rise=96px（瞬时 +48） anchor=(745.5,446.0) rope_above=False Δx=-72.0 wy=-1074.0
+[18:00:12] [climb] 掉落基准采样 3 帧 → start_wy=-1074.0（中位数）
+[18:00:13] [climb] HOLD t=1s rise=96px（瞬时 +32） anchor=(790.0,455.5) rope_above=False Δx=-40.0 wy=-1058.0
+[18:00:14] [climb] HOLD t=2s rise=96px（瞬时 +32） anchor=(786.0,438.5) rope_above=False Δx=-40.0 wy=-1058.0
+[18:00:15] [climb] HOLD t=3s rise=96px（瞬时 +32） anchor=(788.5,430.0) rope_above=False Δx=-40.0 wy=-1058.0
+[18:00:16] [climb] HOLD t=4s rise=96px（瞬时 +32） anchor=(788.5,429.5) rope_above=False Δx=-40.0 wy=-1058.0
+[18:00:17] [climb] HOLD t=5s rise=96px（瞬时 +32） anchor=(788.5,429.5) rope_above=False Δx=-40.0 wy=-1058.0
+[18:00:17] [climb] 中止 爬升长期停滞（rise=96px，锚点/world_y 双冻结）
+[18:00:17] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 2 次）→ 重规划
+[18:00:17] [pathfsm] 规划 #17→#26：2 步 JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:00:17] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[18:00:17] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[18:00:17] [climb][C-409] 分档斜跳 tier=wide side=left start_x=17 runup=180ms avail=(84,99)
+[18:00:19] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(811.0,337.5) rope_above=False Δx=-17.0 wy=-1170.0
+[18:00:20] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(811.0,337.5) rope_above=False Δx=-17.0 wy=-1266.0
+[18:00:21] [climb] HOLD t=2s rise=320px（瞬时 +320） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1378.0
+[18:00:21] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[18:00:21] [climb] TOP_HOLD 首段 0.98s（保持按住 ↑）
+[18:00:22] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.28s）
+[18:00:23] [climb] TOP_HOLD 1.29s 到位（平台 #19，y 稳定）→ VERIFY
+[18:00:23] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[18:00:23] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[18:00:23] [climb] 结束 ok=True
+[18:00:23] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[18:00:23] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[18:00:23] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[18:00:25] [climb] HOLD t=0s rise=112px（瞬时 +48） anchor=(743.5,447.5) rope_above=False Δx=-72.0 wy=-1074.0
+[18:00:25] [climb] 掉落基准采样 3 帧 → start_wy=-1074.0（中位数）
+[18:00:26] [climb] HOLD t=1s rise=112px（瞬时 +32） anchor=(787.0,456.5) rope_above=False Δx=-56.0 wy=-1058.0
+[18:00:27] [climb] HOLD t=2s rise=112px（瞬时 +32） anchor=(786.0,437.5) rope_above=False Δx=-56.0 wy=-1058.0
+[18:00:28] [climb] HOLD t=3s rise=112px（瞬时 +32） anchor=(787.0,430.0) rope_above=False Δx=-56.0 wy=-1058.0
+[18:00:29] [climb] HOLD t=4s rise=112px（瞬时 +32） anchor=(786.5,429.5) rope_above=False Δx=-56.0 wy=-1058.0
+[18:00:30] [climb] HOLD 已 4.8s 未见上升（超时阈值 1.79s）→ 交给停滞判定处理
+[18:00:30] [climb] 爬升中被怪撞落绳（rise=112→0px，残差 +136px）→ 无敌帧回 WALK 归位
+[18:00:30] [climb] WALK t=0s 残差=+146 wx=-60 目标=86
+[18:00:30] [climb] WALK 已越出left台沿 48px（台内 178px）→ 向台内 right 80ms 退回（第 1/2 次）
+[18:00:30] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1506）→ 立刻止损
+[18:00:30] [climb] 中止 WALK/ALIGN 掉层
+[18:00:30] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 3 次）→ 重规划
+[18:00:30] [pathfsm] 规划 #16→#26：3 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP
+[18:00:31] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-55，绳 x=-43）
+[18:00:31] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[18:00:31] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[18:00:31] [climb] HOLD t=0s rise=16px（瞬时 +0） anchor=(693.0,448.0) rope_above=False Δx=15.0 wy=-1010.0
+[18:00:31] [climb] 掉落基准采样 3 帧 → start_wy=-914.0（中位数）
+[18:00:31] [climb] 疑似掉层（Δy=+80px）→ 先复核 0.20s，避免单帧抖动误判
+[18:00:31] [climb] 中止 起跳/扫绳掉层
+[18:00:31] [pathfsm] 边失败 (16, 18, 'JUMP_CLIMB_ROPE_UP', 6)：爬升失败（累计 1 次）→ 重规划
+[18:00:31] [pathfsm] 规划 #12→#26：6 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:00:32] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[18:00:32] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[18:00:33] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[18:00:34] [pathfsm] 已落到实体平台 #8 且站稳（0.33s）（wx=4 wy=-642 残差=7px Y幅度=0px）→ 提前 VERIFY
+[18:00:34] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=4 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[18:00:34] [pathfsm] 规划 #8→#26：6 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:00:34] [pathfsm] 临跳点过冲反转 1 次（残差 +7px，台沿余量 248px）→ 停止修正，直接提交下一步动作
+[18:00:34] [pathfsm] 起跳前刹车 right 60ms（残余横速 -119px/s 滑距=8.9px，纵向惯性，防起跳点偏移）
+[18:00:34] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-119px/s)）
+[18:00:36] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[18:00:36] [pathfsm] 边失败 (8, 9, 'JUMP_UP', None)：落点不符（期望 #9，实际 #8，已确认落地 0.30s）（wx=-124 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[18:00:36] [pathfsm] 规划 #8→#26：8 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:00:36] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-50，绳 x=-94）
+[18:00:36] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[18:00:36] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-179 runup=180ms avail=(196,294)
+[18:00:38] [climb] HOLD t=0s rise=48px（瞬时 +48） anchor=(707.5,338.0) rope_above=False Δx=82.0 wy=-690.0
+[18:00:39] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=-9 runup=300ms
+[18:00:40] [climb] 起跳瞬间 world_y 向上跳 64px （-690→-754）→ 疑似观测抖动，暂不采纳为基准
+[18:00:40] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(637.0,336.5) rope_above=False Δx=-14.0 wy=-754.0
+[18:00:41] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[18:00:41] [climb] TOP_HOLD 首段 0.98s（保持按住 ↑）
+[18:00:42] [climb] TOP_HOLD 0.99s 到位（平台 #13，y 稳定）→ VERIFY
+[18:00:42] [climb] 到平台后踏出：按住 right 0.12s（距台沿 114px）
+[18:00:42] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[18:00:42] [climb] 结束 ok=True
+[18:00:42] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[18:00:45] [pathfsm] 落点已提前抵达后续平台 #11（跳过 #12）→ 直接重规划
+[18:00:45] [pathfsm] 规划 #11→#26：3 步 CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:00:45] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[18:00:45] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[18:00:45] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[18:00:46] [climb] HOLD t=0s rise=96px（瞬时 +96） anchor=(856.5,347.0) rope_above=False Δx=-18.0 wy=-866.0
+[18:00:47] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(856.5,347.0) rope_above=False Δx=-18.0 wy=-978.0
+[18:00:48] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[18:00:48] [climb] TOP_HOLD 首段 1.10s（保持按住 ↑）
+[18:00:49] [climb] TOP_HOLD 1.01s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[18:00:49] [climb] 到平台后踏出：按住 left 0.12s（距台沿 55px）
+[18:00:49] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[18:00:49] [climb] 结束 ok=True
+[18:00:49] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[18:00:50] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[18:00:50] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[18:00:50] [climb][C-409] 分档斜跳 tier=wide side=left start_x=17 runup=180ms avail=(84,99)
+[18:00:52] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(806.0,300.0) rope_above=False Δx=-17.0 wy=-1170.0
+[18:00:53] [climb] HOLD t=1s rise=224px（瞬时 +224） anchor=(806.0,300.0) rope_above=False Δx=-17.0 wy=-1282.0
+[18:00:54] [climb] HOLD t=2s rise=320px（瞬时 +320） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1378.0
+[18:00:54] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[18:00:54] [climb] TOP_HOLD 首段 1.10s（保持按住 ↑）
+[18:00:55] [climb] TOP_HOLD 1.11s 到位（平台 #19，y 稳定）→ VERIFY
+[18:00:55] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[18:00:55] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[18:00:55] [climb] 结束 ok=True
+[18:00:56] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[18:00:56] [climb] 开始 → 目标绳 world x=92 绳顶 y=-1838
+[18:00:56] [climb][C-409] 分档斜跳 tier=wide side=left start_x=8 runup=180ms avail=(84,6)
+[18:00:58] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(721.0,477.0) rope_above=False Δx=-152.0 wy=-1138.0
+[18:00:58] [climb] 掉落基准采样 3 帧 → start_wy=-1138.0（中位数）
+[18:00:59] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(721.0,477.0) rope_above=False Δx=-152.0 wy=-1234.0
+[18:00:59] [climb] 到顶（爬升 272px ≥ 绳长 310×0.85）→ TOP_HOLD
+[18:00:59] [climb] TOP_HOLD 首段 0.95s（保持按住 ↑）
+[18:01:00] [climb] 还没站上平台（平台 #None, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.25s）
+[18:01:01] [climb] 还没站上平台（平台 #18, 稳定=False）→ 再按住 ↑ 0.30s （第 2 次延长，总需 1.55s）
+[18:01:01] [climb] 还没站上平台（平台 #18, 稳定=False）→ 再按住 ↑ 0.30s （第 3 次延长，总需 1.85s）
+[18:01:02] [climb] TOP_HOLD 按住 ↑ 但 y 已 1.2s 不动（wy=-1474，rope_above=False）→ 提前 VERIFY
+[18:01:02] [climb] 结束 ok=False rise=272.0 platform=18
+[18:01:02] [pathfsm] 边失败 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11)：爬升失败（累计 4 次）→ 重规划
+[18:01:02] [pathfsm] 边 (19, 26, 'JUMP_CLIMB_ROPE_UP', 11) 连续失败 4 次 → 拉黑，改走其它路线
+[18:01:02] [pathfsm] 规划 #18→#26：5 步 CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:02] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[18:01:02] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[18:01:02] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[18:01:04] [climb] HOLD t=0s rise=160px（瞬时 +48） anchor=(763.5,472.0) rope_above=False Δx=106.0 wy=-1106.0
+[18:01:04] [climb] 掉落基准采样 3 帧 → start_wy=-1106.0（中位数）
+[18:01:04] [climb] 爬升中被怪撞落绳（rise=160→0px，残差 -90px）→ 无敌帧回 WALK 归位
+[18:01:04] [climb] WALK t=0s 残差=-44 wx=-12 目标=-56
+[18:01:04] [climb] WALK 已越出right台沿 13px（台内 54px）→ 向台内 left 80ms 退回（第 1/2 次）
+[18:01:04] [climb] WALK 期连续掉层（wy=-1058 vs 基线=-1474）→ 立刻止损
+[18:01:04] [climb] 中止 WALK/ALIGN 掉层
+[18:01:04] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 1 次）→ 重规划
+[18:01:04] [pathfsm] 规划 #17→#26：7 步 JUMP_LEFT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:04] [pathfsm] 临跳点已越出left台沿 9px（台内 232px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 1/2 次）
+[18:01:04] [pathfsm] 临跳点已越出left台沿 25px（台内 248px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 2/2 次）
+[18:01:05] [pathfsm] WALK 走廊微修（wx=-44，台=[-3,220]）→ 先向台内 right 60ms 防掉层
+[18:01:05] [pathfsm] 距left沿仅 23px < 28px → 跳过向外刹车，自然停稳 120ms
+[18:01:06] [pathfsm] 可行性延后起跳（brake：JUMP_LEFT 反向余速过大(vx=+122px/s)）
+[18:01:06] [pathfsm] 转身跳跃预压 left 50ms（上次走位 right）
+[18:01:07] [pathfsm] 已落到实体平台 #13 且站稳（0.43s）（wx=-44 wy=-866 残差=14px Y幅度=16px）→ 提前 VERIFY
+[18:01:07] [pathfsm] 边失败 (17, 16, 'JUMP_LEFT', None)：落点不符（期望 #16，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=16px）（累计 1 次）→ 重规划
+[18:01:07] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:08] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[18:01:08] [pathfsm] 起跳前刹车 right 69ms（残余横速 -151px/s 滑距=14.3px，纵向惯性，防起跳点偏移）
+[18:01:09] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-151px/s)）
+[18:01:10] [pathfsm] 边完成 13→14 (JUMP_UP)
+[18:01:10] [pathfsm] 离right沿仅 19px → 预压夹紧到 50ms（防转身走下台）
+[18:01:10] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:01:11] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-12 wy=-882 残差=3px Y幅度=16px）（累计 1 次）→ 重规划
+[18:01:11] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:11] [pathfsm] WALK 走廊微修（wx=4，台=[-310,6]）→ 先向台内 left 60ms 防掉层
+[18:01:12] [pathfsm] WALK 偏离原平台 #13 -> #10（持续 0.35s，x=4 目标=-151，连续第 1 次）→ 立即重规划
+[18:01:12] [pathfsm] 刚爬完就掉层（#13→#10，cur.y=-695 > from.y+40）→ 记为爬升落点误判第 1 次
+[18:01:12] [pathfsm] 规划 #9→#26：11 步 JUMP_LEFT | JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:14] [pathfsm] 落点偏差 JUMP_LEFT #9→#8 预期 [-67,-23]（landing_x=-45） 实际 wx=-140 偏差=-73px 起跳wx=-58 空中漂=-82（仅诊断）
+[18:01:14] [pathfsm] 边完成 9→8 (JUMP_LEFT)
+[18:01:14] [pathfsm] 落点是宽台（#8 宽 530px）→ 跳过泄速静置，直接走位
+[18:01:14] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-151，绳 x=-94）
+[18:01:14] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[18:01:14] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-179 runup=180ms avail=(196,294)
+[18:01:16] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(622.0,344.0) rope_above=False Δx=-14.0 wy=-754.0
+[18:01:17] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[18:01:17] [climb] TOP_HOLD 首段 1.00s（保持按住 ↑）
+[18:01:18] [climb] TOP_HOLD 1.01s 到位（平台 #13，y 稳定）→ VERIFY
+[18:01:18] [climb] 到平台后踏出：按住 left 0.12s（距台沿 202px）
+[18:01:18] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[18:01:18] [climb] 结束 ok=True
+[18:01:18] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[18:01:18] [pathfsm] 连续走位 2.6s → 自然松手 199ms 再继续
+[18:01:19] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[18:01:19] [pathfsm] 起跳前刹车 right 60ms（残余横速 -117px/s 滑距=8.5px，纵向惯性，防起跳点偏移）
+[18:01:19] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-117px/s)）
+[18:01:21] [pathfsm] 边完成 13→14 (JUMP_UP)
+[18:01:21] [pathfsm] 离right沿仅 19px → 预压夹紧到 50ms（防转身走下台）
+[18:01:21] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:01:22] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=16px）（累计 2 次）→ 重规划
+[18:01:22] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:24] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[18:01:24] [pathfsm] 起跳前刹车 right 60ms（残余横速 -113px/s 滑距=8.0px，纵向惯性，防起跳点偏移）
+[18:01:24] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-113px/s)）
+[18:01:25] [pathfsm] 边完成 13→14 (JUMP_UP)
+[18:01:25] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[18:01:27] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=16px）（累计 3 次）→ 重规划
+[18:01:27] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:27] [pathfsm] 起跳前刹车 right 60ms（残余横速 -87px/s 滑距=4.8px，纵向惯性，防起跳点偏移）
+[18:01:27] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-87px/s)）
+[18:01:28] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:01:28] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-140 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[18:01:28] [pathfsm] 规划 #13→#26：9 步 JUMP_RIGHT | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:29] [pathfsm] 起跳前刹车 right 60ms（残余横速 -44px/s 滑距=1.2px，转身反向，防起跳点偏移）
+[18:01:29] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:01:30] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:01:30] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=0px）（累计 1 次）→ 重规划
+[18:01:30] [pathfsm] 规划 #13→#26：9 步 JUMP_UP | JUMP_RIGHT | JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:31] [pathfsm] 同向连跳且横速已稳（-2px/s） → 停稳缩到 80ms
+[18:01:32] [pathfsm] 边完成 13→14 (JUMP_UP)
+[18:01:32] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[18:01:33] [pathfsm] 边失败 (14, 15, 'JUMP_RIGHT', None)：落点不符（期望 #15，实际 #13，已确认落地 0.30s）（wx=-60 wy=-866 残差=14px Y幅度=0px）（累计 4 次）→ 重规划
+[18:01:33] [pathfsm] 边 (14, 15, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[18:01:33] [pathfsm] 规划 #13→#26：11 步 CLIMB_ROPE_DOWN | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:33] [pathfsm] 下绳 #4 x=-94 → 按住 ↓（上限 2.4s）
+[18:01:36] [pathfsm] 下绳到时 → VERIFY 核对落点
+[18:01:36] [pathfsm] 边失败 (13, 8, 'CLIMB_ROPE_DOWN', 4)：落点不符（期望 #8，实际 #13，已确认落地 0.30s）（wx=-12 wy=-866 残差=13px Y幅度=0px）（累计 1 次）→ 重规划
+[18:01:36] [pathfsm] 规划 #13→#26：11 步 CLIMB_ROPE_DOWN | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:37] [pathfsm] 下绳 #4 x=-94 → 按住 ↓（上限 2.4s）
+[18:01:39] [pathfsm] 下绳到时 → VERIFY 核对落点
+[18:01:39] [pathfsm] 边失败 (13, 8, 'CLIMB_ROPE_DOWN', 4)：落点不符（期望 #8，实际 #13，已确认落地 0.30s）（wx=-76 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[18:01:39] [pathfsm] 规划 #13→#26：12 步 WALK_RIGHT_DROP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:40] [pathfsm] 走出边缘（x=36）→ VERIFY 核对落点
+[18:01:41] [pathfsm] 边失败 (13, 7, 'WALK_RIGHT_DROP', None)：落点不符（期望 #7，实际 #12，已确认落地 0.30s）（wx=52 wy=-818 残差=15px Y幅度=0px）（累计 1 次）→ 重规划
+[18:01:41] [pathfsm] 规划 #12→#26：12 步 WALK_LEFT_DROP | JUMP_LEFT | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:41] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[18:01:42] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[18:01:42] [pathfsm] 临跳点已越出left台沿 4px（台内 45px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 1/2 次）
+[18:01:42] [pathfsm] 临跳点已越出left台沿 4px（台内 45px）→ 禁止提交 JUMP_LEFT，先向台内 right 80ms 退回（第 2/2 次）
+[18:01:42] [pathfsm] 离left沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[18:01:42] [pathfsm] 转身跳跃预压 left 50ms（上次走位 right）
+[18:01:43] [pathfsm] 边完成 9→8 (JUMP_LEFT)
+[18:01:43] [pathfsm] 落点是宽台（#8 宽 530px）→ 跳过泄速静置，直接走位
+[18:01:44] [pathfsm] 近距/窄目标（dx=39px, 宽=54px）→ 预压压到 60ms
+[18:01:45] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[18:01:45] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=4 wy=-642 残差=7px Y幅度=16px）（累计 1 次）→ 重规划
+[18:01:45] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:45] [pathfsm] 近距/窄目标（dx=23px, 宽=54px）→ 预压压到 60ms
+[18:01:46] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[18:01:46] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=84 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[18:01:46] [pathfsm] 规划 #8→#26：10 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:01:47] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[18:01:47] [pathfsm] 起跳前刹车 right 71ms（残余横速 -156px/s 滑距=15.2px，转身反向，防起跳点偏移）
+[18:01:47] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-156px/s)）
+[18:01:47] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:01:48] [pathfsm] 已落到目标平台 #10 且站稳 0.30s（0.46s）（wx=4 wy=-722 残差=11px Y幅度=16px）→ 提前 VERIFY
+[18:01:48] [pathfsm] 落点偏差 JUMP_RIGHT #8→#10 预期 [41,85]（landing_x=63） 实际 wx=4 偏差=-37px 起跳wx=2 空中漂=+2（仅诊断）
+[18:01:48] [pathfsm] 边完成 8→10 (JUMP_RIGHT)
+[18:01:49] [pathfsm] 已落到目标平台 #11 且站稳 0.30s（0.51s）（wx=68 wy=-770 残差=9px Y幅度=0px）→ 提前 VERIFY
+[18:01:49] [pathfsm] 边完成 10→11 (JUMP_RIGHT)
+[18:01:49] [pathfsm] 刚在窄台 #10 落地 → 松键静置 180ms 泄速后再走位
+[18:01:50] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[18:01:50] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[18:01:50] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[18:01:51] [climb] HOLD t=0s rise=112px（瞬时 +112） anchor=(852.5,299.5) rope_above=False Δx=-18.0 wy=-882.0
+[18:01:52] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(852.5,299.5) rope_above=False Δx=-18.0 wy=-978.0
+[18:01:53] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[18:01:53] [climb] TOP_HOLD 首段 0.89s（保持按住 ↑）
+[18:01:53] [climb] TOP_HOLD 0.76s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[18:01:53] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[18:01:54] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[18:01:54] [climb] 结束 ok=True
+[18:01:54] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[18:01:54] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=32，绳 x=101）
+[18:01:54] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[18:01:54] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[18:01:56] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(860.0,304.5) rope_above=False Δx=-17.0 wy=-1122.0
+[18:01:57] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(839.5,342.0) rope_above=False Δx=-17.0 wy=-1218.0
+[18:01:58] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1330.0
+[18:01:59] [climb] 到顶（爬升 368px ≥ 绳长 422×0.85）→ TOP_HOLD
+[18:01:59] [climb] TOP_HOLD 首段 0.97s（保持按住 ↑）
+[18:02:00] [climb] 还没站上平台（平台 #19, 稳定=False）→ 再按住 ↑ 0.30s （第 1 次延长，总需 1.27s）
+[18:02:00] [climb] TOP_HOLD 1.27s 到位（平台 #19，y 稳定）→ VERIFY
+[18:02:00] [climb] 到平台后踏出：按住 left 0.12s（距台沿 96px）
+[18:02:00] [climb] 连续 2 帧已在平台 #19（0.05s）→ 提前结束观察
+[18:02:00] [climb] 结束 ok=True
+[18:02:01] [pathfsm] 边完成 17→19 (JUMP_CLIMB_ROPE_UP)
+[18:02:02] [pathfsm] 边失败 (19, 18, 'JUMP_LEFT', None)：落点不符（期望 #18，实际 #15，已确认落地 0.30s）（wx=-92 wy=-978 残差=6px Y幅度=16px）（累计 1 次）→ 重规划
+[18:02:02] [pathfsm] 规划 #15→#26：7 步 JUMP_RIGHT | JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:02] [pathfsm] 窄台脉冲逼近（残差 -13，点按 80ms + 停稳 80ms）
+[18:02:03] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[18:02:04] [pathfsm] 已落到目标平台 #16 且站稳 0.30s（0.48s）（wx=-44 wy=-1026 残差=6px Y幅度=16px）→ 提前 VERIFY
+[18:02:04] [pathfsm] 边完成 15→16 (JUMP_RIGHT)
+[18:02:04] [pathfsm] 刚在窄台 #15 落地 → 松键静置 180ms 泄速后再走位
+[18:02:04] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[18:02:04] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[18:02:04] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[18:02:04] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(695.0,423.5) rope_above=False Δx=-1.0 wy=-1026.0
+[18:02:05] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(696.0,335.0) rope_above=False Δx=-17.0 wy=-1186.0
+[18:02:06] [climb] HOLD t=2s rise=256px（瞬时 +256） anchor=(696.0,335.0) rope_above=False Δx=-17.0 wy=-1282.0
+[18:02:07] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[18:02:07] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[18:02:08] [climb] TOP_HOLD 1.06s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[18:02:08] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[18:02:08] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[18:02:08] [climb] 结束 ok=True
+[18:02:08] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[18:02:08] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[18:02:08] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[18:02:08] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[18:02:10] [climb] HOLD t=0s rise=160px（瞬时 +0） anchor=(758.5,531.5) rope_above=False Δx=90.0 wy=-1058.0
+[18:02:10] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[18:02:10] [climb] 爬升中被怪撞落绳（rise=160→-16px，残差 -74px）→ 无敌帧回 WALK 归位
+[18:02:10] [climb] WALK t=0s 残差=-12 wx=-44 目标=-56
+[18:02:10] [climb] 窄台脉冲逼近 left 54ms（残差 -12）
+[18:02:10] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1474）→ 立刻止损
+[18:02:10] [climb] 中止 WALK/ALIGN 掉层
+[18:02:10] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 2 次）→ 重规划
+[18:02:10] [pathfsm] 规划 #16→#26：6 步 JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:10] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[18:02:10] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[18:02:10] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[18:02:11] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(695.0,497.5) rope_above=False Δx=-17.0 wy=-1042.0
+[18:02:12] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(689.0,382.5) rope_above=False Δx=-17.0 wy=-1186.0
+[18:02:13] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(689.0,382.5) rope_above=False Δx=-17.0 wy=-1298.0
+[18:02:13] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[18:02:13] [climb] TOP_HOLD 首段 0.97s（保持按住 ↑）
+[18:02:14] [climb] TOP_HOLD 0.99s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[18:02:14] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[18:02:14] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[18:02:14] [climb] 结束 ok=True
+[18:02:15] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[18:02:15] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[18:02:15] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[18:02:15] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[18:02:16] [climb] HOLD t=0s rise=160px（瞬时 -16） anchor=(732.5,514.0) rope_above=False Δx=74.0 wy=-1042.0
+[18:02:16] [climb] 掉落基准采样 3 帧 → start_wy=-1042.0（中位数）
+[18:02:17] [climb] 爬升中被怪撞落绳（rise=160→-32px，残差 -58px）→ 无敌帧回 WALK 归位
+[18:02:17] [climb] WALK t=0s 残差=-12 wx=-44 目标=-56
+[18:02:17] [climb] 窄台脉冲逼近 left 54ms（残差 -12）
+[18:02:17] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1474）→ 立刻止损
+[18:02:17] [climb] 中止 WALK/ALIGN 掉层
+[18:02:17] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 3 次）→ 重规划
+[18:02:17] [pathfsm] 规划 #16→#26：6 步 JUMP_CLIMB_ROPE_UP | CLIMB_ROPE_UP | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:17] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-102，绳 x=-43）
+[18:02:17] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[18:02:17] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[18:02:17] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(690.0,475.5) rope_above=False Δx=-17.0 wy=-1026.0
+[18:02:18] [climb] HOLD t=1s rise=160px（瞬时 +160） anchor=(686.0,474.5) rope_above=False Δx=-17.0 wy=-1186.0
+[18:02:19] [climb] HOLD t=2s rise=272px（瞬时 +272） anchor=(None,None) rope_above=None Δx=-17.0 wy=-1298.0
+[18:02:20] [climb] 到顶（爬升 352px ≥ 绳长 397×0.85）→ TOP_HOLD
+[18:02:20] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[18:02:21] [climb] TOP_HOLD 1.06s 有符号区间到位（平台 #18，feet_wy=-1436 ∈ [-1466,-1434]）→ VERIFY
+[18:02:21] [climb] 到平台后踏出：按住 left 0.00s（距台沿 6px，太贴沿 → 跳过踏出）
+[18:02:21] [climb] 连续 2 帧已在平台 #18（0.05s）→ 提前结束观察
+[18:02:21] [climb] 结束 ok=True
+[18:02:21] [pathfsm] 边完成 16→18 (JUMP_CLIMB_ROPE_UP)
+[18:02:21] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-162，绳 x=-102）
+[18:02:21] [climb] 开始 → 目标绳 world x=-102 绳顶 y=-1540
+[18:02:21] [climb][C-409] 分档斜跳 tier=narrow side=right start_x=-35 runup=85ms avail=(0,57)
+[18:02:23] [climb] HOLD t=0s rise=160px（瞬时 +0） anchor=(763.5,539.0) rope_above=False Δx=90.0 wy=-1058.0
+[18:02:23] [climb] 掉落基准采样 3 帧 → start_wy=-1058.0（中位数）
+[18:02:23] [climb] 爬升中被怪撞落绳（rise=160→-16px，残差 -74px）→ 无敌帧回 WALK 归位
+[18:02:23] [climb] WALK t=0s 残差=-12 wx=-44 目标=-56
+[18:02:23] [climb] 窄台脉冲逼近 left 54ms（残差 -12）
+[18:02:23] [climb] WALK 期连续掉层（wy=-1026 vs 基线=-1474）→ 立刻止损
+[18:02:23] [climb] 中止 WALK/ALIGN 掉层
+[18:02:23] [pathfsm] 边失败 (18, 20, 'CLIMB_ROPE_UP', 9)：爬升失败（累计 4 次）→ 重规划
+[18:02:23] [pathfsm] 边 (18, 20, 'CLIMB_ROPE_UP', 9) 连续失败 4 次 → 拉黑，改走其它路线
+[18:02:23] [pathfsm] 规划 #16→#26：7 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:23] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-55，绳 x=-43）
+[18:02:23] [climb] 开始 → 目标绳 world x=-43 绳顶 y=-1440
+[18:02:23] [climb][C-409] 正下方直抓 |Δx|≤14px → TIER_DIRECT
+[18:02:24] [climb] HOLD t=0s rise=16px（瞬时 +16） anchor=(695.0,497.5) rope_above=False Δx=-17.0 wy=-1042.0
+[18:02:25] [climb] HOLD t=1s rise=96px（瞬时 -48） anchor=(659.0,503.0) rope_above=False Δx=-33.0 wy=-978.0
+[18:02:25] [climb] 中止 分档斜跳掉层
+[18:02:25] [pathfsm] 边失败 (16, 18, 'JUMP_CLIMB_ROPE_UP', 6)：爬升失败（累计 2 次）→ 重规划
+[18:02:25] [pathfsm] 规划 #15→#26：9 步 JUMP_RIGHT_DROP | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:25] [pathfsm] 离right沿仅 12px → 预压夹紧到 50ms（防转身走下台）
+[18:02:26] [pathfsm] 边失败 (15, 10, 'JUMP_RIGHT_DROP', None)：落点不符（期望 #10，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=16px）（累计 1 次）→ 重规划
+[18:02:26] [pathfsm] 规划 #13→#26：11 步 WALK_RIGHT_DROP | JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:27] [pathfsm] 走出边缘（x=36）→ VERIFY 核对落点
+[18:02:27] [pathfsm] 边失败 (13, 7, 'WALK_RIGHT_DROP', None)：落点不符（期望 #7，实际 #12，已确认落地 0.30s）（wx=52 wy=-818 残差=15px Y幅度=0px）（累计 2 次）→ 重规划
+[18:02:27] [pathfsm] 规划 #12→#26：10 步 WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:28] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[18:02:29] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[18:02:29] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[18:02:29] [pathfsm] 离right沿仅 13px → 预压夹紧到 50ms（防转身走下台）
+[18:02:30] [pathfsm] 已落到实体平台 #8 且站稳（0.33s）（wx=36 wy=-642 残差=7px Y幅度=0px）→ 提前 VERIFY
+[18:02:30] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=36 wy=-642 残差=7px Y幅度=0px）（累计 2 次）→ 重规划
+[18:02:30] [pathfsm] 规划 #8→#26：9 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:30] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[18:02:30] [pathfsm] 转身跳跃预压 right 55ms（上次走位 left）
+[18:02:31] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[18:02:31] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=100 wy=-642 残差=7px Y幅度=16px）（累计 3 次）→ 重规划
+[18:02:31] [pathfsm] 规划 #8→#26：9 步 JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:33] [pathfsm] 临跳点过冲反转 1 次（残差 +4px，台沿余量 200px）→ 停止修正，直接提交下一步动作
+[18:02:33] [pathfsm] 起跳前刹车 right 60ms（残余横速 -50px/s 滑距=1.6px，转身反向，防起跳点偏移）
+[18:02:33] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-50px/s)）
+[18:02:33] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:02:34] [pathfsm][C-410] 过顶点落回源台 #8 → 提前转 VERIFY
+[18:02:34] [pathfsm] 边失败 (8, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=52 wy=-642 残差=7px Y幅度=16px）（累计 4 次）→ 重规划
+[18:02:34] [pathfsm] 边 (8, 10, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[18:02:34] [pathfsm] 规划 #8→#26：12 步 JUMP_CLIMB_ROPE_UP | JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:35] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=-151，绳 x=-94）
+[18:02:35] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[18:02:35] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[18:02:37] [climb] HOLD t=0s rise=48px（瞬时 +32） anchor=(670.5,338.5) rope_above=False Δx=-14.0 wy=-674.0
+[18:02:38] [climb] HOLD t=1s rise=144px（瞬时 +144） anchor=(655.0,361.0) rope_above=False Δx=-14.0 wy=-786.0
+[18:02:38] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[18:02:38] [climb] TOP_HOLD 首段 1.12s（保持按住 ↑）
+[18:02:39] [climb] TOP_HOLD 1.14s 到位（平台 #13，y 稳定）→ VERIFY
+[18:02:40] [climb] 到平台后踏出：按住 left 0.12s（距台沿 202px）
+[18:02:40] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[18:02:40] [climb] 结束 ok=True
+[18:02:40] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[18:02:40] [pathfsm] 起跳前刹车 right 60ms（残余横速 -88px/s 滑距=4.8px，纵向惯性，防起跳点偏移）
+[18:02:40] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-88px/s)）
+[18:02:42] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-140 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[18:02:42] [pathfsm] 规划 #13→#26：11 步 JUMP_RIGHT | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:43] [pathfsm] 起跳前刹车 right 60ms（残余横速 -127px/s 滑距=10.1px，转身反向，防起跳点偏移）
+[18:02:43] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-127px/s)）
+[18:02:43] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:02:44] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:02:44] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-60 wy=-866 残差=14px Y幅度=16px）（累计 2 次）→ 重规划
+[18:02:44] [pathfsm] 规划 #13→#26：11 步 JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:46] [pathfsm] 临跳点过冲反转 1 次（残差 +3px，台沿余量 146px）→ 停止修正，直接提交下一步动作
+[18:02:46] [pathfsm] 起跳前刹车 right 60ms（残余横速 -128px/s 滑距=10.2px，纵向惯性，防起跳点偏移）
+[18:02:46] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-128px/s)）
+[18:02:47] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:02:47] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-220 wy=-866 残差=14px Y幅度=16px）（累计 3 次）→ 重规划
+[18:02:47] [pathfsm] 规划 #13→#26：11 步 JUMP_RIGHT | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:47] [pathfsm] 起跳前刹车 right 60ms（残余横速 -103px/s 滑距=6.6px，转身反向，防起跳点偏移）
+[18:02:47] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-103px/s)）
+[18:02:47] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:02:48] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:02:48] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=0px）（累计 3 次）→ 重规划
+[18:02:48] [pathfsm] 规划 #13→#26：11 步 JUMP_UP | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:49] [pathfsm] 起跳前刹车 right 60ms（残余横速 -93px/s 滑距=5.4px，纵向惯性，防起跳点偏移）
+[18:02:49] [pathfsm] 可行性延后起跳（brake：JUMP_UP 横向余速未刹停(vx=-93px/s)）
+[18:02:50] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:02:50] [pathfsm] 边失败 (13, 14, 'JUMP_UP', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-156 wy=-866 残差=14px Y幅度=16px）（累计 4 次）→ 重规划
+[18:02:50] [pathfsm] 边 (13, 14, 'JUMP_UP', None) 连续失败 4 次 → 拉黑，改走其它路线
+[18:02:50] [pathfsm] 规划 #13→#26：11 步 JUMP_RIGHT | JUMP_RIGHT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:51] [pathfsm] 起跳前刹车 right 60ms（残余横速 -122px/s 滑距=9.4px，转身反向，防起跳点偏移）
+[18:02:51] [pathfsm] 可行性延后起跳（brake：JUMP_RIGHT 反向余速过大(vx=-122px/s)）
+[18:02:51] [pathfsm] 转身跳跃预压 right 50ms（上次走位 left）
+[18:02:52] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:02:52] [pathfsm] 边失败 (13, 14, 'JUMP_RIGHT', None)：落点不符（期望 #14，实际 #13，已确认落地 0.30s）（wx=-124 wy=-866 残差=14px Y幅度=16px）（累计 4 次）→ 重规划
+[18:02:52] [pathfsm] 边 (13, 14, 'JUMP_RIGHT', None) 连续失败 4 次 → 拉黑，改走其它路线
+[18:02:52] [pathfsm] 规划 #13→#26：11 步 JUMP_RIGHT | WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:54] [pathfsm] 边完成 13→12 (JUMP_RIGHT)
+[18:02:55] [pathfsm] 走出边缘（x=-28）→ VERIFY 核对落点
+[18:02:56] [pathfsm] 边完成 12→9 (WALK_LEFT_DROP)
+[18:02:56] [pathfsm] 窄台脉冲逼近（残差 +15，点按 80ms + 停稳 80ms）
+[18:02:56] [pathfsm] 离right沿仅 13px → 预压夹紧到 50ms（防转身走下台）
+[18:02:57] [pathfsm] 已落到实体平台 #8 且站稳（0.33s）（wx=-12 wy=-642 残差=7px Y幅度=16px）→ 提前 VERIFY
+[18:02:57] [pathfsm] 边失败 (9, 10, 'JUMP_RIGHT', None)：落点不符（期望 #10，实际 #8，已确认落地 0.30s）（wx=-12 wy=-642 残差=7px Y幅度=16px）（累计 2 次）→ 重规划
+[18:02:57] [pathfsm] 规划 #8→#26：12 步 JUMP_CLIMB_ROPE_UP | JUMP_RIGHT | WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_LEFT | CLIMB_ROPE_UP | JUMP_RIGHT | CLIMB_LADDER_UP | JUMP_RIGHT
+[18:02:57] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-50，绳 x=-94）
+[18:02:57] [climb] 开始 → 目标绳 world x=-94 绳顶 y=-840
+[18:02:57] [climb][C-409] 分档斜跳 tier=wide side=right start_x=-9 runup=180ms avail=(196,294)
+[18:02:59] [climb] HOLD t=0s rise=48px（瞬时 +48） anchor=(673.0,345.0) rope_above=False Δx=2.0 wy=-690.0
+[18:03:00] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=-179 runup=300ms
+[18:03:02] [climb] HOLD t=0s rise=64px（瞬时 +48） anchor=(649.0,337.5) rope_above=False Δx=18.0 wy=-690.0
+[18:03:02] [climb][C-409] 未抓牢换侧重试 #2/3 tier=wide side=right start_x=-39 runup=220ms
+[18:03:04] [climb] HOLD t=0s rise=64px（瞬时 +64） anchor=(661.5,341.5) rope_above=False Δx=-14.0 wy=-706.0
+[18:03:05] [climb] 到顶（爬升 176px ≥ 绳长 195×0.85）→ TOP_HOLD
+[18:03:05] [climb] TOP_HOLD 首段 0.99s（保持按住 ↑）
+[18:03:06] [climb] TOP_HOLD 1.01s 有符号区间到位（平台 #13，feet_wy=-844 ∈ [-866,-834]）→ VERIFY
+[18:03:06] [climb] 到平台后踏出：按住 right 0.12s（距台沿 178px）
+[18:03:06] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[18:03:06] [climb] 结束 ok=True
+[18:03:06] [pathfsm] 边完成 8→13 (JUMP_CLIMB_ROPE_UP)
+[18:03:08] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:03:09] [pathfsm] 边失败 (13, 12, 'JUMP_RIGHT', None)：落点不符（期望 #12，实际 #13，已确认落地 0.30s）（wx=-12 wy=-866 残差=13px Y幅度=0px）（累计 1 次）→ 重规划
+[18:03:09] [pathfsm] 规划 #13→#26：7 步 JUMP_RIGHT | WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:03:09] [pathfsm] 离right沿仅 18px → 预压夹紧到 50ms（防转身走下台）
+[18:03:09] [pathfsm][C-410] 过顶点落回源台 #13 → 提前转 VERIFY
+[18:03:10] [pathfsm] 边失败 (13, 12, 'JUMP_RIGHT', None)：落点不符（期望 #12，实际 #13，已确认落地 0.30s）（wx=-44 wy=-866 残差=14px Y幅度=0px）（累计 2 次）→ 重规划
+[18:03:10] [pathfsm] 规划 #13→#26：7 步 JUMP_RIGHT | WALK_LEFT_DROP | JUMP_RIGHT | JUMP_RIGHT | CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:03:11] [pathfsm] 落点已提前抵达后续平台 #11（跳过 #12）→ 直接重规划
+[18:03:11] [pathfsm] 规划 #11→#26：3 步 CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[18:03:11] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=101，绳 x=150）
+[18:03:11] [climb] 开始 → 目标绳 world x=150 绳顶 y=-1026
+[18:03:11] [climb][C-409] 分档斜跳 tier=wide side=left start_x=66 runup=120ms avail=(74,0)
+[18:03:13] [climb] HOLD t=0s rise=96px（瞬时 +96） anchor=(859.5,352.0) rope_above=False Δx=-18.0 wy=-866.0
+[18:03:14] [climb] HOLD t=1s rise=208px（瞬时 +208） anchor=(859.5,352.0) rope_above=False Δx=-18.0 wy=-978.0
+[18:03:14] [climb] 到顶（爬升 240px ≥ 绳长 281×0.85）→ TOP_HOLD
+[18:03:14] [climb] TOP_HOLD 首段 1.04s（保持按住 ↑）
+[18:03:15] [climb] TOP_HOLD 0.76s 有符号区间到位（平台 #17，feet_wy=-1020 ∈ [-1052,-1020]）→ VERIFY
+[18:03:15] [climb] 到平台后踏出：按住 left 0.12s（距台沿 135px）
+[18:03:15] [climb] 连续 2 帧已在平台 #17（0.05s）→ 提前结束观察
+[18:03:15] [climb] 结束 ok=True
+[18:03:15] [pathfsm] 边完成 11→17 (CLIMB_ROPE_UP)
+[18:03:15] [pathfsm] 爬绳前注入踏出方向 hint=left（下一条边触发点 x=92，绳 x=101）
+[18:03:15] [climb] 开始 → 目标绳 world x=101 绳顶 y=-1483
+[18:03:15] [climb][C-409] 分档斜跳 tier=wide side=right start_x=186 runup=180ms avail=(84,99)
+[18:03:18] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(None,None) rope_above=None Δx=63.0 wy=-1058.0
+[18:03:18] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=left start_x=17 runup=300ms

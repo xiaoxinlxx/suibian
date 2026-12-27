@@ -1,0 +1,74 @@
+[13:28:57] [寻路] 目标地图：211040000 (结冰的平原Ⅱ)  串口=COM3@921600  UVC=0
+[13:28:59] [帧源] 首帧自动定位游戏框 crop=(347, 167, 1227, 767) → 还原 1366x768
+[13:29:02] [寻路] 视觉识别当前地图：211000000 (冰峰雪域)
+[13:29:02] [寻路] 规划完成（共 4 跳）：211000000(冰峰雪域) -> 211010000(冰面Ⅰ) -> 211020000(冰面Ⅱ) -> 211030000(结冰的平原Ⅰ) -> 211040000(结冰的平原Ⅱ)
+[13:29:02] [debug] 可视化线程启动 preview=True video=None
+[13:29:02] [人物YOLO] 已加载 best.onnx provider=CPUExecutionProvider
+[13:29:02] [巡游] 载入地图 211000000(冰峰雪域) 平台=52 梯绳=8 NPC排斥=21 feet_offset=38.0 x_offset=0.0
+[13:29:02] [debug] 预览窗口 820x461（图像 1:1；要更小就调 --debug-scale） + 拓扑窗 520x290
+[13:29:02] [debug] 2 个预览窗口已设为不抢焦点（WS_EX_NOACTIVATE）
+[13:29:03] [巡游] 跳#1/4: 211000000(冰峰雪域) P7 -> 门east00@X=1588 -> 211010000(冰面Ⅰ)
+[13:29:04] [门] 对齐完成 wx=1590.0 target_x=1588 portal_x=1588 (第1次按UP)
+[13:29:07] [切图] 211000000 -> 211010000(冰面Ⅰ) via=canvas_match score=0.93
+[13:29:07] [巡游] 载入地图 211010000(冰面Ⅰ) 平台=3 梯绳=4 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[13:29:07] [巡游] 跳#2/4: 211010000(冰面Ⅰ) P1 -> 门east00@X=1901 -> 211020000(冰面Ⅱ)
+[13:29:35] [门] 对齐完成 wx=1894.0 target_x=1901 portal_x=1901 (第1次按UP)
+[13:29:37] [切图] 211010000 -> 211020000(冰面Ⅱ) via=canvas_match score=0.94
+[13:29:37] [巡游] 载入地图 211020000(冰面Ⅱ) 平台=3 梯绳=4 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[13:29:37] [巡游] 跳#3/4: 211020000(冰面Ⅱ) P1 -> 门east00@X=3276 -> 211030000(结冰的平原Ⅰ)
+[13:30:03] [门] 对齐完成 wx=3266.0 target_x=3276 portal_x=3276 (第1次按UP)
+[13:30:09] [门] 对齐完成 wx=3266.0 target_x=3276 portal_x=3276 (第2次按UP)
+[13:30:11] [切图] 211020000 -> 211030000(结冰的平原Ⅰ) via=canvas_match score=0.94
+[13:30:11] [巡游] 载入地图 211030000(结冰的平原Ⅰ) 平台=5 梯绳=5 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[13:30:11] [巡游] 跳#4/4: 211030000(结冰的平原Ⅰ) P1 -> 门east00@X=1902 -> 211040000(结冰的平原Ⅱ)
+[13:30:35] [门] 对齐完成 wx=1898.0 target_x=1902 portal_x=1902 (第1次按UP)
+[13:30:38] [切图] 211030000 -> 211040000(结冰的平原Ⅱ) via=canvas_match score=0.94
+[13:30:38] [巡游] 载入地图 211040000(结冰的平原Ⅱ) 平台=14 梯绳=11 NPC排斥=1 feet_offset=38.0 x_offset=0.0
+[13:30:38] [巡游] 已抵达目标地图 211040000，开始登顶/寻路至 P13（当前 P1）
+[13:30:38] [pathfsm] 启动 → 目标平台 #13
+[13:30:38] [pathfsm] 规划 #1→#13：3 步 JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP | JUMP_CLIMB_ROPE_UP
+[13:30:41] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-457，绳 x=-683）
+[13:30:41] [climb] 开始 → 目标绳 world x=-683 绳顶 y=-275
+[13:30:41] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-768 runup=139ms avail=(327,2773)
+[13:30:43] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(221.5,417.5) rope_above=False Δx=-87.0 wy=-1.0
+[13:30:43] [climb][C-409] 未抓牢换侧重试 #1/3 tier=wide side=right start_x=-598 runup=259ms
+[13:30:46] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(353.5,328.5) rope_above=False Δx=-23.0 wy=-113.0
+[13:30:47] [climb] 掉落基准采样 3 帧 → start_wy=-113.0（中位数）
+[13:30:47] [climb] HOLD t=1s rise=112px（瞬时 +112） anchor=(353.5,328.5) rope_above=True Δx=-23.0 wy=-225.0
+[13:30:48] [climb] 到顶（有符号高度区间 feet_wy=-283 ∈ [-301,-269]，平台 #2）→ TOP_HOLD
+[13:30:48] [climb] TOP_HOLD 首段 1.01s（保持按住 ↑）
+[13:30:49] [climb] TOP_HOLD 0.46s 有符号区间到位（平台 #2，feet_wy=-283 ∈ [-301,-269]）→ VERIFY
+[13:30:49] [climb] 到平台后踏出：按住 right 0.12s（距台沿 777px）
+[13:30:49] [climb] 连续 2 帧已在平台 #2（0.05s）→ 提前结束观察
+[13:30:49] [climb] 结束 ok=True
+[13:30:49] [pathfsm] 边完成 1→2 (JUMP_CLIMB_ROPE_UP)
+[13:30:52] [pathfsm] 爬绳前注入踏出方向 hint=right（下一条边触发点 x=-8，绳 x=-457）
+[13:30:52] [climb] 开始 → 目标绳 world x=-457 绳顶 y=-575
+[13:30:52] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-542 runup=139ms avail=(321,508)
+[13:30:53] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(539.5,299.5) rope_above=True Δx=-9.0 wy=-433.0
+[13:30:53] [climb] 掉落基准采样 3 帧 → start_wy=-433.0（中位数）
+[13:30:54] [climb] HOLD t=1s rise=112px（瞬时 +112） anchor=(539.5,299.5) rope_above=False Δx=-9.0 wy=-545.0
+[13:30:55] [climb] 到顶（有符号高度区间 feet_wy=-571 ∈ [-601,-569]，平台 #9）→ TOP_HOLD
+[13:30:55] [climb] TOP_HOLD 首段 0.99s（保持按住 ↑）
+[13:30:55] [climb] TOP_HOLD 0.46s 有符号区间到位（平台 #9，feet_wy=-587 ∈ [-601,-569]）→ VERIFY
+[13:30:55] [climb] 到平台后踏出：按住 right 0.12s（距台沿 627px）
+[13:30:56] [climb] 连续 2 帧已在平台 #9（0.05s）→ 提前结束观察
+[13:30:56] [climb] 结束 ok=True
+[13:30:56] [pathfsm] 边完成 2→9 (JUMP_CLIMB_ROPE_UP)
+[13:30:59] [pathfsm] 连续走位 2.6s → 自然松手 163ms 再继续
+[13:30:59] [climb] 开始 → 目标绳 world x=-8 绳顶 y=-755
+[13:30:59] [climb][C-409] 分档斜跳 tier=wide side=left start_x=-93 runup=139ms avail=(500,149)
+[13:31:01] [climb] HOLD t=0s rise=0px（瞬时 +0） anchor=(741.5,299.0) rope_above=False Δx=-10.0 wy=-737.0
+[13:31:01] [climb] 掉落基准采样 3 帧 → start_wy=-737.0（中位数）
+[13:31:02] [climb] 到顶（有符号高度区间 feet_wy=-763 ∈ [-781,-749]，平台 #13）→ TOP_HOLD
+[13:31:02] [climb] TOP_HOLD 首段 1.03s（保持按住 ↑）
+[13:31:02] [climb] TOP_HOLD 0.45s 有符号区间到位（平台 #13，feet_wy=-763 ∈ [-781,-749]）→ VERIFY
+[13:31:02] [climb] 到平台后踏出：按住 right 0.12s（距台沿 629px）
+[13:31:02] [climb] 连续 2 帧已在平台 #13（0.05s）→ 提前结束观察
+[13:31:02] [climb] 结束 ok=True
+[13:31:03] [pathfsm] 边完成 9→13 (JUMP_CLIMB_ROPE_UP)
+[13:31:03] [pathfsm] 结束 ok=True 步数=3 重规划=1 偏离=0 脱困=0 快速失败=0 落点偏差=0 tick 最大=1.08ms
+[13:31:03] [巡游] 目标平台到达完成！地图=211040000 P13（当前 P13）
+[13:31:03] [pathfsm] 中止 退出清理
+[13:31:03] [debug] 可视化线程结束 frames=2355 topo_frames=2355 dropped=11
+[13:31:03] [寻路][汇总] {"home_map": 211000000, "planned_maps": [211000000, 211010000, 211020000, 211030000, 211040000], "visited_maps": [211000000, 211010000, 211020000, 211030000, 211040000], "unique_visited": 5, "returned_home": false, "hop_ok": 4, "hop_fail": 0, "yolo_hits": 756, "loc_stats": {}, "jsonl": "C:\\Users\\admin\\Desktop\\TLZ\\The_Hand_of_the_Discussion_Group\\logs\\navigate_20261225_132857.jsonl", "final_target_pid": 13, "final_arrived": true, "arrived_destination": true, "destination_map": 211040000}
