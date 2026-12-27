@@ -211,6 +211,116 @@ class AsyncYoloWorker(threading.Thread):
                         pass
 
 
+# ---------------- P2.5 (C-456) 异步平台探测线程 ----------------
+class AsyncProbeWorker(threading.Thread):
+    """后台低频脚下平台扫图线程（覆盖式单槽 + 4 Hz 节流），彻底消除主循环 12~34ms probe 尖刺。"""
+
+    def __init__(self, *, max_hz: float = 4.0, probe_fn=None, log=print):
+        super().__init__(daemon=True, name="probe_async")
+        self.max_hz = max(0.5, float(max_hz or 4.0))
+        self._min_interval = 1.0 / self.max_hz
+        self._probe_fn = probe_fn if callable(probe_fn) else probe_platform
+        self.log = log
+        self._stopped = threading.Event()
+        self._paused_evt = threading.Event()
+        self._resume_evt = threading.Event()
+        self._resume_evt.set()
+        self._slot_lock = threading.Lock()
+        self._slot_frame = None
+        self._slot_anchor = None
+        self._slot_evt = threading.Event()
+        self._res_lock = threading.Lock()
+        self._res_seq: int = 0
+        self._res_span = None
+        self._res_ts: float = 0.0
+        self._res_ms: float = 0.0
+        self.probed_frames: int = 0
+        self.dropped_frames: int = 0
+
+    def submit(self, frame, anchor) -> None:
+        """非阻塞覆盖写入最新 (frame, anchor)（<0.01ms）。"""
+        if frame is None or anchor is None or self._stopped.is_set() or self._paused_evt.is_set():
+            return
+        with self._slot_lock:
+            if self._slot_frame is not None:
+                self.dropped_frames += 1
+            self._slot_frame = frame
+            self._slot_anchor = anchor
+        self._slot_evt.set()
+
+    def poll(self, last_seq: int):
+        """非阻塞读取最新完成的 probe 结果；无更新返回 None。"""
+        with self._res_lock:
+            if self._res_seq <= last_seq:
+                return None
+            return (self._res_seq, self._res_span, self._res_ts, self._res_ms)
+
+    def set_paused(self, paused: bool) -> None:
+        if paused:
+            self._paused_evt.set()
+            self._resume_evt.clear()
+            with self._slot_lock:
+                self._slot_frame = None
+                self._slot_anchor = None
+            self._slot_evt.clear()
+        else:
+            self._paused_evt.clear()
+            self._resume_evt.set()
+
+    def stop(self) -> None:
+        self._stopped.set()
+        self._resume_evt.set()
+        self._slot_evt.set()
+
+    def run(self) -> None:
+        try:
+            cv2.setNumThreads(1)
+        except Exception:
+            pass
+        last_start = 0.0
+        err_logged = False
+        while not self._stopped.is_set():
+            if self._paused_evt.is_set():
+                self._resume_evt.wait(0.05)
+                continue
+            if not self._slot_evt.wait(0.05):
+                continue
+            if self._stopped.is_set() or self._paused_evt.is_set():
+                continue
+            if last_start > 0.0:
+                rem = self._min_interval - (time.perf_counter() - last_start)
+                if rem > 0.001:
+                    self._stopped.wait(rem)
+                    if self._stopped.is_set() or self._paused_evt.is_set():
+                        continue
+            with self._slot_lock:
+                frame = self._slot_frame
+                anchor = self._slot_anchor
+                self._slot_frame = None
+                self._slot_anchor = None
+                self._slot_evt.clear()
+            if frame is None or anchor is None:
+                continue
+            last_start = time.perf_counter()
+            try:
+                ps = self._probe_fn(frame, anchor)
+                done = time.perf_counter()
+                dt_ms = (done - last_start) * 1000.0
+                with self._res_lock:
+                    self._res_seq += 1
+                    self._res_span = ps
+                    self._res_ts = done
+                    self._res_ms = dt_ms
+                self.probed_frames += 1
+            except Exception as exc:  # noqa: BLE001
+                if not err_logged:
+                    err_logged = True
+                    try:
+                        self.log(f"[probe_async] 异步平台探测异常（已捕获）：{exc}")
+                    except Exception:
+                        pass
+
+
 # ---------------- 视觉线程 ----------------
 class VisionWorker(threading.Thread):
     def __init__(self, window: WindowManager, locator: MinimapLocator, detector: YoloDetector,
@@ -230,7 +340,9 @@ class VisionWorker(threading.Thread):
                  facing_cfg: Optional[dict] = None,
                  async_yolo: bool = True,
                  yolo_max_hz: float = 15.0,
-                 yolo_stale_sec: float = 0.45):
+                 yolo_stale_sec: float = 0.45,
+                 async_probe: bool = True,
+                 probe_max_hz: float = 4.0):
         super().__init__(daemon=True, name="vision")
         # C-180：OpenCV 默认会开满所有核（matchTemplate 内部并行），与 ONNX Runtime
         # 的 YOLO CPU 推理抢核，实测视觉线程 P95 从 40ms 掉到 60ms+。
@@ -249,6 +361,11 @@ class VisionWorker(threading.Thread):
         self.yolo_stale_sec = max(0.10, float(yolo_stale_sec or 0.45))
         self._yolo_worker: Optional[AsyncYoloWorker] = None
         self._yolo_seq: int = 0
+        self.async_probe = bool(async_probe)
+        self.probe_max_hz = max(0.5, float(probe_max_hz or 4.0))
+        self._probe_worker: Optional[AsyncProbeWorker] = None
+        self._probe_seq: int = 0
+        self._cached_ps = None
         self.interval = 1.0 / max(5.0, capture_fps)
         self.log = log
         self.frame_source = frame_source      # 可选：() -> BGR frame（录像回放/测试用）
@@ -768,12 +885,12 @@ class VisionWorker(threading.Thread):
         else:
             self._paused_evt.clear()
             self._resume_evt.set()
-        _yw = getattr(self, "_yolo_worker", None)
-        if _yw is not None:
-            try:
-                _yw.set_paused(bool(paused))
-            except Exception:
-                pass
+        for _bw in (getattr(self, "_yolo_worker", None), getattr(self, "_probe_worker", None)):
+            if _bw is not None:
+                try:
+                    _bw.set_paused(bool(paused))
+                except Exception:
+                    pass
         # C-309：采集端若正在向共享内存（LocalKVM_Frame_v1）供图，接管休眠只停 YOLO/识别，
         # 保留底层采集继续推帧给测谎消费端（避免消费端报 SHM_STALL）。
         if not (paused and getattr(self.cap, "keeps_capture_alive_on_pause", False)):
@@ -847,12 +964,12 @@ class VisionWorker(threading.Thread):
             self._resume_evt.set()
         except Exception:
             pass
-        _yw = getattr(self, "_yolo_worker", None)
-        if _yw is not None:
-            try:
-                _yw.stop()
-            except Exception:
-                pass
+        for _bw in (getattr(self, "_yolo_worker", None), getattr(self, "_probe_worker", None)):
+            if _bw is not None:
+                try:
+                    _bw.stop()
+                except Exception:
+                    pass
 
     # ---- C-218：NPC 弹窗守护（真机实测：弹窗一出，所有按键都被吃掉）----
     DIALOG_ROI = (460, 270, 960, 480)      # 对话框区域（C-218 实测标定：白占比 0.30→0.53）
@@ -1089,6 +1206,13 @@ class VisionWorker(threading.Thread):
             self._yolo_worker = _yw
             self._yolo_seq = 0
             _yw.start()
+        if self.async_probe:
+            _pw = AsyncProbeWorker(max_hz=self.probe_max_hz, log=self.log)
+            if self._paused_evt.is_set():
+                _pw.set_paused(True)
+            self._probe_worker = _pw
+            self._probe_seq = 0
+            _pw.start()
         last_dets: List[Detection] = []
         n = 0
         prev_dot: Optional[tuple] = None
@@ -1654,26 +1778,44 @@ class VisionWorker(threading.Thread):
                              f"（{self._loc_watchdog.last_evidence}"
                              f"，第 {self._loc_force_global} 次）")
             span = self._snapshot.platform_span
-            # P0 视觉错峰与去重：
-            #   · yolo 默认 n % 3 == 0、anchor 为 n % 4 == 1、dialog 为 n % 10 == 0；
-            #   · 旧实现 probe(n%12==0) + platform(n%6==0) + death(n%30==0) 全部与 yolo 撞在
-            #     n%12==0 同帧，且 identify_platform 内部又重跑一遍 probe_platform，把 P95 拉到 60-80ms；
-            #   · 改为 probe 走 n%12==2、platform 走 n%6==2、death 走 n%30==17 错开 YOLO 帧；
-            #   · 同帧复用 probe 结果，且同台稳态（已锁平台 + 坐标命中 + world_y 稳定）的 n%12==8
-            #     直接走拓扑图快速换算（<0.1ms），跳过 15ms 视觉扫图。
+            # P2.5 (C-456)：脚下平台视觉扫图（probe_platform，12~34ms）挪入后台 AsyncProbeWorker，
+            # 主循环零阻塞提交最新帧、非阻塞收割缓存，并把缓存传给 identify_platform 彻底消灭 P95 尖刺。
             _probe_ran = False
             _fresh_ps = None
-            if anchor is not None and n % 12 == 2:
+            if self._probe_worker is not None:
+                if anchor is not None and (self.graph is None or self._snapshot.map_platform_id is None or n % 12 == 2):
+                    self._probe_worker.submit(frame, anchor)
+                _pres = self._probe_worker.poll(self._probe_seq)
+                if _pres is not None:
+                    self._probe_seq, _ps_new, _pts, _pms = _pres
+                    self._vision_stage("probe", _pms)
+                    _fresh_ps = _ps_new
+                    _probe_ran = True
+                    if _ps_new is not None:
+                        self._cached_ps = _ps_new
+                        span = (_ps_new.left, _ps_new.right, _ps_new.surface_y)
+                        self._span_ts = _pts
+                    elif self._span_ts and (_pts - self._span_ts) > 1.0:
+                        self._cached_ps = None
+                        span = None
+                        self._span_ts = 0.0
+                elif self._span_ts and (time.perf_counter() - self._span_ts) > 1.0:
+                    self._cached_ps = None
+                    span = None
+                    self._span_ts = 0.0
+            elif anchor is not None and n % 12 == 2:
                 _tp = time.perf_counter()
                 _fresh_ps = probe_platform(frame, anchor)
                 _probe_ran = True
                 self._vision_stage("probe", (time.perf_counter() - _tp) * 1000)
                 if _fresh_ps is not None:
+                    self._cached_ps = _fresh_ps
                     span = (_fresh_ps.left, _fresh_ps.right, _fresh_ps.surface_y)
                     self._span_ts = time.perf_counter()
                 elif self._span_ts and time.perf_counter() - self._span_ts > 1.0:
                     # C-181：probe 偶发失败不要立刻把 span 清成 None（旧实现每 12 帧一次
                     # 无条件覆盖，只要连续失败就永久丢区间）；角色会移动，所以最多留 1.0s。
+                    self._cached_ps = None
                     span = None
                     self._span_ts = 0.0
             _t_mid = time.perf_counter()
@@ -1709,7 +1851,13 @@ class VisionWorker(threading.Thread):
                     and wx_est is not None and wy_est is not None
                     and _last_py is not None and abs(wy_est - _last_py) <= 25.0
                 )
-                if _probe_ran:
+                if self._probe_worker is not None:
+                    # 异步模式下绝不在主循环同步调用 probe_platform：直接复用后台最新缓存或走纯拓扑快速换算
+                    _ps_use = (None if _steady_same_plat else self._cached_ps)
+                    info = identify_platform(self.graph, frame, anchor, wx_est, w,
+                                             prev_y=wy_est, prefer_pid=cur_pid,
+                                             precomputed_span=_ps_use)
+                elif _probe_ran:
                     info = identify_platform(self.graph, frame, anchor, wx_est, w,
                                              prev_y=wy_est, prefer_pid=cur_pid,
                                              precomputed_span=_fresh_ps)
@@ -1902,10 +2050,10 @@ class VisionWorker(threading.Thread):
             sleep = self.interval - (time.perf_counter() - t0)
             if sleep > 0:
                 time.sleep(sleep)
-        _yw_end = getattr(self, "_yolo_worker", None)
-        if _yw_end is not None:
-            _yw_end.stop()
-            _yw_end.join(timeout=1.0)
+        for _bw_end in (getattr(self, "_yolo_worker", None), getattr(self, "_probe_worker", None)):
+            if _bw_end is not None:
+                _bw_end.stop()
+                _bw_end.join(timeout=1.0)
         if self.cap:
             self.cap.release()
 
